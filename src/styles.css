@@ -10,6 +10,9 @@
 @import "@fontsource/dm-sans/500.css";
 @import "@fontsource/dm-sans/600.css";
 @import "@fontsource/dm-sans/300-italic.css";
+@import "@fontsource/golos-text/400.css";
+@import "@fontsource/golos-text/600.css";
+@import "@fontsource/golos-text/700.css";
 @import "@fontsource/cormorant-garamond/300.css";
 @import "@fontsource/cormorant-garamond/400.css";
 @import "@fontsource/cormorant-garamond/500.css";
@@ -1172,17 +1175,33 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .module-card .door-list li::before { content: '·'; position: absolute; left: 4px; color: var(--mint); font-weight: 700; }
 .module-card .door-cta { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--green); font-family: 'DM Sans', sans-serif; margin-top: auto; }
 
-/* Статьи (/ru/stati/..., /uk/statti/...) */
-.article-body { max-width: 680px; margin: 0 auto; font-family: 'DM Sans', sans-serif; font-size: 17px; line-height: 1.8; color: #2a2a2a; }
+/* Статьи (/ru/stati/..., /uk/statti/...)
+   Основной шрифт статей — Golos Text (есть кириллица; DM Sans её не поддерживает). Меняется одной переменной --font-body. */
+/* .gg-body имеет overflow-x:hidden — это ломает position:sticky (закреплённая шапка таблицы).
+   На статьях заменяем на clip: то же обрезание, но без контейнера прокрутки. */
+.gg-body:has(.article-page) { overflow-x: clip; overflow-y: visible; }
+.article-page { --font-body: "Golos Text", sans-serif; --article-header-h: 96px; }
+.article-body { max-width: 720px; margin: 0 auto; font-family: var(--font-body); font-size: 18px; font-weight: 400; line-height: 1.7; color: #2A2A2A; }
+.article-body p, .article-body li, .article-body blockquote, .article-body td, .article-body th { font-family: var(--font-body); font-weight: 400; font-size: 18px; line-height: 1.7; color: #2A2A2A; }
 .article-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; line-height: 1.15; color: var(--forest); margin: 44px 0 14px; }
 .article-body p { margin: 0 0 16px; }
 .article-body a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .article-body strong { color: var(--forest); font-weight: 600; }
 .article-body hr { border: none; border-top: 1px solid var(--gg-border); margin: 40px 0 20px; }
+.article-link { max-width: 780px; margin: 28px 0 0; font-size: 16px; }
+.article-link a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+/* шапка: хлебные крошки, бейдж, H1 с акцентом, строка автора */
+.article-page .page-hero.simple > * { max-width: 720px; }
+.article-page .breadcrumb, .article-page .hero-kicker, .article-byline { font-family: var(--font-body); }
+.article-kicker-row { margin-bottom: 20px; }
+.article-page .hero-kicker { display: inline-block; margin-bottom: 0; }
+.article-page .page-hero.simple { padding-bottom: 32px; }
+.article-byline { font-size: 15px; line-height: 1.6; color: #4a5a52; font-style: normal; margin: 4px 0 0; }
+.article-byline-name { font-weight: 600; }
 /* маркированные списки: зелёные точки */
 .article-bullets { list-style: none; margin: 0 0 20px; padding: 0 0 0 4px; }
 .article-bullets li { position: relative; padding-left: 24px; margin-bottom: 10px; }
-.article-bullets li::before { content: ''; position: absolute; left: 4px; top: 0.78em; width: 7px; height: 7px; border-radius: 50%; background: #3D6B55; }
+.article-bullets li::before { content: ''; position: absolute; left: 4px; top: 0.8em; width: 7px; height: 7px; border-radius: 50%; background: #3D6B55; }
 /* нумерованный список (шаги) — как .step-item / .step-num-circle на /avgs-coaching */
 .article-steps { list-style: none; margin: 8px 0 24px; padding: 0; counter-reset: step; }
 .article-steps li { counter-increment: step; position: relative; padding: 22px 0 22px 68px; border-bottom: 1px solid #f5f5f5; }
@@ -1190,71 +1209,77 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-steps li::before { content: counter(step); position: absolute; left: 0; top: 24px; width: 44px; height: 44px; border-radius: 50%; background: var(--mint); color: var(--forest); display: flex; align-items: center; justify-content: center; font-family: 'Tenor Sans', sans-serif; font-size: 17px; font-weight: 600; }
 /* «Коротко» и «Совет» */
 .article-callout { background: var(--sage); border-left: 3px solid var(--mint); padding: 20px 24px; margin: 8px 0 24px; }
-.article-source { font-size: 14px; color: #666; }
+.article-body blockquote.article-callout { margin: 8px 0 24px; font-style: normal; quotes: none; }
+.article-body blockquote.article-callout::before, .article-body blockquote.article-callout::after { content: none; }
 /* абзац из одной ссылки — кнопка-переход */
 .article-body p.article-go { margin: 28px 0; }
-.article-body p.article-go a { display: inline-block; background: var(--forest); color: #fff; text-decoration: none; padding: 16px 28px; font-size: 15px; letter-spacing: 0.3px; line-height: 1.5; transition: background 0.2s; }
+.article-body p.article-go a { display: inline-block; background: var(--forest); color: #fff; text-decoration: none; padding: 16px 28px; font-size: 16px; letter-spacing: 0.2px; line-height: 1.5; transition: background 0.2s; }
 .article-body p.article-go a:hover { background: var(--green); }
-/* частые вопросы — открытым текстом, вопросы разделены тонкими линиями */
-.article-page .page-hero.simple > * { max-width: 680px; }
-.article-link { max-width: 780px; margin: 28px 0 0; font-size: 16px; }
-.article-link a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
-/* шапка: бейдж, H1 с акцентом, строка автора */
-.article-kicker-row { margin-bottom: 20px; }
-.article-page .hero-kicker { display: inline-block; margin-bottom: 0; }
-.article-page .page-hero.simple { padding-bottom: 32px; }
-.article-byline { font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.6; color: #4a5a52; font-style: normal; margin: 4px 0 0; }
-.article-byline-name { font-weight: 500; }
+/* карточка с призывом записаться: в markdown пометка <!-- cta --> перед абзацем */
+.article-cta-card { background: #F4F8F5; border-left: 3px solid #7FC4A0; border-radius: 4px; padding: 24px; margin: 24px 0; }
+.article-cta-card p { margin: 0 0 20px; }
+.article-body .article-cta-card .gg-cta { display: inline-block; color: #fff; text-decoration: none; font-family: var(--font-body); font-weight: 600; font-size: 12px; line-height: 1.3; }
+.article-body .article-cta-card .gg-cta:hover { background: var(--green); }
+/* подраздел (###) */
+.article-body h3.article-h3 { font-family: 'Tenor Sans', sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3px; line-height: 1.3; color: var(--forest); margin: 32px 0 10px; }
 /* частые вопросы: жирный вопрос, зелёная полоса слева */
 .article-faq { display: flex; flex-direction: column; gap: 32px; margin-top: 12px; }
 .article-qa { border-left: 2px solid #3D6B55; padding: 2px 0 2px 22px; }
-.article-qa h3 { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.4; letter-spacing: 0; color: var(--forest); margin: 0 0 8px; }
-.article-qa p { margin: 0; font-size: 16px; color: #444; }
-/* подраздел (###) */
-.article-body h3.article-h3 { font-family: 'Tenor Sans', sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3px; line-height: 1.3; color: var(--forest); margin: 32px 0 10px; }
-/* цитата «Коротко» = та же выноска */
-.article-body blockquote.article-callout { margin: 8px 0 24px; font-style: normal; quotes: none; }
-.article-body blockquote.article-callout::before, .article-body blockquote.article-callout::after { content: none; }
-/* таблица сравнения: на десктопе таблица, на мобильном — карточки */
+.article-qa h3 { font-family: var(--font-body); font-weight: 600; font-size: 20px; line-height: 1.4; letter-spacing: 0; color: var(--forest); margin: 0 0 8px; }
+.article-qa p { margin: 0; }
+/* таблица сравнения. Десктоп: 30/35/35, вертикальная линия между AVGS и Bildungsgutschein.
+   Телефон (до 700px): остаётся таблицей — название строки на всю ширину, под ним два столбца, шапка закреплена. */
 .article-table-wrap { margin: 20px 0 28px; }
-.article-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
-.article-table th, .article-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #e8efeb; }
-.article-table thead th { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #3D6B55; border-bottom: 2px solid #3D6B55; font-weight: 600; }
-.article-table tbody th { font-weight: 700; color: var(--forest); width: 22%; }
+.article-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.article-table th, .article-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #e8efeb; font-size: 16px; line-height: 1.5; overflow-wrap: break-word; }
+.article-table thead th { font-size: 16px; font-weight: 600; color: #3D6B55; border-bottom: 2px solid #3D6B55; text-transform: none; letter-spacing: 0; }
+.article-table thead th:nth-child(1), .article-table thead td:nth-child(1) { width: 30%; }
+.article-table thead th:nth-child(2), .article-table thead th:nth-child(3) { width: 35%; }
+.article-table tbody th { font-weight: 600; color: var(--forest); }
+.article-table th:nth-child(3), .article-table td:nth-child(3) { border-left: 1px solid #E3ECE7; }
 .article-table tbody tr:nth-child(even) { background: #f9fbfa; }
 @media (max-width: 700px) {
-  .article-table, .article-table tbody, .article-table tr, .article-table th, .article-table td { display: block; width: auto; }
-  .article-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .article-table tbody tr { border: 1px solid var(--gg-border); border-left: 3px solid #3D6B55; margin-bottom: 14px; padding: 4px 0 8px; background: #fff !important; }
-  .article-table tbody th { width: auto; padding: 12px 14px 4px; border-bottom: none; font-size: 16px; }
-  .article-table td { padding: 6px 14px; border-bottom: none; }
-  .article-table td::before { content: attr(data-label); display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #3D6B55; font-weight: 600; margin-bottom: 2px; }
+  .article-table, .article-table thead, .article-table tbody { display: block; }
+  .article-table tr { display: grid; grid-template-columns: 1fr 1fr; }
+  .article-table thead { position: sticky; top: var(--article-header-h); z-index: 5; background: #fff; border-bottom: 2px solid #3D6B55; }
+  .article-table thead td:first-child { display: none; }
+  .article-table thead th:nth-child(2), .article-table thead th:nth-child(3) { width: auto; }
+  .article-table th, .article-table td { padding: 10px 12px; font-size: 15px; border-bottom: none; }
+  .article-table thead th { font-size: 15px; border-bottom: none; }
+  .article-table tbody tr { border-bottom: 1px solid #e8efeb; background: #fff; }
+  .article-table tbody tr:nth-child(even) { background: #fff; }
+  .article-table tbody th { grid-column: 1 / -1; background: #F4F8F5; font-size: 15px; font-weight: 600; }
 }
 /* «Читайте также» */
 .article-related { margin: 40px 0 0; }
 .article-related .article-share-label { display: block; margin: 0 0 6px; }
-.article-body .article-related a { display: block; font-size: 17px; margin-bottom: 6px; }
+.article-body .article-related a { display: block; margin-bottom: 6px; }
 .article-related + .article-share { margin-top: 28px; }
-/* «Поделиться» */
+/* «Поделиться» — один блок в конце статьи */
 .article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; }
 .article-faq + .article-share { margin-top: 40px; }
-.article-share-label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #4a5a52; margin-right: 4px; }
-.article-body .article-share a, .article-share button { font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1; letter-spacing: 0.3px; color: #3D6B55; background: transparent; border: 1px solid #3D6B55; padding: 10px 16px; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.article-share-label { font-family: var(--font-body); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #4a5a52; margin-right: 4px; }
+.article-body .article-share a, .article-share button { font-family: var(--font-body); font-size: 15px; font-weight: 400; line-height: 1; color: #3D6B55; background: transparent; border: 1px solid #3D6B55; padding: 10px 16px; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s; }
 .article-body .article-share a:hover, .article-share button:hover { background: #3D6B55; color: #fff; }
-.article-share-note { font-size: 14px; color: #3D6B55; min-height: 1em; }
+.article-share-note { font-family: var(--font-body); font-size: 15px; color: #3D6B55; min-height: 1em; }
 /* карточка автора */
 .article-author { background: var(--sage); border: 1px solid var(--gg-border); padding: 24px 28px; margin: 48px 0 0; }
 .article-author-name { font-family: 'Tenor Sans', sans-serif; font-size: 20px; color: var(--forest); letter-spacing: 0.3px; }
 .article-author-role { font-size: 15px; line-height: 1.6; color: #4a5a52; margin: 4px 0 12px; }
-.article-body .article-author-link { font-size: 15px; font-weight: 500; }
+.article-body .article-author-link { font-size: 15px; font-weight: 600; }
+/* источники — списком, каждая ссылка с новой строки */
+.article-sources { font-size: 15px; line-height: 1.5; color: #3D6B55; }
+.article-sources-label { font-weight: 600; margin-bottom: 6px; }
+.article-sources ul { list-style: none; margin: 0; padding: 0; }
+.article-sources li { font-size: 15px; line-height: 1.5; margin: 0 0 6px; color: #3D6B55; }
+.article-body .article-sources a { color: #3D6B55; font-size: 15px; }
 /* линия между блоком записи и подвалом */
 .article-page .cta-strip { border-bottom: 1px solid rgba(127, 196, 160, 0.25); }
 @media (max-width: 900px) {
-  .article-body { font-size: 16px; }
-  .article-qa h3 { font-size: 18px; }
-  .article-author { padding: 20px; }
   .article-body h2 { font-size: 28px; margin-top: 36px; }
   .article-callout { padding: 16px 18px; }
+  .article-author { padding: 20px; }
+  .article-cta-card { padding: 20px; }
   .article-steps li { padding-left: 60px; }
   .article-steps li::before { width: 40px; height: 40px; font-size: 15px; }
   .article-body p.article-go a { display: block; text-align: left; padding: 16px 20px; }

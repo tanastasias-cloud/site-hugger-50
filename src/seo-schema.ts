@@ -331,6 +331,7 @@ export const articleHead = (a: Article) => {
     meta: [
       { title: a.title },
       { name: 'description', content: a.description },
+      { name: 'author', content: a.authorName },
       { property: 'og:title', content: a.title },
       { property: 'og:description', content: a.description },
       { property: 'og:type', content: 'article' },

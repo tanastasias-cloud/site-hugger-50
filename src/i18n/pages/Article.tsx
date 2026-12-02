@@ -34,12 +34,9 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-const plainHead = (t: string | undefined) => (t ?? "").replace(/\*+/g, "");
-
-function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, share: (key: string) => ReactNode): ReactNode[] {
+function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta: ReactNode, share: (key: string) => ReactNode): ReactNode[] {
   const out: ReactNode[] = [];
   let cardPlaced = false;
-  let shareTopPlaced = false;
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     switch (b.t) {
@@ -53,31 +50,41 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, shar
         break;
       case "quote":
         out.push(<blockquote className="article-callout" key={i}>{inline(b.text)}</blockquote>);
-        if (!shareTopPlaced) {
-          out.push(share("share-top"));
-          shareTopPlaced = true;
-        }
+        break;
+      case "cta":
+        // Абзац с пометкой <!-- cta --> в markdown: карточка с кнопкой «Записаться на первую встречу»
+        out.push(
+          <div className="article-cta-card" key={i}>
+            <p>{inline(b.text)}</p>
+            {cta}
+          </div>,
+        );
         break;
       case "table":
-        // Desktop: Tabelle; Mobil: jede Zeile als Karte (Spaltenname per data-label)
+        // Tabelle bleibt auch mobil eine Tabelle (CSS: Zeilenname über die ganze Breite, darunter zwei Spalten).
+        // role-Attribute: Tabellen-Semantik bleibt trotz display:grid erhalten
         out.push(
           <div className="article-table-wrap" key={i}>
-            <table className="article-table">
-              <thead>
-                <tr>
-                  {b.head.map((c, j) => (
-                    <th scope="col" key={j}>{inline(c)}</th>
-                  ))}
+            <table className="article-table" role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  {b.head.map((c, j) =>
+                    c === "" ? (
+                      <td key={j} role="presentation" />
+                    ) : (
+                      <th scope="col" role="columnheader" key={j}>{inline(c)}</th>
+                    ),
+                  )}
                 </tr>
               </thead>
-              <tbody>
+              <tbody role="rowgroup">
                 {b.rows.map((r, ri) => (
-                  <tr key={ri}>
+                  <tr role="row" key={ri}>
                     {r.map((c, ci) =>
                       ci === 0 ? (
-                        <th scope="row" key={ci}>{inline(c)}</th>
+                        <th scope="row" role="rowheader" key={ci}>{inline(c)}</th>
                       ) : (
-                        <td data-label={plainHead(b.head[ci])} key={ci}>{inline(c)}</td>
+                        <td role="cell" key={ci}>{inline(c)}</td>
                       ),
                     )}
                   </tr>
@@ -88,7 +95,7 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, shar
         );
         break;
       case "hr":
-        // Karte der Autorin steht vor dem Quellenhinweis
+        // «Читайте также», «Поделиться» и карточка автора стоят перед линией и строкой источников
         if (!cardPlaced) {
           out.push(related, share("share-bottom"), card);
           cardPlaced = true;
@@ -120,17 +127,28 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, shar
       case "p": {
         const isMeta = /^\*[^*]+\*$/.test(b.text); // Zeile «Обновлено … Автор …» — steht jetzt im Kopf der Seite
         if (isMeta) break;
+        const after = blocks[i - 1]?.t === "hr";
+        // Quellenzeile nach der Linie: «Источники: [a](…), [b](…)» -> Liste, jede Quelle in einer Zeile
+        const links = [...b.text.matchAll(/\[[^\]]+\]\([^)]+\)/g)].map((m) => m[0]);
+        const onlyLinks = b.text.replace(/\[[^\]]+\]\([^)]+\)/g, "").replace(/^[^:]*:/, "").replace(/[,\s]+/g, "") === "";
+        if (after && links.length > 0 && onlyLinks) {
+          out.push(
+            <div className="article-sources" key={i}>
+              <div className="article-sources-label">{b.text.split("[")[0].trim()}</div>
+              <ul>
+                {links.map((l, j) => (
+                  <li key={j}>{inline(l)}</li>
+                ))}
+              </ul>
+            </div>,
+          );
+          break;
+        }
         const isGo = /^\[[^\]]+\]\([^)]+\)$/.test(b.text); // Absatz nur aus einem Link -> Button
         // «Коротко:», «Совет:» — fette Beschriftung mit Doppelpunkt UND Text dahinter (reine Fettzeile vor einer Liste ist keine Box)
         const isCallout = !isGo && /^\*\*[^*]+:\*\*\s*\S/.test(b.text);
-        const after = blocks[i - 1]?.t === "hr";
-        const cls = isGo ? "article-go" : isCallout ? "article-callout" : after ? "article-source" : undefined;
+        const cls = isGo ? "article-go" : isCallout ? "article-callout" : undefined;
         out.push(<p key={i} className={cls}>{inline(b.text)}</p>);
-        // «Поделиться» — сразу под блоком «Коротко» (первая выноска)
-        if (isCallout && !shareTopPlaced) {
-          out.push(share("share-top"));
-          shareTopPlaced = true;
-        }
         break;
       }
     }
@@ -152,7 +170,7 @@ const T: Record<
   TLang,
   {
     badge: (min: number) => string; articles: string; updated: string; cardRole: Record<string, string>; profile: string;
-    crumb: Record<string, string>; share: string; copy: string; copied: string; related: string;
+    crumb: Record<string, string>; share: string; copy: string; copied: string; related: string; ctaButton: string;
   }
 > = {
   ru: {
@@ -166,6 +184,7 @@ const T: Record<
     copy: "Скопировать ссылку",
     copied: "Ссылка скопирована",
     related: "Читайте также",
+    ctaButton: "Записаться на первую встречу",
     crumb: {
       "/ru/stati/kak-poluchit-vaucher-avgs": "Как получить ваучер AVGS",
       "/ru/stati/avgs-ili-bildungsgutschein": "AVGS или Bildungsgutschein",
@@ -181,6 +200,7 @@ const T: Record<
     copy: "Скопіювати посилання",
     copied: "Посилання скопійовано",
     related: "Читайте також",
+    ctaButton: "Записатися на першу зустріч",
     crumb: {
       "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS",
       "/uk/statti/avgs-chy-bildungsgutschein": "AVGS чи Bildungsgutschein",
@@ -276,6 +296,11 @@ export function ArticlePage({ article }: { article: Article }) {
       )}
     </aside>
   );
+  const ctaButton = (
+    <LLink lang={lang} to="/kontakt" className="gg-cta article-cta-btn">
+      {x.ctaButton}
+    </LLink>
+  );
   const relatedArticles = (RELATED[article.path] ?? []).flatMap((p) => articleByPath(p) ?? []);
   const related =
     relatedArticles.length > 0 ? (
@@ -315,7 +340,7 @@ export function ArticlePage({ article }: { article: Article }) {
         </section>
 
         <section className="section white">
-          <article className="article-body">{renderBlocks(article.blocks, card, related, (key) => (
+          <article className="article-body">{renderBlocks(article.blocks, card, related, ctaButton, (key) => (
               <ShareRow key={key} lang={lang} url={articleUrl(article)} title={article.h1} />
             ))}</article>
         </section>

@@ -8,7 +8,7 @@ import ukAvgsBildung from "@/content/articles/uk-avgs-chy-bildungsgutschein.md?r
 
 export type Block =
   | { t: "h1" | "h2" | "h3"; text: string }
-  | { t: "p" | "quote"; text: string }
+  | { t: "p" | "quote" | "cta"; text: string }
   | { t: "ul" | "ol"; items: string[] }
   | { t: "hr" }
   | { t: "qa"; q: string; a: string }
@@ -69,12 +69,15 @@ function parseBlocks(body: string): Block[] {
   const lines = body.split("\n");
   let para: string[] = [];
   let list: { t: "ul" | "ol"; items: string[] } | null = null;
+  // Пометка <!-- cta --> перед абзацем: абзац выводится карточкой с кнопкой «Записаться» (текст абзаца не меняется)
+  let ctaNext = false;
 
   const flushPara = () => {
     if (para.length === 0) return;
     const q = para[0].match(/^\*\*([^*]+)\*\*$/);
     if (q && para.length > 1) blocks.push({ t: "qa", q: q[1].trim(), a: para.slice(1).join(" ").trim() });
-    else blocks.push({ t: "p", text: para.join(" ").trim() });
+    else blocks.push({ t: ctaNext ? "cta" : "p", text: para.join(" ").trim() });
+    ctaNext = false;
     para = [];
   };
   const flushList = () => {
@@ -91,6 +94,9 @@ function parseBlocks(body: string): Block[] {
     const trimmed = line.trim();
     if (trimmed === "") {
       flush();
+    } else if (/^<!--\s*cta\s*-->$/.test(trimmed)) {
+      flush();
+      ctaNext = true;
     } else if (/^# /.test(line)) {
       flush();
       blocks.push({ t: "h1", text: line.slice(2).trim() });
@@ -153,6 +159,7 @@ function readMinutes(blocks: Block[]): number {
         case "h3":
         case "p":
         case "quote":
+        case "cta":
           return plainText(b.text);
         case "ul":
         case "ol":
