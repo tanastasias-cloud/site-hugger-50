@@ -47,14 +47,18 @@ export function hasTranslation(base: string): boolean {
 
 /**
  * Статьи: у каждой своя адресная пара RU/UK (slug отличается по языкам, немецкой версии нет).
- * Адреса должны совпадать с `slug` / `hreflang_pair` в frontmatter файлов src/content/articles/*.md.
+ * Адреса должны совпадать с `slug` / парой (`hreflang_pair`, `alternate_ru|uk`) в frontmatter файлов src/content/articles/*.md.
  */
 export const ARTICLE_GROUPS: Array<Record<TLang, string>> = [
   { ru: "/ru/stati/kak-poluchit-vaucher-avgs", uk: "/uk/statti/yak-otrymaty-vaucher-avgs" },
+  { ru: "/ru/stati/avgs-ili-bildungsgutschein", uk: "/uk/statti/avgs-chy-bildungsgutschein" },
 ];
 
 /** Статья «Как получить ваучер AVGS» на нужном языке (ссылка внизу страниц /ru|uk/avgs-coaching). */
 export const AVGS_ARTICLE: Record<TLang, string> = ARTICLE_GROUPS[0];
+
+/** Статья «AVGS или Bildungsgutschein: в чём разница» (вторая ссылка внизу страниц /ru|uk/avgs-coaching). */
+export const AVGS_VS_BILDUNG_ARTICLE: Record<TLang, string> = ARTICLE_GROUPS[1];
 
 /** Если pathname — статья, вернуть её адреса по языкам (для переключателя языка), иначе null. */
 export function articleLangPaths(pathname: string): Record<TLang, string> | null {

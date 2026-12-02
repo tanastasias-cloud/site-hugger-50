@@ -2,12 +2,16 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
-import { articleUrl, type Article, type Block } from "@/articles";
+import { ARTICLES, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
 import type { TLang } from "../lang";
 import { CONTENT } from "../index";
 import { UI } from "../ui";
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
+
+const KNOWN_ARTICLES = new Set(ARTICLES.map((a) => a.path));
+/** Ссылка на ещё не опубликованную статью (/ru/stati/..., /uk/statti/...) — показываем как обычный текст, чтобы не вести на 404. */
+const isMissingArticle = (href: string) => /^\/(ru|uk)\/(stati|statti)\//.test(href) && !KNOWN_ARTICLES.has(href);
 
 /** **fett**, *kursiv*, [text](url) -> React. Interne Links (/...) per Router, externe in neuem Tab. */
 function inline(text: string): ReactNode[] {
@@ -18,6 +22,7 @@ function inline(text: string): ReactNode[] {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (m) {
       const [, label, href] = m;
+      if (isMissingArticle(href)) return <Fragment key={i}>{label}</Fragment>;
       return href.startsWith("/") ? (
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         <Link key={i} to={href as any}>{label}</Link>
@@ -29,9 +34,10 @@ function inline(text: string): ReactNode[] {
   });
 }
 
-function renderBlocks(blocks: Block[], card: ReactNode, share: (key: string) => ReactNode): ReactNode[] {
+const plainHead = (t: string | undefined) => (t ?? "").replace(/\*+/g, "");
+
+function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, share: (key: string) => ReactNode): ReactNode[] {
   const out: ReactNode[] = [];
-  let seenFirstP = false;
   let cardPlaced = false;
   let shareTopPlaced = false;
   for (let i = 0; i < blocks.length; i++) {
@@ -42,10 +48,49 @@ function renderBlocks(blocks: Block[], card: ReactNode, share: (key: string) => 
       case "h2":
         out.push(<h2 key={i}>{inline(b.text)}</h2>);
         break;
+      case "h3":
+        out.push(<h3 className="article-h3" key={i}>{inline(b.text)}</h3>);
+        break;
+      case "quote":
+        out.push(<blockquote className="article-callout" key={i}>{inline(b.text)}</blockquote>);
+        if (!shareTopPlaced) {
+          out.push(share("share-top"));
+          shareTopPlaced = true;
+        }
+        break;
+      case "table":
+        // Desktop: Tabelle; Mobil: jede Zeile als Karte (Spaltenname per data-label)
+        out.push(
+          <div className="article-table-wrap" key={i}>
+            <table className="article-table">
+              <thead>
+                <tr>
+                  {b.head.map((c, j) => (
+                    <th scope="col" key={j}>{inline(c)}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map((r, ri) => (
+                  <tr key={ri}>
+                    {r.map((c, ci) =>
+                      ci === 0 ? (
+                        <th scope="row" key={ci}>{inline(c)}</th>
+                      ) : (
+                        <td data-label={plainHead(b.head[ci])} key={ci}>{inline(c)}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>,
+        );
+        break;
       case "hr":
         // Karte der Autorin steht vor dem Quellenhinweis
         if (!cardPlaced) {
-          out.push(share("share-bottom"), card);
+          out.push(related, share("share-bottom"), card);
           cardPlaced = true;
         }
         out.push(<hr key={i} />);
@@ -76,13 +121,13 @@ function renderBlocks(blocks: Block[], card: ReactNode, share: (key: string) => 
         const isMeta = /^\*[^*]+\*$/.test(b.text); // Zeile «Обновлено … Автор …» — steht jetzt im Kopf der Seite
         if (isMeta) break;
         const isGo = /^\[[^\]]+\]\([^)]+\)$/.test(b.text); // Absatz nur aus einem Link -> Button
-        const isCallout = !isMeta && !isGo && (!seenFirstP || /^\*\*[^*]+:\*\*/.test(b.text)); // «Коротко:», «Совет:»
-        if (!isMeta && !isGo) seenFirstP = true;
+        // «Коротко:», «Совет:» — fette Beschriftung mit Doppelpunkt UND Text dahinter (reine Fettzeile vor einer Liste ist keine Box)
+        const isCallout = !isGo && /^\*\*[^*]+:\*\*\s*\S/.test(b.text);
         const after = blocks[i - 1]?.t === "hr";
         const cls = isGo ? "article-go" : isCallout ? "article-callout" : after ? "article-source" : undefined;
         out.push(<p key={i} className={cls}>{inline(b.text)}</p>);
         // «Поделиться» — сразу под блоком «Коротко» (первая выноска)
-        if (cls === "article-callout" && !shareTopPlaced) {
+        if (isCallout && !shareTopPlaced) {
           out.push(share("share-top"));
           shareTopPlaced = true;
         }
@@ -90,38 +135,56 @@ function renderBlocks(blocks: Block[], card: ReactNode, share: (key: string) => 
       }
     }
   }
-  if (!cardPlaced) out.push(share("share-bottom"), card);
+  if (!cardPlaced) out.push(related, share("share-bottom"), card);
   return out;
 }
+
+/** Русский и украинский: 1 / 2–4 / 5+ */
+const plural = (n: number, one: string, few: string, many: string) => {
+  const m10 = n % 10;
+  const m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return one;
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+  return many;
+};
 
 const T: Record<
   TLang,
   {
-    badge: string; articles: string; updated: string; cardRole: string; profile: string; crumb: Record<string, string>;
-    share: string; copy: string; copied: string;
+    badge: (min: number) => string; articles: string; updated: string; cardRole: Record<string, string>; profile: string;
+    crumb: Record<string, string>; share: string; copy: string; copied: string; related: string;
   }
 > = {
   ru: {
-    badge: "Статья · 5 минут чтения",
+    badge: (n) => `Статья · ${n} ${plural(n, "минута", "минуты", "минут")} чтения`,
     articles: "Статьи",
     updated: "Обновлено",
-    cardRole: "Основательница GetGrow Academy, психолог, джоб-коуч",
+    // Для автора без записи здесь роль берётся из frontmatter
+    cardRole: { "Юлия Заенчик": "Основательница GetGrow Academy, психолог, джоб-коуч" },
     profile: "Профиль коуча →",
     share: "Поделиться",
     copy: "Скопировать ссылку",
     copied: "Ссылка скопирована",
-    crumb: { "/ru/stati/kak-poluchit-vaucher-avgs": "Как получить ваучер AVGS" },
+    related: "Читайте также",
+    crumb: {
+      "/ru/stati/kak-poluchit-vaucher-avgs": "Как получить ваучер AVGS",
+      "/ru/stati/avgs-ili-bildungsgutschein": "AVGS или Bildungsgutschein",
+    },
   },
   uk: {
-    badge: "Стаття · 5 хвилин читання",
+    badge: (n) => `Стаття · ${n} ${plural(n, "хвилина", "хвилини", "хвилин")} читання`,
     articles: "Статті",
     updated: "Оновлено",
-    cardRole: "Засновниця GetGrow Academy, психологиня, джоб-коуч",
+    cardRole: { "Юлія Заєнчик": "Засновниця GetGrow Academy, психологиня, джоб-коуч" },
     profile: "Профіль коуча →",
     share: "Поділитися",
     copy: "Скопіювати посилання",
     copied: "Посилання скопійовано",
-    crumb: { "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS" },
+    related: "Читайте також",
+    crumb: {
+      "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS",
+      "/uk/statti/avgs-chy-bildungsgutschein": "AVGS чи Bildungsgutschein",
+    },
   },
 };
 
@@ -169,8 +232,14 @@ function ShareRow({ lang, url, title }: { lang: TLang; url: string; title: strin
   );
 }
 
-/** Автор всех статей — основательница; профиль коуча на сайте. */
-const AUTHOR_PROFILE = "/coaches/yuliia-zaienchyk";
+/** Профиль коуча на сайте по имени автора (как в frontmatter). Нет записи — карточка без ссылки. */
+const AUTHOR_PROFILE: Record<string, string> = {
+  "Юлия Заенчик": "/coaches/yuliia-zaienchyk",
+  "Юлія Заєнчик": "/coaches/yuliia-zaienchyk",
+  "Анастасия Лунина": "/coaches/anastasia-lunina",
+  "Анастасія Луніна": "/coaches/anastasia-lunina",
+};
+const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /** 2026-11-23 -> «23 ноября 2026» / «23 листопада 2026» (без «г.» / «р.») */
 function formatDate(iso: string, lang: TLang): string {
@@ -181,10 +250,12 @@ function formatDate(iso: string, lang: TLang): string {
   return `${pick("day")} ${pick("month")} ${pick("year")}`;
 }
 
-/** H1 «… в Берлине – пошаговая инструкция» -> [«… в Берлине », «— пошаговая инструкция»] (Akzent wie «— на русском» auf /avgs-coaching) */
+/** H1 -> [обычная часть, акцент зелёным курсивом]: по тире («… в Берлине – пошаговая инструкция») или по двоеточию («AVGS или Bildungsgutschein: в чём разница»). Как splitH1 в scripts/generate-og.mjs */
 function splitH1(h1: string): [string, string] {
   const i = Math.max(h1.lastIndexOf(" – "), h1.lastIndexOf(" — "));
-  return i < 0 ? [h1, ""] : [h1.slice(0, i + 1), h1.slice(i + 1)];
+  if (i >= 0) return [h1.slice(0, i + 1), h1.slice(i + 1)];
+  const c = h1.indexOf(": ");
+  return c >= 0 ? [h1.slice(0, c + 2), h1.slice(c + 2)] : [h1, ""];
 }
 
 export function ArticlePage({ article }: { article: Article }) {
@@ -193,15 +264,29 @@ export function ArticlePage({ article }: { article: Article }) {
   const x = T[lang];
   const cta = CONTENT[lang].avgs.cta;
   const [h1a, h1b] = splitH1(article.h1);
+  const profile = AUTHOR_PROFILE[article.authorName];
   const card = (
     <aside className="article-author" key="author-card">
       <div className="article-author-name">{article.authorName}</div>
-      <div className="article-author-role">{x.cardRole}</div>
-      <LLink lang={lang} to={AUTHOR_PROFILE} className="article-author-link">
-        {x.profile}
-      </LLink>
+      <div className="article-author-role">{x.cardRole[article.authorName] ?? capitalize(article.authorRole)}</div>
+      {profile && (
+        <LLink lang={lang} to={profile} className="article-author-link">
+          {x.profile}
+        </LLink>
+      )}
     </aside>
   );
+  const relatedArticles = (RELATED[article.path] ?? []).flatMap((p) => articleByPath(p) ?? []);
+  const related =
+    relatedArticles.length > 0 ? (
+      <div className="article-related" key="related">
+        <div className="article-share-label">{x.related}</div>
+        {relatedArticles.map((r) => (
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          <Link key={r.path} to={r.path as any}>{r.h1}</Link>
+        ))}
+      </div>
+    ) : null;
   return (
     <SiteShell active="avgs" lang={lang}>
       <div className="article-page">
@@ -214,7 +299,7 @@ export function ArticlePage({ article }: { article: Article }) {
             {x.crumb[article.path] ?? article.h1}
           </div>
           <div className="article-kicker-row">
-            <span className="hero-kicker">{x.badge}</span>
+            <span className="hero-kicker">{x.badge(article.readMinutes)}</span>
           </div>
           <h1>
             {h1a}
@@ -225,12 +310,12 @@ export function ArticlePage({ article }: { article: Article }) {
             {" · "}
             {article.authorRole}
             {" · "}
-            {x.updated} {formatDate(article.updated, lang)}
+            {x.updated} {formatDate(article.modified, lang)}
           </p>
         </section>
 
         <section className="section white">
-          <article className="article-body">{renderBlocks(article.blocks, card, (key) => (
+          <article className="article-body">{renderBlocks(article.blocks, card, related, (key) => (
               <ShareRow key={key} lang={lang} url={articleUrl(article)} title={article.h1} />
             ))}</article>
         </section>

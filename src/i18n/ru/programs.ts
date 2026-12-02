@@ -167,6 +167,7 @@ export const avgs = {
     ],
     lastLink: "Подробнее для частных лиц →",
     articleLink: "Как получить ваучер AVGS — пошаговая инструкция",
+    articleLink2: "AVGS или Bildungsgutschein: в чём разница",
   },
   legal: {
     tag: "Правовая информация",

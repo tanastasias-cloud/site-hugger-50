@@ -168,6 +168,7 @@ export const avgs: typeof RU.avgs = {
     ],
     lastLink: "Докладніше для приватних осіб →",
     articleLink: "Як отримати ваучер AVGS — покрокова інструкція",
+    articleLink2: "AVGS чи Bildungsgutschein: у чому різниця",
   },
   legal: {
     tag: "Правова інформація",

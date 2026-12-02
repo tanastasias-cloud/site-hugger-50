@@ -56,10 +56,12 @@ const footer = () =>
   h("div", { fontFamily: "DMSans", fontSize: 24, letterSpacing: 1.5, color: GREEN }, "getgrow.academy");
 
 // ---- обложка статьи -------------------------------------------------------------------------
-/** H1 «… в Берлине — пошаговая инструкция» -> ["… в Берлине", "— пошаговая инструкция"] (как на сайте) */
+/** H1 -> [обычная часть, акцент зелёным курсивом]: «… в Берлине – пошаговая инструкция» (по тире) или «AVGS или Bildungsgutschein: в чём разница» (по двоеточию). Как splitH1 в src/i18n/pages/Article.tsx */
 function splitH1(h1) {
   const i = Math.max(h1.lastIndexOf(" – "), h1.lastIndexOf(" — "));
-  return i < 0 ? [h1, ""] : [h1.slice(0, i), h1.slice(i + 1)];
+  if (i >= 0) return [h1.slice(0, i), h1.slice(i + 1)];
+  const c = h1.indexOf(": ");
+  return c >= 0 ? [h1.slice(0, c + 1), h1.slice(c + 2)] : [h1, ""];
 }
 
 /** Однобуквенные предлоги (в, у, и, с …) не оставляем в конце строки: после них неразрывный пробел */
@@ -97,7 +99,7 @@ function frontmatter(raw) {
   const meta = {};
   for (const line of m[1].split("\n")) {
     const i = line.indexOf(":");
-    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim().replace(/^(["'])(.*)\1$/s, "$2");
   }
   return meta;
 }

@@ -1210,6 +1210,31 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-qa { border-left: 2px solid #3D6B55; padding: 2px 0 2px 22px; }
 .article-qa h3 { font-family: 'DM Sans', sans-serif; font-weight: 600; font-size: 19px; line-height: 1.4; letter-spacing: 0; color: var(--forest); margin: 0 0 8px; }
 .article-qa p { margin: 0; font-size: 16px; color: #444; }
+/* подраздел (###) */
+.article-body h3.article-h3 { font-family: 'Tenor Sans', sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3px; line-height: 1.3; color: var(--forest); margin: 32px 0 10px; }
+/* цитата «Коротко» = та же выноска */
+.article-body blockquote.article-callout { margin: 8px 0 24px; font-style: normal; quotes: none; }
+.article-body blockquote.article-callout::before, .article-body blockquote.article-callout::after { content: none; }
+/* таблица сравнения: на десктопе таблица, на мобильном — карточки */
+.article-table-wrap { margin: 20px 0 28px; }
+.article-table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.6; }
+.article-table th, .article-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #e8efeb; }
+.article-table thead th { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #3D6B55; border-bottom: 2px solid #3D6B55; font-weight: 600; }
+.article-table tbody th { font-weight: 700; color: var(--forest); width: 22%; }
+.article-table tbody tr:nth-child(even) { background: #f9fbfa; }
+@media (max-width: 700px) {
+  .article-table, .article-table tbody, .article-table tr, .article-table th, .article-table td { display: block; width: auto; }
+  .article-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .article-table tbody tr { border: 1px solid var(--gg-border); border-left: 3px solid #3D6B55; margin-bottom: 14px; padding: 4px 0 8px; background: #fff !important; }
+  .article-table tbody th { width: auto; padding: 12px 14px 4px; border-bottom: none; font-size: 16px; }
+  .article-table td { padding: 6px 14px; border-bottom: none; }
+  .article-table td::before { content: attr(data-label); display: block; font-family: 'DM Sans', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #3D6B55; font-weight: 600; margin-bottom: 2px; }
+}
+/* «Читайте также» */
+.article-related { margin: 40px 0 0; }
+.article-related .article-share-label { display: block; margin: 0 0 6px; }
+.article-body .article-related a { display: block; font-size: 17px; margin-bottom: 6px; }
+.article-related + .article-share { margin-top: 28px; }
 /* «Поделиться» */
 .article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; }
 .article-faq + .article-share { margin-top: 40px; }

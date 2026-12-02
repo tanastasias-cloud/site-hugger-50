@@ -300,7 +300,7 @@ export const avgsHead = (lang: Lang = 'de') => {
 
 /**
  * Статья (RU/UK): canonical на себя, hreflang между двумя версиями, og:*, JSON-LD Article + FAQPage.
- * Все данные — из frontmatter и текста статьи; datePublished = dateModified = `updated` (отдельной даты публикации во frontmatter нет).
+ * Все данные — из frontmatter и текста статьи; даты — из frontmatter (datePublished / dateModified; у старых статей только `updated`, тогда обе равны ей).
  */
 export const articleHead = (a: Article) => {
   const url = articleUrl(a)
@@ -316,8 +316,8 @@ export const articleHead = (a: Article) => {
     inLanguage: a.lang,
     author: { '@type': 'Person', name: a.authorName },
     publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: organization.name },
-    datePublished: a.updated,
-    dateModified: a.updated,
+    datePublished: a.published,
+    dateModified: a.modified,
   }
   const pairs = a.blocks.flatMap((b) => (b.t === 'qa' ? [[plainText(b.q), plainText(b.a)] as [string, string]] : []))
   const scripts = [ld(article)]
@@ -336,7 +336,8 @@ export const articleHead = (a: Article) => {
       { property: 'og:type', content: 'article' },
       { property: 'og:url', content: url },
       { property: 'og:locale', content: OG_LOCALE[a.lang] },
-      { property: 'article:modified_time', content: a.updated },
+      { property: 'article:published_time', content: a.published },
+      { property: 'article:modified_time', content: a.modified },
       { property: 'og:image', content: ogImageUrl(a) },
       { property: 'og:image:type', content: 'image/png' },
       { property: 'og:image:width', content: '1200' },

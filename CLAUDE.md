@@ -73,10 +73,14 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
 
 ## Articles (RU/UK)
 
-- Text: `src/content/articles/*.md` (frontmatter `lang, slug, title, description, h1, author, updated, hreflang_pair` + markdown). `src/articles.ts` parses them
-  (h1/h2, lists, bold/italic/links, `**Q**\nA` FAQ blocks); `src/i18n/pages/Article.tsx` renders; JSON-LD Article + FAQPage: `articleHead()` in `src/seo-schema.ts`.
-- Each article has its own route file (`$lang.stati.*.tsx` for RU, `$lang.statti.*.tsx` for UK; wrong language → 404) and its address pair in `ARTICLE_GROUPS` (`src/i18n/lang.ts`)
-  — used by the header language switcher (RU ↔ UA only, no German version). Add both URLs to `public/sitemap.xml`. To update an article, replace the `.md` file (keep the slug).
+- Text: `src/content/articles/<lang>-<last slug segment>.md` (frontmatter: `slug, lang, title, description, h1, author, dates` + the pair address as `hreflang_pair` / `alternate_ru` / `alternate_uk`;
+  dates as `updated` or `datePublished` + `dateModified`; values may be in quotes). `src/articles.ts` parses them (h1/h2/h3, lists, `>` quote, table, bold/italic/links, `**Q**\nA` FAQ blocks, reading time);
+  `src/i18n/pages/Article.tsx` renders; JSON-LD Article + FAQPage: `articleHead()` in `src/seo-schema.ts`.
+- **New article = 4 steps:** (1) add both `.md` files and import them in `ARTICLES` (`src/articles.ts`); (2) add the RU/UK address pair to `ARTICLE_GROUPS` (`src/i18n/lang.ts`, drives the RU ↔ UA switcher);
+  (3) add both URLs to `public/sitemap.xml`; (4) optional cross-links: `RELATED` (`src/articles.ts`, "Читайте также" block under the FAQ) and the links at the bottom of `/ru|uk/avgs-coaching` (`articleLink*` in `src/i18n/*/programs.ts`).
+  Routes are generic (`$lang.stati.$slug.tsx` for RU, `$lang.statti.$slug.tsx` for UK; wrong language or unknown slug → 404). Author card: profile map `AUTHOR_PROFILE` in `Article.tsx`.
+- A markdown link to an article that does not exist yet (`/ru/stati/...`) is rendered as plain text until the article is added (no 404 links). Long dashes (—) in article texts are replaced by short ones (–), the owner prefers that.
+- No German version of articles; the header switcher shows RU ↔ UA only. To update an article, replace the `.md` file (keep the slug).
 - Social covers (og:image 1200×630) are generated on every build by `scripts/generate-og.mjs` (`prebuild`; satori + @resvg/resvg-js, fonts from @fontsource) into `public/og/`
   (git-ignored): `default.png` (site-wide default, set in `__root.tsx`) and `<lang>-<slug>.png` per article (set in `articleHead()`). New article → just add the `.md`; the file name must be
   `<lang>-<last slug segment>.md`. Social networks cache images by URL — after changing the design they may show the old cover for a while.

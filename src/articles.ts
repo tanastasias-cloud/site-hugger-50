@@ -3,13 +3,16 @@
 import { isTLang, SITE, type TLang } from "@/i18n/lang";
 import ruAvgsVoucher from "@/content/articles/ru-kak-poluchit-vaucher-avgs.md?raw";
 import ukAvgsVoucher from "@/content/articles/uk-yak-otrymaty-vaucher-avgs.md?raw";
+import ruAvgsBildung from "@/content/articles/ru-avgs-ili-bildungsgutschein.md?raw";
+import ukAvgsBildung from "@/content/articles/uk-avgs-chy-bildungsgutschein.md?raw";
 
 export type Block =
-  | { t: "h1" | "h2"; text: string }
-  | { t: "p"; text: string }
+  | { t: "h1" | "h2" | "h3"; text: string }
+  | { t: "p" | "quote"; text: string }
   | { t: "ul" | "ol"; items: string[] }
   | { t: "hr" }
-  | { t: "qa"; q: string; a: string };
+  | { t: "qa"; q: string; a: string }
+  | { t: "table"; head: string[]; rows: string[][] };
 
 export type Article = {
   lang: TLang;
@@ -27,10 +30,19 @@ export type Article = {
   authorName: string;
   /** Роль автора — вторая часть frontmatter-поля author (например «основательница GetGrow Academy») */
   authorRole: string;
-  /** Дата обновления, YYYY-MM-DD */
-  updated: string;
+  /** Дата публикации, YYYY-MM-DD (frontmatter: datePublished, иначе updated) */
+  published: string;
+  /** Дата обновления, YYYY-MM-DD (frontmatter: dateModified, иначе updated) */
+  modified: string;
+  /** Время чтения в минутах (по числу слов) */
+  readMinutes: number;
   blocks: Block[];
 };
+
+function unquote(v: string): string {
+  const m = v.match(/^(["'])(.*)\1$/s);
+  return m ? m[2] : v;
+}
 
 function parseFrontmatter(raw: string): { meta: Record<string, string>; body: string } {
   const m = raw.replace(/\r\n/g, "\n").match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -38,41 +50,141 @@ function parseFrontmatter(raw: string): { meta: Record<string, string>; body: st
   const meta: Record<string, string> = {};
   for (const line of m[1].split("\n")) {
     const i = line.indexOf(":");
-    if (i > 0) meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+    if (i > 0) meta[line.slice(0, i).trim()] = unquote(line.slice(i + 1).trim());
   }
   return { meta, body: m[2] };
 }
 
+const splitRow = (line: string): string[] =>
+  line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+
+/** Markdown (Teilmenge: #/##/###, Absätze, > Zitat, Listen, GFM-Tabelle, ---, «**Frage**\nAntwort») -> Blöcke. Zeile für Zeile. */
 function parseBlocks(body: string): Block[] {
   const blocks: Block[] = [];
-  for (const chunk of body.split(/\n{2,}/)) {
-    const lines = chunk.split("\n").filter((l) => l.trim() !== "");
-    if (lines.length === 0) continue;
-    const first = lines[0];
-    if (/^# /.test(first)) blocks.push({ t: "h1", text: first.slice(2).trim() });
-    else if (/^## /.test(first)) blocks.push({ t: "h2", text: first.slice(3).trim() });
-    else if (/^---+$/.test(first.trim())) blocks.push({ t: "hr" });
-    else if (lines.every((l) => /^- /.test(l))) blocks.push({ t: "ul", items: lines.map((l) => l.slice(2).trim()) });
-    else if (lines.every((l) => /^\d+\. /.test(l)))
-      blocks.push({ t: "ol", items: lines.map((l) => l.replace(/^\d+\. /, "").trim()) });
-    else {
-      const q = first.match(/^\*\*([^*]+)\*\*$/);
-      if (q && lines.length > 1) blocks.push({ t: "qa", q: q[1].trim(), a: lines.slice(1).join(" ").trim() });
-      else blocks.push({ t: "p", text: lines.join(" ").trim() });
+  const lines = body.split("\n");
+  let para: string[] = [];
+  let list: { t: "ul" | "ol"; items: string[] } | null = null;
+
+  const flushPara = () => {
+    if (para.length === 0) return;
+    const q = para[0].match(/^\*\*([^*]+)\*\*$/);
+    if (q && para.length > 1) blocks.push({ t: "qa", q: q[1].trim(), a: para.slice(1).join(" ").trim() });
+    else blocks.push({ t: "p", text: para.join(" ").trim() });
+    para = [];
+  };
+  const flushList = () => {
+    if (list) blocks.push(list);
+    list = null;
+  };
+  const flush = () => {
+    flushPara();
+    flushList();
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const trimmed = line.trim();
+    if (trimmed === "") {
+      flush();
+    } else if (/^# /.test(line)) {
+      flush();
+      blocks.push({ t: "h1", text: line.slice(2).trim() });
+    } else if (/^## /.test(line)) {
+      flush();
+      blocks.push({ t: "h2", text: line.slice(3).trim() });
+    } else if (/^### /.test(line)) {
+      flush();
+      blocks.push({ t: "h3", text: line.slice(4).trim() });
+    } else if (/^---+$/.test(trimmed)) {
+      flush();
+      blocks.push({ t: "hr" });
+    } else if (/^>/.test(line)) {
+      flush();
+      const quote: string[] = [];
+      while (i < lines.length && /^>/.test(lines[i])) quote.push(lines[i].replace(/^>\s?/, "").trim()), i++;
+      i--;
+      blocks.push({ t: "quote", text: quote.filter(Boolean).join(" ") });
+    } else if (/^\|/.test(trimmed)) {
+      flush();
+      const rows: string[][] = [];
+      while (i < lines.length && /^\|/.test(lines[i].trim())) rows.push(splitRow(lines[i])), i++;
+      i--;
+      const isSep = (r: string[]) => r.every((c) => /^:?-{3,}:?$/.test(c));
+      const [head, ...rest] = rows;
+      blocks.push({ t: "table", head, rows: rest.filter((r) => !isSep(r)) });
+    } else if (/^- /.test(line) || /^\d+\. /.test(line)) {
+      flushPara();
+      const t = /^- /.test(line) ? "ul" : "ol";
+      if (list && list.t !== t) flushList();
+      if (!list) list = { t, items: [] };
+      list.items.push(line.replace(/^(- |\d+\. )/, "").trim());
+    } else if (list) {
+      // Fortsetzungszeile eines Listenpunkts (ohne Leerzeile)
+      list.items[list.items.length - 1] += " " + trimmed;
+    } else {
+      para.push(trimmed);
     }
   }
+  flush();
   return blocks;
+}
+
+/** Reiner Text ohne Markdown-Zeichen. */
+export function plainText(md: string): string {
+  return md
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1");
+}
+
+const WORDS_PER_MINUTE = 160;
+
+function readMinutes(blocks: Block[]): number {
+  const text = blocks
+    .map((b) => {
+      switch (b.t) {
+        case "h1":
+        case "h2":
+        case "h3":
+        case "p":
+        case "quote":
+          return plainText(b.text);
+        case "ul":
+        case "ol":
+          return b.items.map(plainText).join(" ");
+        case "qa":
+          return plainText(b.q) + " " + plainText(b.a);
+        case "table":
+          return [...b.head, ...b.rows.flat()].join(" ");
+        default:
+          return "";
+      }
+    })
+    .join(" ");
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
 function build(raw: string): Article {
   const { meta, body } = parseFrontmatter(raw);
   if (!isTLang(meta.lang)) throw new Error(`article: bad lang ${meta.lang}`);
-  const pairLang = meta.hreflang_pair?.split("/")[1];
-  if (!isTLang(pairLang)) throw new Error(`article: bad hreflang_pair ${meta.hreflang_pair}`);
+  // Gegenseite: hreflang_pair (alt) oder alternate_ru / alternate_uk
+  const pairPath = meta.hreflang_pair ?? meta.alternate_uk ?? meta.alternate_ru;
+  const pairLang = pairPath?.split("/")[1];
+  if (!pairPath || !isTLang(pairLang)) throw new Error(`article: no pair address for ${meta.slug}`);
+  const published = meta.datePublished ?? meta.updated;
+  const modified = meta.dateModified ?? meta.updated;
+  if (!published || !modified) throw new Error(`article: no dates for ${meta.slug}`);
+  const blocks = parseBlocks(body);
   return {
     lang: meta.lang,
     path: meta.slug,
-    pairPath: meta.hreflang_pair,
+    pairPath,
     pairLang,
     title: meta.title,
     description: meta.description,
@@ -80,26 +192,24 @@ function build(raw: string): Article {
     author: meta.author,
     authorName: meta.author.split(",")[0].trim(),
     authorRole: (meta.author.split(",")[1] ?? "").trim(),
-    updated: meta.updated,
-    blocks: parseBlocks(body),
+    published,
+    modified,
+    readMinutes: readMinutes(blocks),
+    blocks,
   };
 }
 
-export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher)];
+export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung)];
 
-export function articleByPath(path: string): Article {
-  const a = ARTICLES.find((x) => x.path === path);
-  if (!a) throw new Error(`article not found: ${path}`);
-  return a;
+export function articleByPath(path: string): Article | undefined {
+  return ARTICLES.find((x) => x.path === path);
 }
 
-/** Markdown-Auszeichnung (**fett**, *kursiv*, [text](url)) entfernen -> reiner Text (für JSON-LD). */
-export function plainText(md: string): string {
-  return md
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/\*\*([^*]+)\*\*/g, "$1")
-    .replace(/\*([^*]+)\*/g, "$1");
-}
+/** «Читайте также»: у статьи (адрес) -> адреса статей, на которые она ссылается блоком в конце (вне текста .md). */
+export const RELATED: Record<string, string[]> = {
+  "/ru/stati/kak-poluchit-vaucher-avgs": ["/ru/stati/avgs-ili-bildungsgutschein"],
+  "/uk/statti/yak-otrymaty-vaucher-avgs": ["/uk/statti/avgs-chy-bildungsgutschein"],
+};
 
 export const articleUrl = (a: Pick<Article, "path">) => `${SITE}${a.path}`;
 

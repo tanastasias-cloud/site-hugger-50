@@ -409,4 +409,14 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/kak-poluchit-vaucher-avgs"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/yak-otrymaty-vaucher-avgs"/>
   </url>
+  <url>
+    <loc>https://getgrow.academy/ru/stati/avgs-ili-bildungsgutschein</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/avgs-ili-bildungsgutschein"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/avgs-chy-bildungsgutschein"/>
+  </url>
+  <url>
+    <loc>https://getgrow.academy/uk/statti/avgs-chy-bildungsgutschein</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/avgs-ili-bildungsgutschein"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/avgs-chy-bildungsgutschein"/>
+  </url>
 </urlset>
