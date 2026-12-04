@@ -5,6 +5,8 @@ import ruAvgsVoucher from "@/content/articles/ru-kak-poluchit-vaucher-avgs.md?ra
 import ukAvgsVoucher from "@/content/articles/uk-yak-otrymaty-vaucher-avgs.md?raw";
 import ruAvgsBildung from "@/content/articles/ru-avgs-ili-bildungsgutschein.md?raw";
 import ukAvgsBildung from "@/content/articles/uk-avgs-chy-bildungsgutschein.md?raw";
+import ru16k from "@/content/articles/ru-kouching-16k.md?raw";
+import uk16k from "@/content/articles/uk-kouching-16k.md?raw";
 
 export type Block =
   | { t: "h1" | "h2" | "h3"; text: string }
@@ -212,7 +214,7 @@ function build(raw: string): Article {
   };
 }
 
-export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung)];
+export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung), build(ru16k), build(uk16k)];
 
 export function articleByPath(path: string): Article | undefined {
   return ARTICLES.find((x) => x.path === path);

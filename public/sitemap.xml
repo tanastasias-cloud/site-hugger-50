@@ -419,4 +419,14 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/avgs-ili-bildungsgutschein"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/avgs-chy-bildungsgutschein"/>
   </url>
+  <url>
+    <loc>https://getgrow.academy/ru/stati/kouching-16k</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/kouching-16k"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/kouching-16k"/>
+  </url>
+  <url>
+    <loc>https://getgrow.academy/uk/statti/kouching-16k</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/kouching-16k"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/kouching-16k"/>
+  </url>
 </urlset>

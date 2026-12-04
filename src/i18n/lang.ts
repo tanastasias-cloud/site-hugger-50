@@ -52,6 +52,7 @@ export function hasTranslation(base: string): boolean {
 export const ARTICLE_GROUPS: Array<Record<TLang, string>> = [
   { ru: "/ru/stati/kak-poluchit-vaucher-avgs", uk: "/uk/statti/yak-otrymaty-vaucher-avgs" },
   { ru: "/ru/stati/avgs-ili-bildungsgutschein", uk: "/uk/statti/avgs-chy-bildungsgutschein" },
+  { ru: "/ru/stati/kouching-16k", uk: "/uk/statti/kouching-16k" },
 ];
 
 /** Статья «Как получить ваучер AVGS» на нужном языке (ссылка внизу страниц /ru|uk/avgs-coaching). */

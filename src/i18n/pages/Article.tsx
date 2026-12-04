@@ -79,24 +79,28 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
           </div>,
         );
         break;
-      case "table":
+      case "table": {
+        // Tabelle ohne Kopfzeile (| | |): kein <thead>, Zeilentitel links, Werte rechts (Klasse article-table--plain)
+        const plain = b.head.every((c) => c === "");
         // Tabelle bleibt auch mobil eine Tabelle (CSS: Zeilenname über die ganze Breite, darunter zwei Spalten).
         // role-Attribute: Tabellen-Semantik bleibt trotz display:grid erhalten
         out.push(
           <div className="article-table-wrap" key={i}>
-            <table className="article-table" role="table">
+            <table className={plain ? "article-table article-table--plain" : "article-table"} role="table">
               {b.caption && <caption>{inline(b.caption)}</caption>}
-              <thead role="rowgroup">
-                <tr role="row">
-                  {b.head.map((c, j) =>
-                    c === "" ? (
-                      <td key={j} role="presentation" />
-                    ) : (
-                      <th scope="col" role="columnheader" key={j}>{inline(c)}</th>
-                    ),
-                  )}
-                </tr>
-              </thead>
+              {!plain && (
+                <thead role="rowgroup">
+                  <tr role="row">
+                    {b.head.map((c, j) =>
+                      c === "" ? (
+                        <td key={j} role="presentation" />
+                      ) : (
+                        <th scope="col" role="columnheader" key={j}>{inline(c)}</th>
+                      ),
+                    )}
+                  </tr>
+                </thead>
+              )}
               <tbody role="rowgroup">
                 {b.rows.map((r, ri) => (
                   <tr role="row" key={ri}>
@@ -114,6 +118,7 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
           </div>,
         );
         break;
+      }
       case "hr":
         // «Читайте также», «Поделиться» и карточка автора стоят перед линией и строкой источников
         if (!cardPlaced) {
@@ -213,6 +218,7 @@ const T: Record<
     crumb: {
       "/ru/stati/kak-poluchit-vaucher-avgs": "Как получить ваучер AVGS",
       "/ru/stati/avgs-ili-bildungsgutschein": "AVGS или Bildungsgutschein",
+      "/ru/stati/kouching-16k": "Коучинг по §16k",
     },
   },
   uk: {
@@ -229,6 +235,7 @@ const T: Record<
     crumb: {
       "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS",
       "/uk/statti/avgs-chy-bildungsgutschein": "AVGS чи Bildungsgutschein",
+      "/uk/statti/kouching-16k": "Коучинг за §16k",
     },
   },
 };

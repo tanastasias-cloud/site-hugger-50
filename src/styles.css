@@ -1247,6 +1247,9 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-table thead th:nth-child(2), .article-table thead th:nth-child(3) { width: 35%; }
 .article-table tbody th { font-weight: 600; color: var(--forest); }
 .article-table tbody tr:last-child th, .article-table tbody tr:last-child td { border-bottom: 2px solid #1A2E26; }
+/* таблица без шапки («Программа коротко»): 2px сверху и снизу, первый столбец 30% */
+.article-table--plain tbody tr:first-child th, .article-table--plain tbody tr:first-child td { border-top: 2px solid #1A2E26; }
+.article-table--plain tbody tr:first-child th { width: 30%; }
 @media (max-width: 700px) {
   .article-table, .article-table thead, .article-table tbody { display: block; }
   .article-table caption { display: block; }
@@ -1260,6 +1263,12 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
   .article-table tbody th { grid-column: 1 / -1; padding-top: 14px; padding-bottom: 2px; }
   .article-table tbody tr:last-child { border-bottom: 2px solid #1A2E26; padding-bottom: 6px; }
   .article-table tbody tr:last-child th, .article-table tbody tr:last-child td { border-bottom: 0; }
+  /* без шапки: название строки отдельной строкой, под ним значение на всю ширину */
+  .article-table--plain tr { grid-template-columns: 1fr; }
+  .article-table--plain tbody tr:first-child { border-top: 2px solid #1A2E26; }
+  .article-table--plain tbody tr:first-child th, .article-table--plain tbody tr:first-child td { border-top: 0; }
+  .article-table--plain tbody th { grid-column: auto; padding-bottom: 0; }
+  .article-table--plain tbody td { padding-top: 2px; padding-bottom: 10px; }
 }
 /* «Читайте также» */
 .article-related { margin: 40px 0 0; }
