@@ -13,6 +13,8 @@
 @import "@fontsource/golos-text/400.css";
 @import "@fontsource/golos-text/600.css";
 @import "@fontsource/golos-text/700.css";
+@import "@fontsource-variable/literata/opsz.css";
+@import "@fontsource-variable/literata/opsz-italic.css";
 @import "@fontsource/cormorant-garamond/300.css";
 @import "@fontsource/cormorant-garamond/400.css";
 @import "@fontsource/cormorant-garamond/500.css";
@@ -1180,9 +1182,10 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 /* .gg-body имеет overflow-x:hidden — это ломает position:sticky (закреплённая шапка таблицы).
    На статьях заменяем на clip: то же обрезание, но без контейнера прокрутки. */
 .gg-body:has(.article-page) { overflow-x: clip; overflow-y: visible; }
-.article-page { --font-body: "Golos Text", sans-serif; --article-header-h: 96px; }
-.article-body { max-width: 720px; margin: 0 auto; font-family: var(--font-body); font-size: 18px; font-weight: 400; line-height: 1.7; color: #2A2A2A; }
-.article-body p, .article-body li, .article-body blockquote, .article-body td, .article-body th { font-family: var(--font-body); font-weight: 400; font-size: 18px; line-height: 1.7; color: #2A2A2A; }
+.article-page { --font-body: "Golos Text", sans-serif; --font-article: "Literata Variable", "Literata", Georgia, "Times New Roman", serif; --article-header-h: 96px; }
+.article-body { max-width: 660px; margin: 0 auto; font-family: var(--font-body); font-size: 18px; font-weight: 400; line-height: 1.7; color: #222; }
+/* текст статьи — Literata (журнальная антиква); шапка, меню, кнопки, подписи остаются на Golos Text */
+.article-body p, .article-body li, .article-body blockquote, .article-body td, .article-body th { font-family: var(--font-article); font-weight: 400; font-size: 18px; line-height: 1.7; color: #222; text-align: left; font-optical-sizing: auto; }
 .article-body h2 { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 500; line-height: 1.15; color: var(--forest); margin: 44px 0 14px; }
 .article-body p { margin: 0 0 16px; }
 .article-body a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
@@ -1191,7 +1194,7 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-link { max-width: 780px; margin: 28px 0 0; font-size: 16px; }
 .article-link a { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 /* шапка: хлебные крошки, бейдж, H1 с акцентом, строка автора */
-.article-page .page-hero.simple > * { max-width: 720px; }
+.article-page .page-hero.simple > * { max-width: 660px; }
 .article-page .breadcrumb, .article-page .hero-kicker, .article-byline { font-family: var(--font-body); }
 .article-kicker-row { margin-bottom: 20px; }
 .article-page .hero-kicker { display: inline-block; margin-bottom: 0; }
@@ -1211,6 +1214,12 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-callout { background: var(--sage); border-left: 3px solid var(--mint); padding: 20px 24px; margin: 8px 0 24px; }
 .article-body blockquote.article-callout { margin: 8px 0 24px; font-style: normal; quotes: none; }
 .article-body blockquote.article-callout::before, .article-body blockquote.article-callout::after { content: none; }
+/* «Коротко» — аннотация в начале статьи: тонкие линии сверху и снизу, подпись мелкими заглавными, текст курсивом */
+.article-lead { background: none; border-top: 1px solid #1A2E26; border-bottom: 1px solid #1A2E26; padding: 20px 0; margin: 8px 0 28px; }
+.article-body blockquote.article-lead { margin: 8px 0 28px; font-style: italic; quotes: none; }
+.article-body blockquote.article-lead::before, .article-body blockquote.article-lead::after { content: none; }
+.article-lead-label { font-family: var(--font-body); font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3D6B55; line-height: 1.3; margin: 0 0 8px; }
+.article-body .article-lead p { font-family: var(--font-article); font-size: 17px; font-style: italic; line-height: 1.7; color: #222; margin: 0; }
 /* абзац из одной ссылки — кнопка-переход */
 .article-body p.article-go { margin: 28px 0; }
 .article-body p.article-go a { display: inline-block; background: var(--forest); color: #fff; text-decoration: none; padding: 16px 28px; font-size: 16px; letter-spacing: 0.2px; line-height: 1.5; transition: background 0.2s; }
@@ -1221,34 +1230,36 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-body .article-cta-card .gg-cta { display: inline-block; color: #fff; text-decoration: none; font-family: var(--font-body); font-weight: 600; font-size: 12px; line-height: 1.3; }
 .article-body .article-cta-card .gg-cta:hover { background: var(--green); }
 /* подраздел (###) */
-.article-body h3.article-h3 { font-family: 'Tenor Sans', sans-serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3px; line-height: 1.3; color: var(--forest); margin: 32px 0 10px; }
+.article-body h3.article-h3 { font-family: var(--font-article); font-size: 20px; font-weight: 600; letter-spacing: 0; line-height: 1.35; color: var(--forest); margin: 32px 0 10px; font-optical-sizing: auto; }
 /* частые вопросы: жирный вопрос, зелёная полоса слева */
 .article-faq { display: flex; flex-direction: column; gap: 32px; margin-top: 12px; }
 .article-qa { border-left: 2px solid #3D6B55; padding: 2px 0 2px 22px; }
-.article-qa h3 { font-family: var(--font-body); font-weight: 600; font-size: 20px; line-height: 1.4; letter-spacing: 0; color: var(--forest); margin: 0 0 8px; }
+.article-qa h3 { font-family: var(--font-article); font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: 0; color: var(--forest); margin: 0 0 8px; font-optical-sizing: auto; }
 .article-qa p { margin: 0; }
-/* таблица сравнения. Десктоп: 30/35/35, вертикальная линия между AVGS и Bildungsgutschein.
+/* таблица сравнения в журнальном стиле: только горизонтальные линии (2px сверху, 1px под шапкой, 2px внизу), без заливки.
    Телефон (до 700px): остаётся таблицей — название строки на всю ширину, под ним два столбца, шапка закреплена. */
-.article-table-wrap { margin: 20px 0 28px; }
+.article-table-wrap { margin: 24px 0 32px; }
 .article-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.article-table th, .article-table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #e8efeb; font-size: 16px; line-height: 1.5; overflow-wrap: break-word; }
-.article-table thead th { font-size: 16px; font-weight: 600; color: #3D6B55; border-bottom: 2px solid #3D6B55; text-transform: none; letter-spacing: 0; }
+.article-table caption { caption-side: top; text-align: left; font-family: var(--font-article); font-size: 15px; font-style: italic; line-height: 1.5; color: #222; padding: 0 0 10px; }
+.article-table th, .article-table td { text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border: 0; background: none; font-size: 16px; line-height: 1.5; overflow-wrap: break-word; }
+.article-table thead th, .article-table thead td { font-weight: 600; color: #3D6B55; border-top: 2px solid #1A2E26; border-bottom: 1px solid #1A2E26; }
 .article-table thead th:nth-child(1), .article-table thead td:nth-child(1) { width: 30%; }
 .article-table thead th:nth-child(2), .article-table thead th:nth-child(3) { width: 35%; }
 .article-table tbody th { font-weight: 600; color: var(--forest); }
-.article-table th:nth-child(3), .article-table td:nth-child(3) { border-left: 1px solid #E3ECE7; }
-.article-table tbody tr:nth-child(even) { background: #f9fbfa; }
+.article-table tbody tr:last-child th, .article-table tbody tr:last-child td { border-bottom: 2px solid #1A2E26; }
 @media (max-width: 700px) {
   .article-table, .article-table thead, .article-table tbody { display: block; }
-  .article-table tr { display: grid; grid-template-columns: 1fr 1fr; }
-  .article-table thead { position: sticky; top: var(--article-header-h); z-index: 5; background: #fff; border-bottom: 2px solid #3D6B55; }
+  .article-table caption { display: block; }
+  .article-table tr { display: grid; grid-template-columns: 0.9fr 1.1fr; }
+  .article-table thead { position: sticky; top: var(--article-header-h); z-index: 5; background: #fff; border-top: 2px solid #1A2E26; border-bottom: 1px solid #1A2E26; }
   .article-table thead td:first-child { display: none; }
-  .article-table thead th:nth-child(2), .article-table thead th:nth-child(3) { width: auto; }
-  .article-table th, .article-table td { padding: 10px 12px; font-size: 15px; border-bottom: none; }
-  .article-table thead th { font-size: 15px; border-bottom: none; }
-  .article-table tbody tr { border-bottom: 1px solid #e8efeb; background: #fff; }
-  .article-table tbody tr:nth-child(even) { background: #fff; }
-  .article-table tbody th { grid-column: 1 / -1; background: #F4F8F5; font-size: 15px; font-weight: 600; }
+  .article-table thead th, .article-table thead td { border: 0; }
+  .article-table thead th:nth-child(1), .article-table thead td:nth-child(1), .article-table thead th:nth-child(2), .article-table thead th:nth-child(3) { width: auto; }
+  .article-table th, .article-table td { padding: 6px 12px 6px 0; font-size: 15px; }
+  .article-table th:nth-child(3), .article-table td:nth-child(3) { padding-left: 12px; }
+  .article-table tbody th { grid-column: 1 / -1; padding-top: 14px; padding-bottom: 2px; }
+  .article-table tbody tr:last-child { border-bottom: 2px solid #1A2E26; padding-bottom: 6px; }
+  .article-table tbody tr:last-child th, .article-table tbody tr:last-child td { border-bottom: 0; }
 }
 /* «Читайте также» */
 .article-related { margin: 40px 0 0; }
@@ -1267,11 +1278,12 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-author-name { font-family: 'Tenor Sans', sans-serif; font-size: 20px; color: var(--forest); letter-spacing: 0.3px; }
 .article-author-role { font-size: 15px; line-height: 1.6; color: #4a5a52; margin: 4px 0 12px; }
 .article-body .article-author-link { font-size: 15px; font-weight: 600; }
-/* источники — списком, каждая ссылка с новой строки */
-.article-sources { font-size: 15px; line-height: 1.5; color: #3D6B55; }
-.article-sources-label { font-weight: 600; margin-bottom: 6px; }
-.article-sources ul { list-style: none; margin: 0; padding: 0; }
-.article-sources li { font-size: 15px; line-height: 1.5; margin: 0 0 6px; color: #3D6B55; }
+/* источники: заголовок и нумерованный список */
+.article-sources { font-family: var(--font-article); color: #3D6B55; }
+.article-body h2.article-sources-title { font-family: var(--font-article); font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--forest); margin: 0 0 8px; letter-spacing: 0; }
+.article-sources ol { list-style: decimal; margin: 0; padding: 0 0 0 1.6em; }
+.article-body .article-sources li { font-family: var(--font-article); font-size: 15px; line-height: 1.5; margin: 0 0 6px; padding-left: 4px; color: #3D6B55; }
+.article-sources li::marker { color: #3D6B55; }
 .article-body .article-sources a { color: #3D6B55; font-size: 15px; }
 /* линия между блоком записи и подвалом */
 .article-page .cta-strip { border-bottom: 1px solid rgba(127, 196, 160, 0.25); }

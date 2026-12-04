@@ -12,7 +12,7 @@ export type Block =
   | { t: "ul" | "ol"; items: string[] }
   | { t: "hr" }
   | { t: "qa"; q: string; a: string }
-  | { t: "table"; head: string[]; rows: string[][] };
+  | { t: "table"; head: string[]; rows: string[][]; caption?: string };
 
 export type Article = {
   lang: TLang;
@@ -71,6 +71,8 @@ function parseBlocks(body: string): Block[] {
   let list: { t: "ul" | "ol"; items: string[] } | null = null;
   // Пометка <!-- cta --> перед абзацем: абзац выводится карточкой с кнопкой «Записаться» (текст абзаца не меняется)
   let ctaNext = false;
+  // Пометка <!-- caption: Таблица 1. … --> перед таблицей: подпись над таблицей
+  let captionNext: string | undefined;
 
   const flushPara = () => {
     if (para.length === 0) return;
@@ -97,6 +99,9 @@ function parseBlocks(body: string): Block[] {
     } else if (/^<!--\s*cta\s*-->$/.test(trimmed)) {
       flush();
       ctaNext = true;
+    } else if (/^<!--\s*caption:/.test(trimmed)) {
+      flush();
+      captionNext = trimmed.replace(/^<!--\s*caption:\s*/, "").replace(/\s*-->$/, "").trim();
     } else if (/^# /.test(line)) {
       flush();
       blocks.push({ t: "h1", text: line.slice(2).trim() });
@@ -122,7 +127,8 @@ function parseBlocks(body: string): Block[] {
       i--;
       const isSep = (r: string[]) => r.every((c) => /^:?-{3,}:?$/.test(c));
       const [head, ...rest] = rows;
-      blocks.push({ t: "table", head, rows: rest.filter((r) => !isSep(r)) });
+      blocks.push({ t: "table", head, rows: rest.filter((r) => !isSep(r)), caption: captionNext });
+      captionNext = undefined;
     } else if (/^- /.test(line) || /^\d+\. /.test(line)) {
       flushPara();
       const t = /^- /.test(line) ? "ul" : "ol";
@@ -167,7 +173,7 @@ function readMinutes(blocks: Block[]): number {
         case "qa":
           return plainText(b.q) + " " + plainText(b.a);
         case "table":
-          return [...b.head, ...b.rows.flat()].join(" ");
+          return [b.caption ?? "", ...b.head, ...b.rows.flat()].join(" ");
         default:
           return "";
       }

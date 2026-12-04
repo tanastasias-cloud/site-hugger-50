@@ -34,9 +34,23 @@ function inline(text: string): ReactNode[] {
   });
 }
 
+/** «Коротко»: аннотация в начале статьи — подпись мелкими заглавными, под ней текст курсивом. Без подписи (нет **Label**) — только текст. */
+function leadBlock(text: string, key: number, Tag: "blockquote" | "div") {
+  const m = text.match(/^\*\*([^*]+)\*\*\s*([\s\S]*)$/);
+  const label = m ? m[1].replace(/[.:]\s*$/, "").trim() : "";
+  const body = m ? m[2] : text;
+  return (
+    <Tag className="article-lead" key={key}>
+      {label && <div className="article-lead-label">{label}</div>}
+      <p>{inline(body)}</p>
+    </Tag>
+  );
+}
+
 function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta: ReactNode, share: (key: string) => ReactNode): ReactNode[] {
   const out: ReactNode[] = [];
   let cardPlaced = false;
+  let leadDone = false; // первая выноска («Коротко») — аннотация, следующие («Совет») — обычная выноска
   for (let i = 0; i < blocks.length; i++) {
     const b = blocks[i];
     switch (b.t) {
@@ -49,7 +63,12 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
         out.push(<h3 className="article-h3" key={i}>{inline(b.text)}</h3>);
         break;
       case "quote":
-        out.push(<blockquote className="article-callout" key={i}>{inline(b.text)}</blockquote>);
+        if (!leadDone) {
+          leadDone = true;
+          out.push(leadBlock(b.text, i, "blockquote"));
+        } else {
+          out.push(<blockquote className="article-callout" key={i}>{inline(b.text)}</blockquote>);
+        }
         break;
       case "cta":
         // Абзац с пометкой <!-- cta --> в markdown: карточка с кнопкой «Записаться на первую встречу»
@@ -66,6 +85,7 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
         out.push(
           <div className="article-table-wrap" key={i}>
             <table className="article-table" role="table">
+              {b.caption && <caption>{inline(b.caption)}</caption>}
               <thead role="rowgroup">
                 <tr role="row">
                   {b.head.map((c, j) =>
@@ -134,12 +154,12 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
         if (after && links.length > 0 && onlyLinks) {
           out.push(
             <div className="article-sources" key={i}>
-              <div className="article-sources-label">{b.text.split("[")[0].trim()}</div>
-              <ul>
+              <h2 className="article-sources-title">{b.text.split("[")[0].trim().replace(/:\s*$/, "")}</h2>
+              <ol>
                 {links.map((l, j) => (
                   <li key={j}>{inline(l)}</li>
                 ))}
-              </ul>
+              </ol>
             </div>,
           );
           break;
@@ -147,6 +167,11 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
         const isGo = /^\[[^\]]+\]\([^)]+\)$/.test(b.text); // Absatz nur aus einem Link -> Button
         // «Коротко:», «Совет:» — fette Beschriftung mit Doppelpunkt UND Text dahinter (reine Fettzeile vor einer Liste ist keine Box)
         const isCallout = !isGo && /^\*\*[^*]+:\*\*\s*\S/.test(b.text);
+        if (isCallout && !leadDone) {
+          leadDone = true;
+          out.push(leadBlock(b.text, i, "div"));
+          break;
+        }
         const cls = isGo ? "article-go" : isCallout ? "article-callout" : undefined;
         out.push(<p key={i} className={cls}>{inline(b.text)}</p>);
         break;
