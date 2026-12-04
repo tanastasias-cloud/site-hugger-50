@@ -67,5 +67,12 @@ export function articleLangPaths(pathname: string): Record<TLang, string> | null
   return ARTICLE_GROUPS.find((g) => g.ru === clean || g.uk === clean) ?? null;
 }
 
+/** Страницы про §16k: в подвале «§ 45 SGB III и § 16k SGB II» (страницы программы /16k-coaching и статьи про §16k). */
+export function is16kPage(pathname: string): boolean {
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return basePath(clean) === "/16k-coaching" || ARTICLE_GROUPS_16K.includes(clean);
+}
+const ARTICLE_GROUPS_16K = ["/ru/stati/kouching-16k", "/uk/statti/kouching-16k"];
+
 export const HTML_LANG: Record<Lang, string> = { de: "de", ru: "ru", uk: "uk" };
 export const OG_LOCALE: Record<TLang, string> = { ru: "ru_RU", uk: "uk_UA" };

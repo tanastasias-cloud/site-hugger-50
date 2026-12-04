@@ -47,3 +47,6 @@ data/*.db-shm
 
 # Обложки для соцсетей — создаются при сборке (scripts/generate-og.mjs)
 public/og/
+
+# IndexNow: хэши страниц, уже отправленных в поисковики (создаётся на сервере)
+data/indexnow-state.json

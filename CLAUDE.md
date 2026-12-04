@@ -44,6 +44,10 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
 ```
 
 5. Verify the live site (status codes, content, browser), check `journalctl -u getgrow.service --since '1 minute ago'`.
+5b. **IndexNow** (tell Bing/Yandex/etc. about new or changed pages; Google is not covered, that is Search Console):
+   `ssh hetzner-getgrow "cd /var/www/getgrow && sudo -u getgrow bun scripts/indexnow.mjs"` — compares the live pages of `sitemap.xml` with `data/indexnow-state.json`
+   and POSTs only new/changed URLs to https://api.indexnow.org/indexnow (expect HTTP 200 or 202). `--all` sends everything, `--dry-run` only lists. Key file: `public/<key>.txt`
+   (public by design, served at https://getgrow.academy/<key>.txt). New pages must be in `public/sitemap.xml` to be sent.
 6. **Always remove your temporary key afterwards** (`sed -i '/claude-code-temp-deploy/d' /root/.ssh/authorized_keys`); only her key
    `anastasia-mac` must stay. Confirm the temp key is rejected.
 
@@ -69,6 +73,9 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
   «безкоштовна перша зустріч», UE → «академический час (45 минут)». German term in brackets at first mention on a page. Never promise a job.
 - SEO: `pageHead(path, lang)` in `src/seo-schema.ts` gives canonical (self), hreflang de/ru/uk/x-default, og:url; every new page needs it.
   `public/sitemap.xml` lists all three versions of each page with hreflang. `<html lang>` is set in `__root.tsx` from the URL.
+- Meta description (+ og:description): page descriptions are listed in `src/seo-descriptions.ts` (key = full path like `/ru/coaches/yuliia-zaienchyk`) and applied in `pageHead()`; they override the description set in
+  the page itself (`mergeHead` lets later meta override same name/property). Article descriptions live in the frontmatter of their `.md` files. Length 110-165 characters.
+- Footer disclaimer: `UI[lang].footer.disclaimer`; on the §16k pages (`/16k-coaching` in all languages and the §16k articles, see `is16kPage` in `src/i18n/lang.ts`) the text is `disclaimer16k` ("§ 45 SGB III und/и § 16k SGB II").
 - Allura has no Cyrillic: `html[lang=ru|uk]` CSS swaps accent words to Cormorant Garamond italic. Impressum/Datenschutz/Event stay German only.
 
 ## Articles (RU/UK)

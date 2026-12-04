@@ -26,6 +26,7 @@
 import { localizedPath, OG_LOCALE, SITE, TLANGS, type Lang, type TLang } from '@/i18n/lang'
 import { CONTENT } from '@/i18n'
 import { articleUrl, ogImageUrl, plainText, type Article } from '@/articles'
+import { META_DESCRIPTIONS } from '@/seo-descriptions'
 
 const ADDRESS = {
   '@type': 'PostalAddress',
@@ -209,9 +210,17 @@ const alternates = (base: string) => [
  */
 export const pageHead = (path: string, lang: Lang = 'de') => {
   const url = `${SITE}${localizedPath(lang, path)}`
+  // Единый список описаний (src/seo-descriptions.ts) перекрывает описание, заданное в самой странице (см. mergeHead)
+  const description = META_DESCRIPTIONS[localizedPath(lang, path)]
   return {
     links: [{ rel: 'canonical', href: url }, ...alternates(path)],
     meta: [
+      ...(description
+        ? [
+            { name: 'description', content: description },
+            { property: 'og:description', content: description },
+          ]
+        : []),
       { property: 'og:url', content: url },
       ...(lang === 'de' ? [] : [{ property: 'og:locale', content: OG_LOCALE[lang as TLang] }]),
     ],

@@ -3,7 +3,7 @@ slug: /uk/statti/avgs-chy-bildungsgutschein
 lang: uk
 alternate_ru: /ru/stati/avgs-ili-bildungsgutschein
 title: "AVGS чи Bildungsgutschein: у чому різниця і що обрати | GetGrow Academy"
-description: "AVGS – це ваучер, щоб знайти роботу з допомогою коуча. Bildungsgutschein – на перенавчання і курси. Простими словами: чим вони відрізняються і як попросити потрібний ваучер у джобцентрі чи Агентурі з праці."
+description: "AVGS: ваучер, щоб знайти роботу з коучем. Bildungsgutschein: на перенавчання і курси. Чим вони відрізняються і як попросити потрібний ваучер у джобцентрі."
 h1: "AVGS чи Bildungsgutschein: у чому різниця"
 author: "Анастасія Луніна, співзасновниця GetGrow Academy"
 datePublished: 2026-12-02

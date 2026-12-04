@@ -8,7 +8,7 @@ type Ui = {
   };
   footer: {
     email: string; phone: string; website: string; imprint: string; privacy: string;
-    disclaimer: string; rights: string; inclusive: string; prideAlt: string;
+    disclaimer: string; disclaimer16k: string; rights: string; inclusive: string; prideAlt: string;
   };
   switcherLabel: string;
   logoAlt: string;
@@ -25,6 +25,7 @@ const de: Ui = {
   footer: {
     email: "E-Mail", phone: "Telefon", website: "Website", imprint: "Impressum", privacy: "Datenschutz",
     disclaimer: "Keine Gewährleistung auf Vermittlungserfolg. § 45 SGB III.",
+    disclaimer16k: "Keine Gewährleistung auf Vermittlungserfolg. § 45 SGB III und § 16k SGB II.",
     rights: "Alle Rechte vorbehalten.",
     inclusive: "Ein sicherer und inklusiver Raum für alle – LGBTQIA+-freundlich",
     prideAlt: "Progress-Pride-Flagge",
@@ -44,6 +45,7 @@ const ru: Ui = {
   footer: {
     email: "Эл. почта", phone: "Телефон", website: "Сайт", imprint: "Impressum (DE)", privacy: "Datenschutz (DE)",
     disclaimer: "Мы не гарантируем результат трудоустройства. § 45 SGB III.",
+    disclaimer16k: "Мы не гарантируем результат трудоустройства. § 45 SGB III и § 16k SGB II.",
     rights: "Все права защищены.",
     inclusive: "Безопасное и инклюзивное пространство для всех — дружелюбно к ЛГБТКИА+ (LGBTQIA+)",
     prideAlt: "Флаг прайда (Progress Pride)",
@@ -63,6 +65,7 @@ const uk: Ui = {
   footer: {
     email: "Ел. пошта", phone: "Телефон", website: "Сайт", imprint: "Impressum (DE)", privacy: "Datenschutz (DE)",
     disclaimer: "Ми не гарантуємо результат працевлаштування. § 45 SGB III.",
+    disclaimer16k: "Ми не гарантуємо результат працевлаштування. § 45 SGB III і § 16k SGB II.",
     rights: "Усі права захищено.",
     inclusive: "Безпечний та інклюзивний простір для всіх — дружній до ЛГБТКІА+ (LGBTQIA+)",
     prideAlt: "Прапор прайду (Progress Pride)",

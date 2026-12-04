@@ -1,9 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { UI } from "@/i18n/ui";
-import type { Lang } from "@/i18n/lang";
+import { is16kPage, type Lang } from "@/i18n/lang";
 
 export function SiteFooter({ lang = "de" }: { lang?: Lang }) {
   const t = UI[lang].footer;
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
     <footer className="gg-footer">
       <div className="footer-logo" aria-label="GetGrow Academy Berlin">
@@ -59,7 +60,7 @@ export function SiteFooter({ lang = "de" }: { lang?: Lang }) {
       <div className="footer-bottom">
         <div className="footer-bottom-text">
           <div className="footer-disclaimer">
-            {t.disclaimer}
+            {is16kPage(pathname) ? t.disclaimer16k : t.disclaimer}
           </div>
           <div className="footer-copyright">
             © {new Date().getFullYear()} GetGrow Academy GmbH · {t.rights}
