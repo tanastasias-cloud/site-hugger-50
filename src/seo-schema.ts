@@ -20,7 +20,7 @@
  * Если в маршруте уже есть head() со своими meta — объедините массивы
  * (meta / links / scripts), а не заменяйте их.
  *
- * ВАЖНО: при переезде из Mindspace Krausenstraße поменять адрес в ADDRESS ниже.
+ * ВАЖНО: при переезде поменять адрес (сейчас: c/o Mindspace, Friedrichstraße 68) в ADDRESS ниже.
  */
 
 import { localizedPath, OG_LOCALE, SITE, TLANGS, type Lang, type TLang } from '@/i18n/lang'
@@ -30,7 +30,7 @@ import { META_DESCRIPTIONS } from '@/seo-descriptions'
 
 const ADDRESS = {
   '@type': 'PostalAddress',
-  streetAddress: 'c/o Mindspace, Krausenstraße 9/10',
+  streetAddress: 'c/o Mindspace, Friedrichstraße 68',
   postalCode: '10117',
   addressLocality: 'Berlin',
   addressRegion: 'Berlin',
@@ -171,7 +171,7 @@ const avgsFaq = faq([
   ],
   [
     'Wo findet das Coaching statt?',
-    'Hybrid: online und in Präsenz in unseren Räumen im Mindspace, Krausenstraße 9/10, 10117 Berlin (Mitte). Sie wählen das Format, das zu Ihrem Alltag passt — oder kombinieren beide.',
+    'Hybrid: online und in Präsenz in unseren Räumen im Mindspace, Friedrichstraße 68, 10117 Berlin (Mitte). Sie wählen das Format, das zu Ihrem Alltag passt — oder kombinieren beide.',
   ],
   [
     'Was passiert, wenn ich abbreche oder die Maßnahme nicht zu mir passt?',

@@ -164,7 +164,7 @@ function DatenschutzPage() {
           <br />
           c/o Mindspace
           <br />
-          Krausenstraße 9/10
+          Friedrichstraße 68
           <br />
           10117 Berlin
           <br />

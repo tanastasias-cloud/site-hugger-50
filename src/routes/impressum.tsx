@@ -50,7 +50,7 @@ function ImpressumPage() {
               <span className="info-value">
                 c/o Mindspace
                 <br />
-                Krausenstraße 9/10
+                Friedrichstraße 68
                 <br />
                 10117 Berlin
                 <br />
@@ -96,7 +96,7 @@ function ImpressumPage() {
               <br />
               GetGrow Academy GmbH
               <br />
-              c/o Mindspace, Krausenstraße 9/10, 10117 Berlin
+              c/o Mindspace, Friedrichstraße 68, 10117 Berlin
             </p>
           </div>
 

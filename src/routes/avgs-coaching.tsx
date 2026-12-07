@@ -93,7 +93,7 @@ const FAQS: Array<[string, React.ReactNode]> = [
   ],
   [
     "Wo findet das Coaching statt?",
-    "Hybrid: online und in Präsenz in unseren Räumen im Mindspace, Krausenstraße 9/10, 10117 Berlin (Mitte). Sie wählen das Format, das zu Ihrem Alltag passt — oder kombinieren beide.",
+    "Hybrid: online und in Präsenz in unseren Räumen im Mindspace, Friedrichstraße 68, 10117 Berlin (Mitte). Sie wählen das Format, das zu Ihrem Alltag passt — oder kombinieren beide.",
   ],
   [
     "Was passiert, wenn ich abbreche oder die Maßnahme nicht zu mir passt?",
@@ -272,7 +272,7 @@ function AvgsPage() {
           </h2>
         </div>
         <p className="direct-lead" style={{ color: "#2a3a34" }}>
-          Hybrid · online oder in Präsenz im Mindspace, Krausenstraße 9/10, 10117 Berlin.
+          Hybrid · online oder in Präsenz im Mindspace, Friedrichstraße 68, 10117 Berlin.
           Zwei verpflichtende Check-Gespräche (Check 1 & Check 2) begleiten Ihren Fortschritt —
           Abschluss mit Teilnehmerzertifikat der GetGrow Academy Berlin.
         </p>
