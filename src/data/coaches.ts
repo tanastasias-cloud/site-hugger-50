@@ -404,7 +404,7 @@ export const coaches: Coach[] = [
   {
     slug: "olesja-levitski",
     name: "Olesja Levitski",
-    role: "Coach für ganzheitliche Betreuung nach § 16k SGB II: Gesundheit, Behinderung, Pflege von Kindern. Berlin, seit 2024",
+    role: "Job-Coach und Coach für ganzheitliche Betreuung nach § 16k SGB II: Gesundheit, Behinderung, Pflege von Kindern. Berlin, seit 2024",
     photo: olesiaPhoto,
     languages: [
       { flag: "🇷🇺", label: "Russisch" },
@@ -412,7 +412,7 @@ export const coaches: Coach[] = [
     ],
     bio: [
       "Coach seit 2024. Davor hat sie viele Jahre Menschen als Dolmetscherin und Ehrenamtliche in Projekten der Geflüchtetenhilfe zu Ärzten und Behörden begleitet. Dabei hat sie gesehen: Menschen gehen nicht an der Krankheit selbst unter, sondern an einem Gesundheitssystem, das sie nicht verstehen, und an den Papieren drumherum.",
-      "Bei der GetGrow Academy begleitet sie nach § 16k SGB II Menschen, bei denen die eigene Krankheit oder die eines Kindes den ganzen Alltag bestimmt. Sie hilft, Post zu sortieren, Pflegegrad, Schwerbehindertenausweis, Reha oder WBS zu beantragen, Ärztinnen und Ärzte zu finden und Termine gemeinsam wahrzunehmen, Schulden sowie Fragen rund um Schule und Kita zu klären. Wenn das Leben stabiler wird, geht es gemeinsam um Kurse, Ausbildung oder Arbeit.",
+      "Bei der GetGrow Academy arbeitet sie als Job-Coach und begleitet nach § 16k SGB II Menschen, bei denen die eigene Krankheit oder die eines Kindes den ganzen Alltag bestimmt. Sie hilft, Post zu sortieren, Pflegegrad, Schwerbehindertenausweis, Reha oder WBS zu beantragen, Ärztinnen und Ärzte zu finden und Termine gemeinsam wahrzunehmen, Schulden sowie Fragen rund um Schule und Kita zu klären. Wenn das Leben stabiler wird, geht es gemeinsam um Kurse, Ausbildung oder Arbeit.",
       "„Man muss nicht alles auf einmal und allein lösen. Nehmen wir einen Brief, ein Problem, und fangen damit an.“",
     ],
     credentials: [
