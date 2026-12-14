@@ -4,6 +4,8 @@ import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
 import { ARTICLES, AUTHOR_PROFILE, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
 import type { TLang } from "../lang";
+import { coaches } from "@/data/coaches";
+import { ARTICLE_LAYOUTS, type ArticleLayout } from "./articleLayouts";
 import { CONTENT } from "../index";
 import { UI } from "../ui";
 
@@ -47,8 +49,59 @@ function leadBlock(text: string, key: number, Tag: "blockquote" | "div") {
   );
 }
 
-function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta: ReactNode, share: (key: string) => ReactNode, subtitle?: string): ReactNode[] {
+/** Раздел историй клиентов: вступление + каждая история (H3 и абзацы под ним) в своей карточке. */
+function storiesBlock(blocks: Block[], key: number) {
+  const intro: ReactNode[] = [];
+  const stories: ReactNode[][] = [];
+  blocks.forEach((b, i) => {
+    if (b.t === "h3") stories.push([<h3 className="article-h3" key={i}>{inline(b.text)}</h3>]);
+    else if (b.t === "p") (stories.length ? stories[stories.length - 1] : intro).push(<p key={i}>{inline(b.text)}</p>);
+    else if (b.t === "ul") (stories.length ? stories[stories.length - 1] : intro).push(<ul key={i} className="article-bullets">{b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}</ul>);
+  });
+  return (
+    <div className="article-stories" key={key}>
+      {intro}
+      {stories.map((s, i) => (
+        <div className="article-story" key={i}>{s}</div>
+      ))}
+    </div>
+  );
+}
+
+/** Параметры программы: «**Название.** значение» -> строки «название / значение». */
+function paramsBlock(items: string[], key: number) {
+  return (
+    <dl className="article-params" key={key}>
+      {items.map((it, i) => {
+        const m = it.match(/^\*\*([^*]+)\*\*\s*([\s\S]*)$/);
+        return (
+          <div className="article-param" key={i}>
+            <dt>{m ? m[1].replace(/[.:]\s*$/, "") : ""}</dt>
+            <dd>{inline(m ? m[2] : it)}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
+function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta: ReactNode, share: (key: string) => ReactNode, subtitle?: string, layout: ArticleLayout = {}): ReactNode[] {
   const out: ReactNode[] = [];
+  const headings = blocks.flatMap((b) => (b.t === "h2" ? [b.text] : []));
+  let h2Count = 0;
+  let paramsNext = false;
+  const toc = layout.tocLabel ? (
+    <nav className="article-toc" aria-label={layout.tocLabel} key="toc">
+      <div className="article-toc-label">{layout.tocLabel}</div>
+      <ol>
+        {headings.map((h, i) => (
+          <li key={i}>
+            <a href={`#section-${i + 1}`}>{inline(h)}</a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  ) : null;
   let cardPlaced = false;
   let leadDone = false; // первая выноска («Коротко») — аннотация, следующие («Совет») — обычная выноска
   for (let i = 0; i < blocks.length; i++) {
@@ -56,16 +109,25 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
     switch (b.t) {
       case "h1":
         break; // H1 steht im Hero
-      case "h2":
-        out.push(<h2 key={i}>{inline(b.text)}</h2>);
+      case "h2": {
+        h2Count += 1;
+        out.push(<h2 key={i} id={`section-${h2Count}`}>{inline(b.text)}</h2>);
+        paramsNext = !!layout.paramsHeading && b.text.startsWith(layout.paramsHeading);
+        if (layout.storiesHeading && b.text.startsWith(layout.storiesHeading)) {
+          let j = i + 1;
+          while (j < blocks.length && blocks[j].t !== "h2" && blocks[j].t !== "hr") j++;
+          out.push(storiesBlock(blocks.slice(i + 1, j), i + 1));
+          i = j - 1;
+        }
         break;
+      }
       case "h3":
         out.push(<h3 className="article-h3" key={i}>{inline(b.text)}</h3>);
         break;
       case "quote":
         if (!leadDone) {
           leadDone = true;
-          out.push(leadBlock(b.text, i, "blockquote"));
+          out.push(leadBlock(b.text, i, "blockquote"), toc);
         } else {
           out.push(<blockquote className="article-callout" key={i}>{inline(b.text)}</blockquote>);
         }
@@ -128,11 +190,23 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
         out.push(<hr key={i} />);
         break;
       case "ul":
-        out.push(<ul key={i} className="article-bullets">{b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}</ul>);
+      case "ol": {
+        if (paramsNext) {
+          out.push(paramsBlock(b.items, i));
+          paramsNext = false;
+          break;
+        }
+        const List = b.t;
+        const keys = layout.keyLists && b.items.every((it) => it.startsWith("**")) ? " article-keys" : "";
+        out.push(
+          <List key={i} className={(b.t === "ul" ? "article-bullets" : "article-steps") + keys}>
+            {b.items.map((it, j) => (
+              <li key={j}>{inline(it)}</li>
+            ))}
+          </List>,
+        );
         break;
-      case "ol":
-        out.push(<ol key={i} className="article-steps">{b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}</ol>);
-        break;
+      }
       case "qa": {
         // zusammenhängende Frage-Antwort-Blöcke bilden die FAQ-Liste
         const group: Extract<Block, { t: "qa" }>[] = [b];
@@ -316,6 +390,8 @@ export function ArticlePage({ article }: { article: Article }) {
   const cta = CONTENT[lang].avgs.cta;
   const [h1a, h1b] = splitH1(article.h1);
   const profile = AUTHOR_PROFILE[article.authorName];
+  const layout = ARTICLE_LAYOUTS[article.path] ?? {};
+  const photo = layout.authorPhoto ? coaches.find((c) => profile?.endsWith(`/${c.slug}`))?.photo : undefined;
   const card = (
     <aside className="article-author" key="author-card">
       <div className="article-author-name">{article.authorName}</div>
@@ -362,35 +438,48 @@ export function ArticlePage({ article }: { article: Article }) {
             {h1b && <em>{h1b}</em>}
           </h1>
           {article.subtitle && <p className="article-subtitle">{article.subtitle}</p>}
-          <p className="article-byline">
-            <span className="article-byline-name">{article.authorName}</span>
-            {" · "}
-            {article.authorRole}
-            {" · "}
-            {article.editor && (
-              <>
-                {article.editor}
-                {" · "}
-              </>
+          <div className={photo ? "article-author-head" : undefined}>
+            {photo && profile && (
+              <LLink lang={lang} to={profile} className="article-author-photo" aria-label={article.authorName}>
+                <img src={photo} alt={article.authorName} width={64} height={64} />
+              </LLink>
             )}
-            {article.editor && article.published === article.modified ? x.published : x.updated} {formatDate(article.modified, lang)}
-          </p>
+            <p className="article-byline">
+              {photo && profile ? (
+                <LLink lang={lang} to={profile} className="article-byline-name article-byline-link">
+                  {article.authorName}
+                </LLink>
+              ) : (
+                <span className="article-byline-name">{article.authorName}</span>
+              )}
+              {" · "}
+              {article.authorRole}
+              {" · "}
+              {article.editor && (
+                <>
+                  {article.editor}
+                  {" · "}
+                </>
+              )}
+              {article.editor && article.published === article.modified ? x.published : x.updated} {formatDate(article.modified, lang)}
+            </p>
+          </div>
         </section>
 
         <section className="section white">
           <article className="article-body">{renderBlocks(article.blocks, card, related, ctaButton, (key) => (
               <ShareRow key={key} lang={lang} url={articleUrl(article)} title={article.h1} />
-            ), article.subtitle)}</article>
+            ), article.subtitle, layout)}</article>
         </section>
 
         <section className="cta-strip">
           <div>
-            <div className="cta-strip-tag">{cta.tag}</div>
-            <h2>{cta.h2}</h2>
+            <div className="cta-strip-tag">{layout.cta?.tag ?? cta.tag}</div>
+            <h2>{layout.cta?.title ?? cta.h2}</h2>
           </div>
           <div className="cta-btns">
             <LLink lang={lang} to="/kontakt" className="btn-mint">
-              {cta.primary}
+              {layout.cta?.button ?? cta.primary}
             </LLink>
           </div>
         </section>

@@ -1313,3 +1313,45 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .article-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.35; color: var(--forest); margin: 0 0 14px; }
 /* «Статьи автора» в профиле коуча */
 .coach-articles a { display: block; font-size: 16px; line-height: 1.6; color: var(--green); text-decoration: underline; text-underline-offset: 3px; margin-bottom: 8px; }
+
+/* ---- оформление отдельных статей (articleLayouts.ts) ---- */
+/* фото автора под заголовком */
+.article-author-head { display: flex; align-items: center; gap: 16px; margin-top: 6px; }
+.article-author-head .article-byline { margin: 0; }
+.article-author-photo { flex-shrink: 0; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; display: block; border: 2px solid var(--mint); }
+.article-author-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.35); transform-origin: 50% 30%; display: block; }
+.article-byline-link { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+/* оглавление */
+.article-toc { background: var(--sage); padding: 20px 24px; margin: 0 0 32px; }
+.article-toc-label { font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #3D6B55; margin-bottom: 10px; }
+.article-toc ol { list-style: decimal; margin: 0; padding: 0 0 0 1.6em; }
+.article-body .article-toc li { font-size: 16px; line-height: 1.5; margin: 0 0 6px; padding-left: 4px; }
+.article-toc li::marker { color: #3D6B55; }
+.article-body .article-toc a { color: var(--forest); text-decoration: none; border-bottom: 1px solid rgba(61, 107, 85, 0.35); }
+.article-body .article-toc a:hover { border-bottom-color: #3D6B55; }
+.article-body h2[id] { scroll-margin-top: 110px; }
+/* ключевые мысли в списках: подсветка жирной фразы, пункты разделены линиями */
+.article-keys li { padding-top: 14px; padding-bottom: 14px; margin-bottom: 0; border-bottom: 1px solid #e8efeb; }
+.article-keys li:last-child { border-bottom: none; }
+.article-bullets.article-keys li::before { top: calc(14px + 0.8em); }
+.article-steps.article-keys li::before { top: 16px; }
+.article-keys li > strong:first-child { background: linear-gradient(transparent 58%, rgba(127, 196, 160, 0.38) 58%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 2px; }
+/* истории клиентов */
+.article-stories { background: #F4F8F5; border-radius: 6px; padding: 24px; margin: 8px 0 32px; }
+.article-stories > p { font-size: 15px; color: #4a5a52; margin: 0 0 16px; }
+.article-story { background: #fff; border-left: 3px solid #3D6B55; border-radius: 4px; padding: 20px 24px; margin-top: 16px; }
+.article-body .article-story h3.article-h3 { margin: 0 0 12px; }
+.article-story p:last-child { margin-bottom: 0; }
+/* параметры программы */
+.article-params { margin: 8px 0 28px; border-top: 3px solid #3D6B55; background: #F4F8F5; border-radius: 0 0 6px 6px; }
+.article-param { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 16px 24px; border-bottom: 1px solid #dfe9e4; }
+.article-param:last-child { border-bottom: none; }
+.article-param dt { font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #3D6B55; padding-top: 5px; }
+.article-param dd { margin: 0; font-family: var(--font-article); font-size: 17px; line-height: 1.6; color: #222; }
+@media (max-width: 700px) {
+  .article-author-photo { width: 52px; height: 52px; }
+  .article-toc { padding: 16px 18px; }
+  .article-stories { padding: 16px; }
+  .article-story { padding: 16px 18px; }
+  .article-param { grid-template-columns: 1fr; gap: 4px; padding: 14px 18px; }
+}
