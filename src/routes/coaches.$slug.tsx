@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
-import { pageHead } from "@/seo-schema";
+import { coachBreadcrumbs, pageHead } from "@/seo-schema";
 import { mergeHead } from "@/lib/merge-head";
 import { SiteShell } from "@/components/site/SiteShell";
 import { coaches, RENAMED_COACH_SLUGS, type Coach } from "@/data/coaches";
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/coaches/$slug")({
           { property: "og:title", content: title },
           { property: "og:description", content: desc },
         ],
+        scripts: c ? [coachBreadcrumbs("de", c.slug, c.name)] : [],
       },
       c ? pageHead(`/coaches/${c.slug}`) : {},
     );

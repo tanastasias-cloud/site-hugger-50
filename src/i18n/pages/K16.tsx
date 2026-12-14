@@ -59,6 +59,11 @@ export function K16Page({ lang }: { lang: TLang }) {
               <div className="highlight-box" key={b.tag}>
                 <div className="hl-tag">{b.tag}</div>
                 <p>{b.text}</p>
+                {"link" in b && b.link && (
+                  <p className="hl-link">
+                    <a href={b.link.href}>{b.link.label}</a>
+                  </p>
+                )}
               </div>
             ))}
             <div className="how-start-tag">{c.main.howTag}</div>

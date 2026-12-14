@@ -256,3 +256,15 @@ export const COACH_ARTICLES: Record<string, Record<"de" | "ru" | "uk", string[]>
     uk: ["/uk/statti/16k-zdorovya"],
   },
 };
+
+/** Короткие названия статей в хлебных крошках (на странице и в разметке BreadcrumbList). */
+export const ARTICLE_CRUMBS: Record<string, string> = {
+  "/ru/stati/kak-poluchit-vaucher-avgs": "Как получить ваучер AVGS",
+  "/ru/stati/avgs-ili-bildungsgutschein": "AVGS или Bildungsgutschein",
+  "/ru/stati/kouching-16k": "Коучинг по §16k",
+  "/ru/stati/16k-zdorovie": "Помощь при болезни",
+  "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS",
+  "/uk/statti/avgs-chy-bildungsgutschein": "AVGS чи Bildungsgutschein",
+  "/uk/statti/kouching-16k": "Коучинг за §16k",
+  "/uk/statti/16k-zdorovya": "Допомога при хворобі",
+};

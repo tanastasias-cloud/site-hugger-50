@@ -25,7 +25,7 @@
 
 import { localizedPath, OG_LOCALE, SITE, TLANGS, type Lang, type TLang } from '@/i18n/lang'
 import { CONTENT } from '@/i18n'
-import { articleUrl, AUTHOR_PROFILE, ogImageUrl, plainText, type Article } from '@/articles'
+import { ARTICLE_CRUMBS, articleUrl, AUTHOR_PROFILE, ogImageUrl, plainText, type Article } from '@/articles'
 import { META_DESCRIPTIONS } from '@/seo-descriptions'
 
 const ADDRESS = {
@@ -307,12 +307,38 @@ export const avgsHead = (lang: Lang = 'de') => {
   }
 }
 
+/** BreadcrumbList из пар [название, адрес]. Для средних ступеней Google требует адрес, поэтому в крошках только существующие страницы. */
+const crumbList = (items: [string, string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+})
+
+const HOME_NAME: Record<Lang, string> = { de: 'Startseite', ru: 'Главная', uk: 'Головна' }
+const COACHES_NAME: Record<Lang, string> = { de: 'Coaches', ru: 'Коучи', uk: 'Коучі' }
+
+/** Крошки профиля коуча: Главная → Коучи → имя. */
+export const coachBreadcrumbs = (lang: Lang, slug: string, name: string) =>
+  ld(
+    crumbList([
+      [HOME_NAME[lang], `${SITE}${localizedPath(lang, '/')}`],
+      [COACHES_NAME[lang], `${SITE}${localizedPath(lang, '/coaches')}`],
+      [name, `${SITE}${localizedPath(lang, `/coaches/${slug}`)}`],
+    ]),
+  )
+
 /**
  * Статья (RU/UK): canonical на себя, hreflang между двумя версиями, og:*, JSON-LD Article + FAQPage.
  * Все данные — из frontmatter и текста статьи; даты — из frontmatter (datePublished / dateModified; у старых статей только `updated`, тогда обе равны ей).
  */
 export const articleHead = (a: Article) => {
-  const academy = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'GetGrow Academy' }
+  const academy = {
+    '@type': 'Organization',
+    '@id': `${SITE}/#organization`,
+    name: 'GetGrow Academy',
+    url: `${SITE}/`,
+    logo: `${SITE}/favicon.png`,
+  }
   const url = articleUrl(a)
   const pairUrl = `${SITE}${a.pairPath}`
   const article = {
@@ -324,6 +350,7 @@ export const articleHead = (a: Article) => {
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     inLanguage: a.lang,
+    image: ogImageUrl(a),
     // Статьи с редакцией (frontmatter editor): автор с должностью и профилем, редакция и издатель — GetGrow Academy
     ...(a.editor
       ? {
@@ -339,19 +366,26 @@ export const articleHead = (a: Article) => {
         }
       : {
           author: { '@type': 'Person', name: a.authorName },
-          publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: organization.name },
+          publisher: academy,
         }),
     datePublished: a.published,
     dateModified: a.modified,
   }
   const pairs = a.blocks.flatMap((b) => (b.t === 'qa' ? [[plainText(b.q), plainText(b.a)] as [string, string]] : []))
-  const scripts = [ld(article)]
+  // Крошки: Главная → статья (страницы-списка статей на сайте нет)
+  const breadcrumbs = crumbList([
+    [HOME_NAME[a.lang], `${SITE}${localizedPath(a.lang, '/')}`],
+    [ARTICLE_CRUMBS[a.path] ?? a.h1, url],
+  ])
+  const scripts = [ld(article), ld(breadcrumbs)]
   if (pairs.length > 0) scripts.push(ld({ ...faq(pairs), '@id': `${url}#faq`, inLanguage: a.lang }))
   return {
     links: [
       { rel: 'canonical', href: url },
       { rel: 'alternate', hreflang: a.lang, href: url },
       { rel: 'alternate', hreflang: a.pairLang, href: pairUrl },
+      // x-default статей — русская версия (немецких статей нет)
+      { rel: 'alternate', hreflang: 'x-default', href: a.lang === 'ru' ? url : pairUrl },
     ],
     meta: [
       { title: a.title },

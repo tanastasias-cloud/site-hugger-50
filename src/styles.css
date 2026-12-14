@@ -1380,3 +1380,6 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
   .article-totop { right: 14px; bottom: 14px; width: 44px; height: 44px; }
   .article-qa--fold p { padding-right: 0; }
 }
+/* ссылка на статью в блоке «для кого» на страницах §16k */
+.highlight-box .hl-link { margin-top: 12px; }
+.highlight-box .hl-link a { color: var(--forest); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

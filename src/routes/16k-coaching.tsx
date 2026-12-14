@@ -143,6 +143,11 @@ function SixteenKPage() {
                 dann ist dieses Programm für Sie gedacht. Voraussetzung: Bezug von Bürgergeld
                 und ein §16k SGB II Gutschein vom Jobcenter oder der Agentur für Arbeit.
               </p>
+              <p className="hl-link">
+                <a href="/ru/stati/16k-zdorovie" hrefLang="ru">
+                  Ganzheitliche Betreuung bei Krankheit (Artikel auf Russisch)
+                </a>
+              </p>
             </div>
 
             <div className="highlight-box">

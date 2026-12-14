@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
-import { ARTICLES, AUTHOR_PROFILE, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
+import { ARTICLES, ARTICLE_CRUMBS, AUTHOR_PROFILE, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
 import type { TLang } from "../lang";
 import { coaches } from "@/data/coaches";
 import { ARTICLE_LAYOUTS, type ArticleLayout } from "./articleLayouts";
@@ -321,7 +321,7 @@ const T: Record<
   TLang,
   {
     badge: (min: number) => string; articles: string; updated: string; cardRole: Record<string, string>; profile: string;
-    crumb: Record<string, string>; published: string; share: string; copy: string; copied: string; related: string; ctaButton: string;
+    published: string; share: string; copy: string; copied: string; related: string; ctaButton: string;
   }
 > = {
   ru: {
@@ -337,12 +337,6 @@ const T: Record<
     copied: "Ссылка скопирована",
     related: "Читайте также",
     ctaButton: "Записаться на первую встречу",
-    crumb: {
-      "/ru/stati/kak-poluchit-vaucher-avgs": "Как получить ваучер AVGS",
-      "/ru/stati/avgs-ili-bildungsgutschein": "AVGS или Bildungsgutschein",
-      "/ru/stati/kouching-16k": "Коучинг по §16k",
-      "/ru/stati/16k-zdorovie": "Помощь при болезни",
-    },
   },
   uk: {
     badge: (n) => `Стаття · ${n} ${plural(n, "хвилина", "хвилини", "хвилин")} читання`,
@@ -356,12 +350,6 @@ const T: Record<
     copied: "Посилання скопійовано",
     related: "Читайте також",
     ctaButton: "Записатися на першу зустріч",
-    crumb: {
-      "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS",
-      "/uk/statti/avgs-chy-bildungsgutschein": "AVGS чи Bildungsgutschein",
-      "/uk/statti/kouching-16k": "Коучинг за §16k",
-      "/uk/statti/16k-zdorovya": "Допомога при хворобі",
-    },
   },
 };
 
@@ -473,7 +461,7 @@ export function ArticlePage({ article }: { article: Article }) {
             {" · "}
             {x.articles}
             {" · "}
-            {x.crumb[article.path] ?? article.h1}
+            {ARTICLE_CRUMBS[article.path] ?? article.h1}
           </div>
           <div className="article-kicker-row">
             <span className="hero-kicker">{x.badge(article.readMinutes)}</span>
