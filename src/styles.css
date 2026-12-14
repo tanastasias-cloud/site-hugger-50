@@ -773,6 +773,9 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 
 
 
+/* кнопки записи в профиле и «стать коучем»: сплошным блоком, чтобы длинный текст не ломал фон на две строки */
+.coach-contact-box .btn-mint { display: block; text-align: center; padding: 14px 12px; letter-spacing: 1.5px; line-height: 1.6; }
+.coach-join .btn-mint { display: inline-block; text-align: center; line-height: 1.6; }
 .coach-contact-box {
   background: var(--sage, #f5f0e8);
   border-left: 3px solid var(--mint);
