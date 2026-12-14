@@ -4,6 +4,10 @@ export type ArticleLayout = {
   authorPhoto?: boolean;
   /** Оглавление после «Коротко» (подпись) — якорные ссылки на все H2 */
   tocLabel?: string;
+  /** Кнопка-стрелка «наверх, к оглавлению» (подпись для экранных читалок); появляется после оглавления */
+  backToTocLabel?: string;
+  /** «Частые вопросы»: ответы свёрнуты и открываются по клику */
+  faqCollapsed?: boolean;
   /** Списки, где каждый пункт начинается с жирной мысли: мысль подсвечена, пункты разделены */
   keyLists?: boolean;
   /** Раздел с историями клиентов (начало заголовка H2): выделенный блок, каждая история — карточка */
@@ -18,6 +22,8 @@ export const ARTICLE_LAYOUTS: Record<string, ArticleLayout> = {
   "/ru/stati/16k-zdorovie": {
     authorPhoto: true,
     tocLabel: "Содержание",
+    backToTocLabel: "Наверх, к содержанию",
+    faqCollapsed: true,
     keyLists: true,
     storiesHeading: "Реальные истории клиентов",
     paramsHeading: "Как проходит коучинг",
@@ -30,6 +36,8 @@ export const ARTICLE_LAYOUTS: Record<string, ArticleLayout> = {
   "/uk/statti/16k-zdorovya": {
     authorPhoto: true,
     tocLabel: "Зміст",
+    backToTocLabel: "Вгору, до змісту",
+    faqCollapsed: true,
     keyLists: true,
     storiesHeading: "Реальні історії клієнтів",
     paramsHeading: "Як проходить коучинг",

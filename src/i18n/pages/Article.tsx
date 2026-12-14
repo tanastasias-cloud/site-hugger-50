@@ -87,13 +87,46 @@ function paramsBlock(items: string[], key: number) {
   );
 }
 
+/** Стрелка в правом нижнем углу: появляется, когда оглавление прокручено, и возвращает к нему. Над финальным блоком и подвалом скрыта. */
+function BackToToc({ label }: { label: string }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const toc = document.getElementById("article-toc");
+      const end = document.querySelector(".article-page .cta-strip");
+      setVisible(!!toc && toc.getBoundingClientRect().bottom < 0 && (!end || end.getBoundingClientRect().top > window.innerHeight));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  if (!visible) return null;
+  return (
+    <button
+      type="button"
+      className="article-totop"
+      aria-label={label}
+      title={label}
+      onClick={() => document.getElementById("article-toc")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </button>
+  );
+}
+
 function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta: ReactNode, share: (key: string) => ReactNode, subtitle?: string, layout: ArticleLayout = {}): ReactNode[] {
   const out: ReactNode[] = [];
   const headings = blocks.flatMap((b) => (b.t === "h2" ? [b.text] : []));
   let h2Count = 0;
   let paramsNext = false;
   const toc = layout.tocLabel ? (
-    <nav className="article-toc" aria-label={layout.tocLabel} key="toc">
+    <nav className="article-toc" id="article-toc" aria-label={layout.tocLabel} key="toc">
       <div className="article-toc-label">{layout.tocLabel}</div>
       <ol>
         {headings.map((h, i) => (
@@ -214,13 +247,23 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
         const group: Extract<Block, { t: "qa" }>[] = [b];
         while (blocks[i + 1]?.t === "qa") group.push(blocks[++i] as Extract<Block, { t: "qa" }>);
         out.push(
-          <div className="article-faq" key={i}>
-            {group.map((g, j) => (
-              <div className="article-qa" key={j}>
-                <h3>{inline(g.q)}</h3>
-                <p>{inline(g.a)}</p>
-              </div>
-            ))}
+          <div className={layout.faqCollapsed ? "article-faq article-faq--fold" : "article-faq"} key={i}>
+            {group.map((g, j) =>
+              layout.faqCollapsed ? (
+                // <details>: открывается без JavaScript, ответ остаётся в HTML страницы
+                <details className="article-qa article-qa--fold" key={j}>
+                  <summary>
+                    <h3>{inline(g.q)}</h3>
+                  </summary>
+                  <p>{inline(g.a)}</p>
+                </details>
+              ) : (
+                <div className="article-qa" key={j}>
+                  <h3>{inline(g.q)}</h3>
+                  <p>{inline(g.a)}</p>
+                </div>
+              ),
+            )}
           </div>,
         );
         break;
@@ -473,6 +516,8 @@ export function ArticlePage({ article }: { article: Article }) {
               <ShareRow key={key} lang={lang} url={articleUrl(article)} title={article.h1} />
             ), article.subtitle, layout)}</article>
         </section>
+
+        {layout.backToTocLabel && <BackToToc label={layout.backToTocLabel} />}
 
         <section className="cta-strip">
           {layout.cta ? (

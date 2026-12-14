@@ -1362,3 +1362,21 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 @media (max-width: 700px) {
   .article-page .cta-strip-copy { flex: 0 0 auto; }
 }
+/* частые вопросы: раскрываются по клику */
+.article-faq--fold { gap: 0; border-top: 1px solid #dfe9e4; }
+.article-qa--fold { border-left: none; border-bottom: 1px solid #dfe9e4; padding: 0; }
+.article-qa--fold summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; }
+.article-qa--fold summary::-webkit-details-marker { display: none; }
+.article-qa--fold summary h3 { margin: 0; }
+.article-qa--fold summary::after { content: "+"; flex-shrink: 0; font-family: var(--font-body); font-size: 26px; line-height: 1; color: #3D6B55; width: 24px; text-align: center; }
+.article-qa--fold[open] summary::after { content: "–"; }
+.article-qa--fold summary:hover h3 { color: #3D6B55; }
+.article-qa--fold p { padding: 0 40px 20px 0; }
+/* стрелка «наверх, к оглавлению» */
+.article-toc { scroll-margin-top: 110px; }
+.article-totop { position: fixed; right: 24px; bottom: 24px; z-index: 40; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); background: var(--forest); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
+.article-totop:hover { background: #3D6B55; }
+@media (max-width: 700px) {
+  .article-totop { right: 14px; bottom: 14px; width: 44px; height: 44px; }
+  .article-qa--fold p { padding-right: 0; }
+}
