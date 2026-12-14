@@ -12,8 +12,10 @@ export const Route = createFileRoute("/$lang/coaches/$slug")({
     const c = coaches.find((x) => x.slug === params.slug);
     const ui = CONTENT[lang].coachProfileUi;
     const role = c ? CONTENT[lang].coachTexts[c.slug]?.role ?? c.role : "";
-    const title = c ? `${c.name} — ${ui.descCoachProfile} | GetGrow Academy Berlin` : `${ui.descCoachProfile} | GetGrow Academy`;
-    const desc = c ? `${c.name} · ${role}` : ui.descCoachProfile;
+    const tx = c ? CONTENT[lang].coachTexts[c.slug] : undefined;
+    const name = tx?.name ?? c?.name;
+    const title = tx?.metaTitle ?? (c ? `${name} — ${ui.descCoachProfile} | GetGrow Academy Berlin` : `${ui.descCoachProfile} | GetGrow Academy`);
+    const desc = c ? `${name} · ${role}` : ui.descCoachProfile;
     return mergeHead(
       {
         meta: [

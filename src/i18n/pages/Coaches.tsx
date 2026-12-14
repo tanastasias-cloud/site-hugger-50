@@ -9,6 +9,7 @@ import { Em, initials } from "./shared";
 function MiniCard({ coach, lang }: { coach: Coach; lang: TLang }) {
   const c = CONTENT[lang];
   const tx = c.coachTexts[coach.slug];
+  const name = tx?.name ?? coach.name;
   return (
     <LLink
       lang={lang}
@@ -17,16 +18,16 @@ function MiniCard({ coach, lang }: { coach: Coach; lang: TLang }) {
     >
       <div className="coach-mini-photo-wrap">
         {coach.photo ? (
-          <object data={coach.photo} type="image/jpeg" aria-label={coach.name} className="coach-mini-photo">
-            <div className="coach-mini-fallback">{initials(coach.name)}</div>
+          <object data={coach.photo} type="image/jpeg" aria-label={name} className="coach-mini-photo">
+            <div className="coach-mini-fallback">{initials(name)}</div>
           </object>
         ) : (
-          <div className="coach-mini-fallback">{initials(coach.name)}</div>
+          <div className="coach-mini-fallback">{initials(name)}</div>
         )}
       </div>
       <div className="coach-mini-body">
         {coach.isFounder && <div className="coach-mini-founder-badge">{c.coachesPage.group.founder}</div>}
-        <div className="coach-mini-name">{coach.name}</div>
+        <div className="coach-mini-name">{name}</div>
         <div className="coach-mini-role">{tx?.role ?? coach.role}</div>
         <div className="coach-mini-langs">
           {coach.languages.map((l) => (

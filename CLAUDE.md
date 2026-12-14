@@ -103,8 +103,9 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
 Add photo to `src/assets/` (≈4:5, ~800px wide, ≤100KB) → import + entry in `src/data/coaches.ts`
 (`slug`, `name`, `role`, `photo`, `languages`, `bio[]`, `credentials[]`, `expertise[]`, German text) →
 add `https://getgrow.academy/coaches/<slug>` to `public/sitemap.xml`.
+RU/UK texts go to `coachTexts` in `src/i18n/{ru,uk}/coaches.ts`; optional `name` (Cyrillic spelling), `askName` (instrumental case for «встрече с …») and `metaTitle`; meta descriptions in `src/seo-descriptions.ts`.
 
 ## Open items (details in `PROJECT_NOTES.md`, section 6)
 
 Disconnect Lovable (GitHub app + Lovable project), close the Tally form of the past event, **DB backups** (none yet),
-rotate Google OAuth credentials, Olesya Levitski profile for the coaches page, VHV cyber-insurance questionnaire.
+rotate Google OAuth credentials, VHV cyber-insurance questionnaire, Olesia Lewicki education/certificates (not yet provided).

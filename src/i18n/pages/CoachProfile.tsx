@@ -12,12 +12,13 @@ export function CoachProfilePage({ lang, coach }: { lang: TLang; coach: Coach })
   const role = tx?.role ?? coach.role;
   const bio = tx?.bio ?? coach.bio;
   const expertise = tx?.expertise ?? coach.expertise;
+  const name = tx?.name ?? coach.name;
 
   return (
     <SiteShell active="coaches" lang={lang}>
       <section className="page-hero simple">
         <div className="breadcrumb">
-          <LLink lang={lang} to="/">{ui.home}</LLink> · <LLink lang={lang} to="/coaches">{ui.coaches}</LLink> · {coach.name}
+          <LLink lang={lang} to="/">{ui.home}</LLink> · <LLink lang={lang} to="/coaches">{ui.coaches}</LLink> · {name}
         </div>
       </section>
 
@@ -25,11 +26,11 @@ export function CoachProfilePage({ lang, coach }: { lang: TLang; coach: Coach })
         <article className="coach-card">
           <div className="coach-photo-col">
             {coach.photo ? (
-              <object data={coach.photo} type="image/jpeg" aria-label={coach.name} className="coach-photo">
-                <div className="coach-photo-fallback">{initials(coach.name)}</div>
+              <object data={coach.photo} type="image/jpeg" aria-label={name} className="coach-photo">
+                <div className="coach-photo-fallback">{initials(name)}</div>
               </object>
             ) : (
-              <div className="coach-photo-placeholder">{initials(coach.name)}</div>
+              <div className="coach-photo-placeholder">{initials(name)}</div>
             )}
             <div className="coach-langs">
               {coach.languages.map((l) => (
@@ -42,7 +43,7 @@ export function CoachProfilePage({ lang, coach }: { lang: TLang; coach: Coach })
               <div className="info-tag">{ui.contact}</div>
               <p style={{ fontSize: 14, lineHeight: 1.7, color: "#555", marginBottom: 16 }}>
                 {ui.askBefore}
-                {coach.name.split(" ")[0]}
+                {tx?.askName ?? name.split(" ")[0]}
                 {ui.askAfter}
               </p>
               <LLink lang={lang} to="/kontakt" className="btn-mint">
@@ -53,7 +54,7 @@ export function CoachProfilePage({ lang, coach }: { lang: TLang; coach: Coach })
 
           <div className="coach-content">
             <div>
-              <div className="coach-name">{coach.name}</div>
+              <div className="coach-name">{name}</div>
               <div className="coach-role">{role}</div>
             </div>
 
