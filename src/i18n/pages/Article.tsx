@@ -475,10 +475,17 @@ export function ArticlePage({ article }: { article: Article }) {
         </section>
 
         <section className="cta-strip">
-          <div>
-            <div className="cta-strip-tag">{layout.cta?.tag ?? cta.tag}</div>
-            <h2>{layout.cta?.title ?? cta.h2}</h2>
-          </div>
+          {layout.cta ? (
+            <div className="cta-strip-copy">
+              <h2>{layout.cta.title}</h2>
+              <p>{layout.cta.text}</p>
+            </div>
+          ) : (
+            <div>
+              <div className="cta-strip-tag">{cta.tag}</div>
+              <h2>{cta.h2}</h2>
+            </div>
+          )}
           <div className="cta-btns">
             <LLink lang={lang} to="/kontakt" className="btn-mint">
               {layout.cta?.button ?? cta.primary}

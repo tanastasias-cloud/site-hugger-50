@@ -10,8 +10,8 @@ export type ArticleLayout = {
   storiesHeading?: string;
   /** Раздел с параметрами программы (начало заголовка H2): список под ним — панель «название / значение» */
   paramsHeading?: string;
-  /** Свой текст финального блока записи (фразы из самой статьи) */
-  cta?: { tag: string; title: string; button: string };
+  /** Свой текст финального блока записи: заголовок, пояснение под ним и кнопка */
+  cta?: { title: string; text: string; button: string };
 };
 
 export const ARTICLE_LAYOUTS: Record<string, ArticleLayout> = {
@@ -21,7 +21,11 @@ export const ARTICLE_LAYOUTS: Record<string, ArticleLayout> = {
     keyLists: true,
     storiesHeading: "Реальные истории клиентов",
     paramsHeading: "Как проходит коучинг",
-    cta: { tag: "Узнали себя?", title: "Посмотрим, подходит ли вам §16k.", button: "Записаться на бесплатную первую встречу" },
+    cta: {
+      title: "Не знаете, с чего начать?",
+      text: "Расскажите нам о своей ситуации. На бесплатной первой встрече мы разберёмся, подходит ли вам коучинг по §16k, и поможем подготовить Angebot для Jobcenter.",
+      button: "Записаться на бесплатную первую встречу",
+    },
   },
   "/uk/statti/16k-zdorovya": {
     authorPhoto: true,
@@ -29,6 +33,10 @@ export const ARTICLE_LAYOUTS: Record<string, ArticleLayout> = {
     keyLists: true,
     storiesHeading: "Реальні історії клієнтів",
     paramsHeading: "Як проходить коучинг",
-    cta: { tag: "Впізнали себе?", title: "Подивимося, чи підходить вам §16k.", button: "Записатися на безкоштовну першу зустріч" },
+    cta: {
+      title: "Не знаєте, з чого почати?",
+      text: "Розкажіть нам про свою ситуацію. На безкоштовній першій зустрічі ми розберемося, чи підходить вам коучинг за §16k, і допоможемо підготувати Angebot для Jobcenter.",
+      button: "Записатися на безкоштовну першу зустріч",
+    },
   },
 };

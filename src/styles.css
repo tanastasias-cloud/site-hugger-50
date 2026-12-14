@@ -1355,3 +1355,10 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
   .article-story { padding: 16px 18px; }
   .article-param { grid-template-columns: 1fr; gap: 4px; padding: 14px 18px; }
 }
+/* финальный блок записи со своим текстом */
+.article-page .cta-strip-copy { flex: 1 1 420px; max-width: 720px; }
+.article-page .cta-strip-copy h2 { margin-bottom: 10px; }
+.article-page .cta-strip-copy p { font-size: 16px; line-height: 1.7; color: #e8f0ec; margin: 0; font-family: var(--font-body); }
+@media (max-width: 700px) {
+  .article-page .cta-strip-copy { flex: 0 0 auto; }
+}
