@@ -108,4 +108,4 @@ RU/UK texts go to `coachTexts` in `src/i18n/{ru,uk}/coaches.ts`; optional `name`
 ## Open items (details in `PROJECT_NOTES.md`, section 6)
 
 Disconnect Lovable (GitHub app + Lovable project), close the Tally form of the past event, **DB backups** (none yet),
-rotate Google OAuth credentials, VHV cyber-insurance questionnaire, Olesia Lewicki education/certificates (not yet provided).
+rotate Google OAuth credentials, VHV cyber-insurance questionnaire, Olesja Levitski (RU/UK: Олеся Левицки/Левицкі) education/certificates (not yet provided).

@@ -277,7 +277,7 @@ export const coachTexts: Record<string, CoachText> = {
       "Стали та регенеративні організаційні практики",
     ],
   },
-  "olesia-lewicki": {
+  "olesja-levitski": {
     name: "Олеся Левицкі",
     askName: "Олесею",
     metaTitle: "Олеся Левицкі — коучка за §16k у Берліні | GetGrow Academy",

@@ -1,10 +1,14 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect } from "@tanstack/react-router";
 import { pageHead } from "@/seo-schema";
 import { mergeHead } from "@/lib/merge-head";
 import { SiteShell } from "@/components/site/SiteShell";
-import { coaches, type Coach } from "@/data/coaches";
+import { coaches, RENAMED_COACH_SLUGS, type Coach } from "@/data/coaches";
 
 export const Route = createFileRoute("/coaches/$slug")({
+  beforeLoad: ({ params }) => {
+    const slug = RENAMED_COACH_SLUGS[params.slug];
+    if (slug) throw redirect({ to: "/coaches/$slug", params: { slug }, statusCode: 301 });
+  },
   head: ({ params }) => {
     const c = coaches.find((x) => x.slug === params.slug);
     const title = c ? `${c.name} — GetGrow Academy Berlin` : "Coach — GetGrow Academy";

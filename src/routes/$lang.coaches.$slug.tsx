@@ -1,12 +1,16 @@
-import { createFileRoute, notFound, useParams } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, useParams } from "@tanstack/react-router";
 import { pageHead } from "@/seo-schema";
 import { mergeHead } from "@/lib/merge-head";
-import { coaches, type Coach } from "@/data/coaches";
+import { coaches, RENAMED_COACH_SLUGS, type Coach } from "@/data/coaches";
 import { CONTENT } from "@/i18n";
 import { langOf } from "@/i18n/route";
 import { CoachProfilePage, CoachNotFound } from "@/i18n/pages/CoachProfile";
 
 export const Route = createFileRoute("/$lang/coaches/$slug")({
+  beforeLoad: ({ params }) => {
+    const slug = RENAMED_COACH_SLUGS[params.slug];
+    if (slug) throw redirect({ to: "/$lang/coaches/$slug", params: { lang: params.lang, slug }, statusCode: 301 });
+  },
   head: ({ params }) => {
     const lang = langOf(params.lang);
     const c = coaches.find((x) => x.slug === params.slug);

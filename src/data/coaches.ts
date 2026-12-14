@@ -9,7 +9,7 @@ import nataliiaPhoto from "@/assets/nataliia-skliar.jpg";
 import dariaPhoto from "@/assets/daria-coach.jpg";
 import corneliaPhoto from "@/assets/cornelia-boos.jpg";
 import parvinPhoto from "@/assets/parvin-fatullayev.jpg";
-import olesiaPhoto from "@/assets/olesia-lewicki.jpg";
+import olesiaPhoto from "@/assets/olesja-levitski.jpg";
 
 // Coach-Profile — neue Coaches einfach hier hinzufügen.
 // Jeder Eintrag erscheint automatisch auf /coaches.
@@ -402,8 +402,8 @@ export const coaches: Coach[] = [
     ],
   },
   {
-    slug: "olesia-lewicki",
-    name: "Olesia Lewicki",
+    slug: "olesja-levitski",
+    name: "Olesja Levitski",
     role: "Coach für ganzheitliche Betreuung nach § 16k SGB II: Gesundheit, Behinderung, Pflege von Kindern. Berlin, seit 2024",
     photo: olesiaPhoto,
     languages: [
@@ -430,6 +430,11 @@ export const coaches: Coach[] = [
   },
 ];
 
+
+/** Geänderte Adressen: alter slug -> neuer (301-Weiterleitung auf /coaches/…, /ru/coaches/…, /uk/coaches/…). */
+export const RENAMED_COACH_SLUGS: Record<string, string> = {
+  "olesia-lewicki": "olesja-levitski",
+};
 
 // Platzhalter für Coaches, deren Profil noch ergänzt wird.
 export const coachPlaceholders: Coach[] = [];
