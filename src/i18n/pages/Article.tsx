@@ -25,6 +25,8 @@ function inline(text: string): ReactNode[] {
     if (m) {
       const [, label, href] = m;
       if (isMissingArticle(href)) return <Fragment key={i}>{label}</Fragment>;
+      // Ссылка на другую статью открывается в новой вкладке (читатель не теряет место в текущей)
+      if (KNOWN_ARTICLES.has(href)) return <a key={i} href={href} target="_blank" rel="noopener">{label}</a>;
       return href.startsWith("/") ? (
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         <Link key={i} to={href as any}>{label}</Link>
@@ -415,7 +417,7 @@ export function ArticlePage({ article }: { article: Article }) {
         <div className="article-share-label">{x.related}</div>
         {relatedArticles.map((r) => (
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          <Link key={r.path} to={r.path as any}>{r.h1}</Link>
+          <Link key={r.path} to={r.path as any} target="_blank" rel="noopener">{r.h1}</Link>
         ))}
       </div>
     ) : null;
