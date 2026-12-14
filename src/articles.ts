@@ -245,8 +245,7 @@ export const AUTHOR_PROFILE: Record<string, string> = {
   "Юлія Заєнчик": "/coaches/yuliia-zaienchyk",
   "Анастасия Лунина": "/coaches/anastasia-lunina",
   "Анастасія Луніна": "/coaches/anastasia-lunina",
-  "Олеся Левицки": "/coaches/olesja-levitski",
-  "Олеся Левицкі": "/coaches/olesja-levitski",
+  "Olesja Levitski": "/coaches/olesja-levitski",
 };
 
 /** Блок «Статьи автора» в профиле коуча: slug коуча -> адрес статьи по языку профиля (в немецком профиле — русская версия). */

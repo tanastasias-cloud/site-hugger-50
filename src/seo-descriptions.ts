@@ -44,6 +44,6 @@ export const META_DESCRIPTIONS: Record<string, string> = {
   "/ru": "Сертифицированный коучинг в Берлине для частных лиц, компаний и клиентов джобцентра: ваучер AVGS и §16k SGB II. На русском, украинском, немецком и других языках.",
   "/uk": "Сертифікований коучинг у Берліні для приватних осіб, компаній і клієнтів джобцентру: ваучер AVGS і §16k SGB II. Українською, російською, німецькою та іншими мовами.",
   "/coaches/olesja-levitski": "Olesja Levitski, Job-Coach und Coach für § 16k SGB II bei der GetGrow Academy Berlin. Unterstützung bei Krankheit: Pflegegrad, Arztbesuche, Post von der Krankenkasse. Auf Russisch und Deutsch, für Sie kostenlos mit Gutschein vom Jobcenter.",
-  "/ru/coaches/olesja-levitski": "Олеся Левицки, джоб-коуч и коуч по §16k в GetGrow Academy Berlin. Помощь при болезни: Pflegegrad, врачи, письма из Krankenkasse. На русском и немецком, для вас бесплатно по ваучеру джобцентра.",
-  "/uk/coaches/olesja-levitski": "Олеся Левицкі, джоб-коучка і коучка за §16k у GetGrow Academy Berlin. Допомога при хворобі: Pflegegrad, лікарі, листи з Krankenkasse. Російською та німецькою, для вас безкоштовно за ваучером джобцентру.",
+  "/ru/coaches/olesja-levitski": "Olesja Levitski, джоб-коуч и коуч по §16k в GetGrow Academy Berlin. Помощь при болезни: Pflegegrad, врачи, письма из Krankenkasse. На русском и немецком, для вас бесплатно по ваучеру джобцентра.",
+  "/uk/coaches/olesja-levitski": "Olesja Levitski, джоб-коучка і коучка за §16k у GetGrow Academy Berlin. Допомога при хворобі: Pflegegrad, лікарі, листи з Krankenkasse. Російською та німецькою, для вас безкоштовно за ваучером джобцентру.",
 };
