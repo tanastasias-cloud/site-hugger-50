@@ -351,7 +351,7 @@ export const articleHead = (a: Article) => {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     inLanguage: a.lang,
     image: ogImageUrl(a),
-    // Статьи с редакцией (frontmatter editor): автор с должностью и профилем, редакция и издатель — GetGrow Academy
+    // Статьи с редакцией (frontmatter editor): автор с должностью и профилем, издатель — GetGrow Academy
     ...(a.editor
       ? {
           author: {
@@ -361,7 +361,7 @@ export const articleHead = (a: Article) => {
             url: `${SITE}${localizedPath(a.lang, AUTHOR_PROFILE[a.authorName] ?? '/coaches')}`,
             worksFor: academy,
           },
-          editor: academy,
+          // editor не указываем: schema.org принимает там только Person, а редакция у нас — организация (она же publisher)
           publisher: academy,
         }
       : {

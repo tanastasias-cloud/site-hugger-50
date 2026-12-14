@@ -87,7 +87,7 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
 - **New article = 4 steps:** (1) add both `.md` files and import them in `ARTICLES` (`src/articles.ts`); (2) add the RU/UK address pair to `ARTICLE_GROUPS` (`src/i18n/lang.ts`, drives the RU ↔ UA switcher);
   (3) add both URLs to `public/sitemap.xml`; (4) optional cross-links: `RELATED` (`src/articles.ts`, "Читайте также" block under the FAQ) and the links at the bottom of `/ru|uk/avgs-coaching` (`articleLink*` in `src/i18n/*/programs.ts`).
   Routes are generic (`$lang.stati.$slug.tsx` for RU, `$lang.statti.$slug.tsx` for UK; wrong language or unknown slug → 404). Author card: profile map `AUTHOR_PROFILE` in `src/articles.ts`; "Статьи автора" block on coach profiles: `COACH_ARTICLES` there.
-  Optional frontmatter `subtitle` (shown under H1; the same bold line in the text is hidden) and `editor` (shown in the byline; JSON-LD then gets author jobTitle/url/worksFor + editor/publisher "GetGrow Academy").
+  Optional frontmatter `subtitle` (shown under H1; the same bold line in the text is hidden) and `editor` (shown in the byline; JSON-LD then gets author jobTitle/url/worksFor + publisher "GetGrow Academy"; no `editor` property, schema.org allows only a Person there).
   Only the italic byline line (`*Автор…*`, `*Обновлено…*`) is hidden from the text; other italic paragraphs stay.
 - Article prose (p, li, td, FAQ answers, h3, sources) is set in **Literata** (variable font with opsz axis, self-hosted `@fontsource-variable/literata`, normal + italic), variable `--font-article`;
   article UI (breadcrumbs, badge, byline, share/CTA buttons, author card, labels) stays on **Golos Text** (`--font-body`; DM Sans has no Cyrillic). Both are defined on `.article-page` in `src/styles.css`; other pages still use DM Sans.
