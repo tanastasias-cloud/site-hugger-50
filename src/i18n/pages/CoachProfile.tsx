@@ -1,6 +1,8 @@
 import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
 import type { Coach } from "@/data/coaches";
+import { COACH_ARTICLES } from "@/articles";
+import { AuthorArticles } from "@/components/site/AuthorArticles";
 import { CONTENT } from "../index";
 import type { TLang } from "../lang";
 import { initials } from "./shared";
@@ -88,6 +90,8 @@ export function CoachProfilePage({ lang, coach }: { lang: TLang; coach: Coach })
                 ))}
               </div>
             </div>
+
+            <AuthorArticles title={lang === "ru" ? "Статьи автора" : "Статті автора"} paths={COACH_ARTICLES[coach.slug]?.[lang]} />
 
             <div style={{ paddingTop: 16 }}>
               <LLink lang={lang} to="/coaches" className="coach-intro-link">

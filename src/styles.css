@@ -1308,3 +1308,8 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
   .article-steps li::before { width: 40px; height: 40px; font-size: 15px; }
   .article-body p.article-go a { display: block; text-align: left; padding: 16px 20px; }
 }
+
+/* подзаголовок под H1 статьи */
+.article-subtitle { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 24px; line-height: 1.35; color: var(--forest); margin: 0 0 14px; }
+/* «Статьи автора» в профиле коуча */
+.coach-articles a { display: block; font-size: 16px; line-height: 1.6; color: var(--green); text-decoration: underline; text-underline-offset: 3px; margin-bottom: 8px; }

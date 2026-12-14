@@ -53,6 +53,7 @@ export const ARTICLE_GROUPS: Array<Record<TLang, string>> = [
   { ru: "/ru/stati/kak-poluchit-vaucher-avgs", uk: "/uk/statti/yak-otrymaty-vaucher-avgs" },
   { ru: "/ru/stati/avgs-ili-bildungsgutschein", uk: "/uk/statti/avgs-chy-bildungsgutschein" },
   { ru: "/ru/stati/kouching-16k", uk: "/uk/statti/kouching-16k" },
+  { ru: "/ru/stati/16k-zdorovie", uk: "/uk/statti/16k-zdorovya" },
 ];
 
 /** Статья «Как получить ваучер AVGS» на нужном языке (ссылка внизу страниц /ru|uk/avgs-coaching). */
@@ -72,7 +73,7 @@ export function is16kPage(pathname: string): boolean {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
   return basePath(clean) === "/16k-coaching" || ARTICLE_GROUPS_16K.includes(clean);
 }
-const ARTICLE_GROUPS_16K = ["/ru/stati/kouching-16k", "/uk/statti/kouching-16k"];
+const ARTICLE_GROUPS_16K = ["/ru/stati/kouching-16k", "/uk/statti/kouching-16k", "/ru/stati/16k-zdorovie", "/uk/statti/16k-zdorovya"];
 
 export const HTML_LANG: Record<Lang, string> = { de: "de", ru: "ru", uk: "uk" };
 export const OG_LOCALE: Record<TLang, string> = { ru: "ru_RU", uk: "uk_UA" };

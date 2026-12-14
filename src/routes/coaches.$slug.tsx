@@ -3,6 +3,8 @@ import { pageHead } from "@/seo-schema";
 import { mergeHead } from "@/lib/merge-head";
 import { SiteShell } from "@/components/site/SiteShell";
 import { coaches, RENAMED_COACH_SLUGS, type Coach } from "@/data/coaches";
+import { COACH_ARTICLES } from "@/articles";
+import { AuthorArticles } from "@/components/site/AuthorArticles";
 
 export const Route = createFileRoute("/coaches/$slug")({
   beforeLoad: ({ params }) => {
@@ -146,6 +148,8 @@ function CoachProfilePage() {
                 ))}
               </div>
             </div>
+
+            <AuthorArticles title="Artikel der Autorin" paths={COACH_ARTICLES[coach.slug]?.de} />
 
             <div style={{ paddingTop: 16 }}>
               <Link to="/coaches" className="coach-intro-link">

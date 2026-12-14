@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
-import { ARTICLES, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
+import { ARTICLES, AUTHOR_PROFILE, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
 import type { TLang } from "../lang";
 import { CONTENT } from "../index";
 import { UI } from "../ui";
@@ -47,7 +47,7 @@ function leadBlock(text: string, key: number, Tag: "blockquote" | "div") {
   );
 }
 
-function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta: ReactNode, share: (key: string) => ReactNode): ReactNode[] {
+function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta: ReactNode, share: (key: string) => ReactNode, subtitle?: string): ReactNode[] {
   const out: ReactNode[] = [];
   let cardPlaced = false;
   let leadDone = false; // первая выноска («Коротко») — аннотация, следующие («Совет») — обычная выноска
@@ -150,8 +150,10 @@ function renderBlocks(blocks: Block[], card: ReactNode, related: ReactNode, cta:
         break;
       }
       case "p": {
-        const isMeta = /^\*[^*]+\*$/.test(b.text); // Zeile «Обновлено … Автор …» — steht jetzt im Kopf der Seite
+        // Строка «*Обновлено/Автор…*» уже стоит в шапке статьи; остальные курсивные абзацы (оговорки) остаются в тексте
+        const isMeta = /^\*(Обновлено|Оновлено|Автор|Авторка)[:\s][^*]*\*$/.test(b.text);
         if (isMeta) break;
+        if (subtitle && b.text === `**${subtitle}**`) break; // подзаголовок выводится в шапке из frontmatter
         const after = blocks[i - 1]?.t === "hr";
         // Quellenzeile nach der Linie: «Источники: [a](…), [b](…)» -> Liste, jede Quelle in einer Zeile
         const links = [...b.text.matchAll(/\[[^\]]+\]\([^)]+\)/g)].map((m) => m[0]);
@@ -200,13 +202,14 @@ const T: Record<
   TLang,
   {
     badge: (min: number) => string; articles: string; updated: string; cardRole: Record<string, string>; profile: string;
-    crumb: Record<string, string>; share: string; copy: string; copied: string; related: string; ctaButton: string;
+    crumb: Record<string, string>; published: string; share: string; copy: string; copied: string; related: string; ctaButton: string;
   }
 > = {
   ru: {
     badge: (n) => `Статья · ${n} ${plural(n, "минута", "минуты", "минут")} чтения`,
     articles: "Статьи",
     updated: "Обновлено",
+    published: "Опубликовано",
     // Для автора без записи здесь роль берётся из frontmatter
     cardRole: { "Юлия Заенчик": "Основательница GetGrow Academy, психолог, джоб-коуч" },
     profile: "Профиль коуча →",
@@ -219,12 +222,14 @@ const T: Record<
       "/ru/stati/kak-poluchit-vaucher-avgs": "Как получить ваучер AVGS",
       "/ru/stati/avgs-ili-bildungsgutschein": "AVGS или Bildungsgutschein",
       "/ru/stati/kouching-16k": "Коучинг по §16k",
+      "/ru/stati/16k-zdorovie": "Помощь при болезни",
     },
   },
   uk: {
     badge: (n) => `Стаття · ${n} ${plural(n, "хвилина", "хвилини", "хвилин")} читання`,
     articles: "Статті",
     updated: "Оновлено",
+    published: "Опубліковано",
     cardRole: { "Юлія Заєнчик": "Засновниця GetGrow Academy, психологиня, джоб-коуч" },
     profile: "Профіль коуча →",
     share: "Поділитися",
@@ -236,6 +241,7 @@ const T: Record<
       "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS",
       "/uk/statti/avgs-chy-bildungsgutschein": "AVGS чи Bildungsgutschein",
       "/uk/statti/kouching-16k": "Коучинг за §16k",
+      "/uk/statti/16k-zdorovya": "Допомога при хворобі",
     },
   },
 };
@@ -284,13 +290,6 @@ function ShareRow({ lang, url, title }: { lang: TLang; url: string; title: strin
   );
 }
 
-/** Профиль коуча на сайте по имени автора (как в frontmatter). Нет записи — карточка без ссылки. */
-const AUTHOR_PROFILE: Record<string, string> = {
-  "Юлия Заенчик": "/coaches/yuliia-zaienchyk",
-  "Юлія Заєнчик": "/coaches/yuliia-zaienchyk",
-  "Анастасия Лунина": "/coaches/anastasia-lunina",
-  "Анастасія Луніна": "/coaches/anastasia-lunina",
-};
 const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 /** 2026-11-23 -> «23 ноября 2026» / «23 листопада 2026» (без «г.» / «р.») */
@@ -362,19 +361,26 @@ export function ArticlePage({ article }: { article: Article }) {
             {h1a}
             {h1b && <em>{h1b}</em>}
           </h1>
+          {article.subtitle && <p className="article-subtitle">{article.subtitle}</p>}
           <p className="article-byline">
             <span className="article-byline-name">{article.authorName}</span>
             {" · "}
             {article.authorRole}
             {" · "}
-            {x.updated} {formatDate(article.modified, lang)}
+            {article.editor && (
+              <>
+                {article.editor}
+                {" · "}
+              </>
+            )}
+            {article.editor && article.published === article.modified ? x.published : x.updated} {formatDate(article.modified, lang)}
           </p>
         </section>
 
         <section className="section white">
           <article className="article-body">{renderBlocks(article.blocks, card, related, ctaButton, (key) => (
               <ShareRow key={key} lang={lang} url={articleUrl(article)} title={article.h1} />
-            ))}</article>
+            ), article.subtitle)}</article>
         </section>
 
         <section className="cta-strip">

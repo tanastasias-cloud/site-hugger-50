@@ -25,7 +25,7 @@
 
 import { localizedPath, OG_LOCALE, SITE, TLANGS, type Lang, type TLang } from '@/i18n/lang'
 import { CONTENT } from '@/i18n'
-import { articleUrl, ogImageUrl, plainText, type Article } from '@/articles'
+import { articleUrl, AUTHOR_PROFILE, ogImageUrl, plainText, type Article } from '@/articles'
 import { META_DESCRIPTIONS } from '@/seo-descriptions'
 
 const ADDRESS = {
@@ -312,6 +312,7 @@ export const avgsHead = (lang: Lang = 'de') => {
  * Все данные — из frontmatter и текста статьи; даты — из frontmatter (datePublished / dateModified; у старых статей только `updated`, тогда обе равны ей).
  */
 export const articleHead = (a: Article) => {
+  const academy = { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'GetGrow Academy' }
   const url = articleUrl(a)
   const pairUrl = `${SITE}${a.pairPath}`
   const article = {
@@ -323,8 +324,23 @@ export const articleHead = (a: Article) => {
     url,
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     inLanguage: a.lang,
-    author: { '@type': 'Person', name: a.authorName },
-    publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: organization.name },
+    // Статьи с редакцией (frontmatter editor): автор с должностью и профилем, редакция и издатель — GetGrow Academy
+    ...(a.editor
+      ? {
+          author: {
+            '@type': 'Person',
+            name: a.authorName,
+            jobTitle: a.authorRole.replace(/ (в|у) GetGrow Academy$/, '').replace(/^./, (c) => c.toUpperCase()),
+            url: `${SITE}${localizedPath(a.lang, AUTHOR_PROFILE[a.authorName] ?? '/coaches')}`,
+            worksFor: academy,
+          },
+          editor: academy,
+          publisher: academy,
+        }
+      : {
+          author: { '@type': 'Person', name: a.authorName },
+          publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: organization.name },
+        }),
     datePublished: a.published,
     dateModified: a.modified,
   }

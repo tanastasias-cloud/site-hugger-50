@@ -7,6 +7,8 @@ import ruAvgsBildung from "@/content/articles/ru-avgs-ili-bildungsgutschein.md?r
 import ukAvgsBildung from "@/content/articles/uk-avgs-chy-bildungsgutschein.md?raw";
 import ru16k from "@/content/articles/ru-kouching-16k.md?raw";
 import uk16k from "@/content/articles/uk-kouching-16k.md?raw";
+import ru16kHealth from "@/content/articles/ru-16k-zdorovie.md?raw";
+import uk16kHealth from "@/content/articles/uk-16k-zdorovya.md?raw";
 
 export type Block =
   | { t: "h1" | "h2" | "h3"; text: string }
@@ -32,6 +34,10 @@ export type Article = {
   authorName: string;
   /** Роль автора — вторая часть frontmatter-поля author (например «основательница GetGrow Academy») */
   authorRole: string;
+  /** Подзаголовок под H1 (frontmatter subtitle) */
+  subtitle?: string;
+  /** Редакция (frontmatter editor, например «Под редакцией GetGrow Academy») */
+  editor?: string;
   /** Дата публикации, YYYY-MM-DD (frontmatter: datePublished, иначе updated) */
   published: string;
   /** Дата обновления, YYYY-MM-DD (frontmatter: dateModified, иначе updated) */
@@ -204,6 +210,8 @@ function build(raw: string): Article {
     title: meta.title,
     description: meta.description,
     h1: meta.h1,
+    subtitle: meta.subtitle,
+    editor: meta.editor,
     author: meta.author,
     authorName: meta.author.split(",")[0].trim(),
     authorRole: (meta.author.split(",")[1] ?? "").trim(),
@@ -214,7 +222,7 @@ function build(raw: string): Article {
   };
 }
 
-export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung), build(ru16k), build(uk16k)];
+export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung), build(ru16k), build(uk16k), build(ru16kHealth), build(uk16kHealth)];
 
 export function articleByPath(path: string): Article | undefined {
   return ARTICLES.find((x) => x.path === path);
@@ -230,3 +238,22 @@ export const articleUrl = (a: Pick<Article, "path">) => `${SITE}${a.path}`;
 
 /** Обложка статьи для соцсетей: создаётся при сборке scripts/generate-og.mjs (имя = <lang>-<последний сегмент slug>.png). */
 export const ogImageUrl = (a: Pick<Article, "lang" | "path">) => `${SITE}/og/${a.lang}-${a.path.split("/").pop()}.png`;
+
+/** Профиль коуча на сайте по имени автора (как в frontmatter). Нет записи — карточка автора без ссылки. */
+export const AUTHOR_PROFILE: Record<string, string> = {
+  "Юлия Заенчик": "/coaches/yuliia-zaienchyk",
+  "Юлія Заєнчик": "/coaches/yuliia-zaienchyk",
+  "Анастасия Лунина": "/coaches/anastasia-lunina",
+  "Анастасія Луніна": "/coaches/anastasia-lunina",
+  "Олеся Левицки": "/coaches/olesja-levitski",
+  "Олеся Левицкі": "/coaches/olesja-levitski",
+};
+
+/** Блок «Статьи автора» в профиле коуча: slug коуча -> адрес статьи по языку профиля (в немецком профиле — русская версия). */
+export const COACH_ARTICLES: Record<string, Record<"de" | "ru" | "uk", string[]>> = {
+  "olesja-levitski": {
+    de: ["/ru/stati/16k-zdorovie"],
+    ru: ["/ru/stati/16k-zdorovie"],
+    uk: ["/uk/statti/16k-zdorovya"],
+  },
+};
