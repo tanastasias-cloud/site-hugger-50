@@ -328,6 +328,15 @@ export const coachBreadcrumbs = (lang: Lang, slug: string, name: string) =>
     ]),
   )
 
+/** 2026-12-18 -> 2026-12-18T00:00:00+01:00 (берлинское время, зимой +01:00, летом +02:00): Google просит дату со временем и поясом. */
+const berlinDateTime = (d: string): string => {
+  const part = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', timeZoneName: 'longOffset' })
+    .formatToParts(new Date(`${d}T12:00:00Z`))
+    .find((p) => p.type === 'timeZoneName')?.value
+  const off = part?.replace('GMT', '') || '+01:00'
+  return `${d}T00:00:00${off.length === 3 ? `${off}:00` : off}`
+}
+
 /**
  * Статья (RU/UK): canonical на себя, hreflang между двумя версиями, og:*, JSON-LD Article + FAQPage.
  * Все данные — из frontmatter и текста статьи; даты — из frontmatter (datePublished / dateModified; у старых статей только `updated`, тогда обе равны ей).
@@ -371,8 +380,8 @@ export const articleHead = (a: Article) => {
       worksFor: academy,
     },
     publisher: academy,
-    datePublished: a.published,
-    dateModified: a.modified,
+    datePublished: berlinDateTime(a.published),
+    dateModified: berlinDateTime(a.modified),
   }
   const pairs = a.blocks.flatMap((b) => (b.t === 'qa' ? [[plainText(b.q), plainText(b.a)] as [string, string]] : []))
   // Крошки: Главная → Статьи → статья
