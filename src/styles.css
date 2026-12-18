@@ -1481,15 +1481,14 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .kb-why-points li { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
 /* финальный блок */
-.kb-final { background: #1A2E26; border-radius: 22px; padding: 40px 40px 34px; color: #F5F0E8; }
+.kb-final { background: #1A2E26; border-radius: 22px; padding: 40px; color: #F5F0E8; }
 .kb-final h2 { font-family: "Tenor Sans", serif; font-weight: 400; font-size: 30px; color: #F5F0E8; margin-bottom: 12px; letter-spacing: 0; }
-.kb-final > p:not(.kb-final-note) { font-family: "Literata Variable", "Literata", Georgia, serif; font-size: 17px; line-height: 1.6; color: #DCE6E0; max-width: 920px; margin-bottom: 26px; }
+.kb-final > p { font-family: "Literata Variable", "Literata", Georgia, serif; font-size: 17px; line-height: 1.6; color: #DCE6E0; max-width: 920px; margin-bottom: 26px; }
 .kb-btn-mint { display: block; text-align: center; background: #7FC4A0; color: #1A2E26; padding: 19px 30px; border-radius: 999px; font-weight: 700; font-size: 17px; }
 .kb-btn-mint:hover { background: #8fd0af; }
 /* на компьютере кнопка вдвое уже (на телефоне во всю ширину, см. ниже) */
 @media (min-width: 768px) { .kb-btn-mint { width: min(100%, max(50%, 360px)); } }
 .kb-final :is(a, button):focus-visible { outline-color: #7FC4A0; }
-.kb-page .kb-final-note { margin-top: 18px; font-size: 14px; color: #B9C7BF; }
 
 /* кнопка записи внизу экрана (только телефон) */
 .kb-bar { display: none; }
@@ -1554,9 +1553,8 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 
   .kb-final { border-radius: 18px; padding: 24px 20px; }
   .kb-final h2 { font-size: 22px; margin-bottom: 8px; }
-  .kb-final > p:not(.kb-final-note) { font-size: 15px; margin-bottom: 18px; }
+  .kb-final > p { font-size: 15px; margin-bottom: 18px; }
   .kb-btn-mint { padding: 15px; font-size: 15px; }
-  .kb-page .kb-final-note { font-size: 12.5px; line-height: 1.5; margin-top: 14px; }
 
   .kb-bar { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(245, 243, 238, 0.96); border-top: 1px solid #E3DDD0; }
   .kb-bar.is-hidden { display: none; }

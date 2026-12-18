@@ -275,7 +275,6 @@ export function KnowledgePage({ lang }: { lang: TLang }) {
             <LLink lang={lang} to="/kontakt" className="kb-btn-mint">
               {K.final.button}
             </LLink>
-            <p className="kb-final-note">{K.final.note}</p>
           </section>
         </div>
 

@@ -26,7 +26,7 @@ type Knowledge = {
   found: (n: number) => string;
   empty: { title: (q: string) => string; text: string; button: string; all: string };
   why: { h2: string; p1: string; p2: string; quote: string; by: string; points: [string, string, string] };
-  final: { h2: string; text: string; button: string; note: string };
+  final: { h2: string; text: string; button: string };
   bar: string;
   /** «Часто ищут»: плашка показывается, только если статья, на которую она ведёт, опубликована */
   chips: Array<{ label: string; path: string }>;
@@ -95,7 +95,6 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
       h2: "Не знаете, с чего начать?",
       text: "Приходите на бесплатную первую встречу. Мы разберём вашу ситуацию, расскажем о возможностях поддержки и подскажем, как получить финансирование от Jobcenter.",
       button: "Записаться на бесплатную встречу",
-      note: "Берлин · Русский, украинский и немецкий языки · Сертификация AZAV · без гарантии трудоустройства",
     },
     bar: "Записаться на бесплатную встречу",
     chips: [
@@ -161,7 +160,6 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
       h2: "Не знаєте, з чого почати?",
       text: "Приходьте на безкоштовну першу зустріч. Ми розберемо вашу ситуацію, розповімо про можливості підтримки і підкажемо, як отримати фінансування від Jobcenter.",
       button: "Записатися на безкоштовну зустріч",
-      note: "Берлін · Українська, російська та німецька мови · Сертифікація AZAV · без гарантії працевлаштування",
     },
     bar: "Записатися на безкоштовну зустріч",
     chips: [
