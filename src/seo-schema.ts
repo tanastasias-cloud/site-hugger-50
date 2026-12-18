@@ -436,7 +436,6 @@ export const articlesIndexHead = (lang: TLang) => {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     '@id': `${url}#list`,
-    inLanguage: lang,
     numberOfItems: items.length,
     itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: articleUrl(a), name: a.cardQuestion })),
   }
