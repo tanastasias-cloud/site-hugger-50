@@ -1486,8 +1486,16 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .kb-final > p { font-family: "Literata Variable", "Literata", Georgia, serif; font-size: 17px; line-height: 1.6; color: #DCE6E0; max-width: 920px; margin-bottom: 26px; }
 .kb-btn-mint { display: block; text-align: center; background: #7FC4A0; color: #1A2E26; padding: 19px 30px; border-radius: 999px; font-weight: 700; font-size: 17px; }
 .kb-btn-mint:hover { background: #8fd0af; }
-/* на компьютере кнопка вдвое уже (на телефоне во всю ширину, см. ниже) */
-@media (min-width: 768px) { .kb-btn-mint { width: min(100%, max(50%, 360px)); } }
+/* на компьютере кнопка стоит справа от текста (на телефоне – под текстом во всю ширину, см. ниже) */
+@media (min-width: 768px) {
+  .kb-final .kb-btn-mint { width: min(100%, max(50%, 360px)); }
+}
+@media (min-width: 1024px) {
+  .kb-final { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: center; }
+  .kb-final h2, .kb-final > p { grid-column: 1; }
+  .kb-final > p { margin-bottom: 0; }
+  .kb-final .kb-btn-mint { grid-column: 2; grid-row: 1 / span 2; width: auto; white-space: nowrap; padding: 19px 44px; }
+}
 .kb-final :is(a, button):focus-visible { outline-color: #7FC4A0; }
 
 /* кнопка записи внизу экрана (только телефон) */
