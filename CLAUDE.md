@@ -47,7 +47,7 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
 5b. **IndexNow** (tell Bing/Yandex/etc. about new or changed pages; Google is not covered, that is Search Console):
    `ssh hetzner-getgrow "cd /var/www/getgrow && sudo -u getgrow bun scripts/indexnow.mjs"` — compares the live pages of `sitemap.xml` with `data/indexnow-state.json`
    and POSTs only new/changed URLs to https://api.indexnow.org/indexnow (expect HTTP 200 or 202). `--all` sends everything, `--dry-run` only lists. Key file: `public/<key>.txt`
-   (public by design, served at https://getgrow.academy/<key>.txt). New pages must be in `public/sitemap.xml` to be sent.
+   (public by design, served at https://getgrow.academy/<key>.txt). `public/sitemap.xml` is generated on every build (see "Sitemap and llms.txt" below), so new pages appear in it by themselves.
 6. **Always remove your temporary key afterwards** (`sed -i '/claude-code-temp-deploy/d' /root/.ssh/authorized_keys`); only her key
    `anastasia-mac` must stay. Confirm the temp key is rejected.
 
@@ -72,7 +72,7 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
   «Агентство по труду / з праці (Agentur für Arbeit)», Bürgergeld → «Бюргергельд (Bürgergeld)», Erstgespräch → «бесплатная первая встреча» /
   «безкоштовна перша зустріч», UE → «академический час (45 минут)». German term in brackets at first mention on a page. Never promise a job.
 - SEO: `pageHead(path, lang)` in `src/seo-schema.ts` gives canonical (self), hreflang de/ru/uk/x-default, og:url; every new page needs it.
-  `public/sitemap.xml` lists all three versions of each page with hreflang. `<html lang>` is set in `__root.tsx` from the URL.
+  `public/sitemap.xml` (generated, not in git) lists all three versions of each page with hreflang. `<html lang>` is set in `__root.tsx` from the URL.
 - Articles: hreflang x-default = the Russian version (also in `public/sitemap.xml`). BreadcrumbList JSON-LD: articles Home → Статьи (`/ru/stati`, `/uk/statti`) → article (short names in `ARTICLE_CRUMBS`, `src/articles.ts`; in the visible breadcrumb «Статьи» is a link), coach pages Home → Coaches → name (`coachBreadcrumbs` in `src/seo-schema.ts`).
 - Meta description (+ og:description): page descriptions are listed in `src/seo-descriptions.ts` (key = full path like `/ru/coaches/yuliia-zaienchyk`) and applied in `pageHead()`; they override the description set in
   the page itself (`mergeHead` lets later meta override same name/property). Article descriptions live in the frontmatter of their `.md` files. Length 110-165 characters.
@@ -85,7 +85,7 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
   dates as `updated` or `datePublished` + `dateModified`; values may be in quotes). `src/articles.ts` parses them (h1/h2/h3, lists, `>` quote, table, bold/italic/links, `**Q**\nA` FAQ blocks, reading time);
   `src/i18n/pages/Article.tsx` renders; JSON-LD Article + FAQPage: `articleHead()` in `src/seo-schema.ts`.
 - **New article = 4 steps:** (1) add both `.md` files and import them in `ARTICLES` (`src/articles.ts`); (2) add the RU/UK address pair to `ARTICLE_GROUPS` (`src/i18n/lang.ts`, drives the RU ↔ UA switcher);
-  (3) add both URLs to `public/sitemap.xml`; (4) optional cross-links: `RELATED` (`src/articles.ts`, "Читайте также" block under the FAQ) and the links at the bottom of `/ru|uk/avgs-coaching` (`articleLink*` in `src/i18n/*/programs.ts`).
+  (3) sitemap.xml and llms.txt update themselves at build; (4) optional cross-links: frontmatter `related: [slug, slug]` («Читайте также» cards before the sources; without it the 2 newest articles of the same `direction` are shown) and the links at the bottom of `/ru|uk/avgs-coaching` (`articleLink*` in `src/i18n/*/programs.ts`).
   Routes are generic (`$lang.stati.$slug.tsx` for RU, `$lang.statti.$slug.tsx` for UK; wrong language or unknown slug → 404). Author card: profile map `AUTHOR_PROFILE` in `src/articles.ts`; "Статьи автора" block on coach profiles: `COACH_ARTICLES` there.
   Optional frontmatter `author_job` (job title of the author for JSON-LD, e.g. «Коуч и сооснователь GetGrow Academy»; then the author is a full Person with url/worksFor even without `editor`), `subtitle` (shown under H1; the same bold line in the text is hidden) and `editor` (shown in the byline; JSON-LD then gets author jobTitle/url/worksFor + publisher "GetGrow Academy"; no `editor` property, schema.org allows only a Person there).
   Only the italic byline line (`*Автор…*`, `*Обновлено…*`) is hidden from the text; other italic paragraphs stay.
@@ -109,8 +109,15 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
 
 Add photo to `src/assets/` (≈4:5, ~800px wide, ≤100KB) → import + entry in `src/data/coaches.ts`
 (`slug`, `name`, `role`, `photo`, `languages`, `bio[]`, `credentials[]`, `expertise[]`, German text) →
-add `https://getgrow.academy/coaches/<slug>` to `public/sitemap.xml`.
+the sitemap picks up the new coach by itself (it reads the slugs from `src/data/coaches.ts`).
 RU/UK texts go to `coachTexts` in `src/i18n/{ru,uk}/coaches.ts`; optional `name` (Cyrillic spelling), `askName` (instrumental case for «встрече с …») and `metaTitle`; meta descriptions in `src/seo-descriptions.ts`.
+
+## Sitemap and llms.txt (generated)
+
+`scripts/generate-seo-files.mjs` runs in `prebuild` and writes `public/sitemap.xml` and `public/llms.txt` (both git-ignored, never edit by hand; a failure stops the build).
+sitemap: every page in de/ru/uk with hreflang and `<lastmod>`: articles = `dateModified` (or `updated`) from frontmatter, `/ru/stati` and `/uk/statti` = newest article date, other pages = date of the last git commit that touched the page files (map `pages` in the script; no git = build date).
+llms.txt: company summary, published articles (`card_question`: `card_answer`) in RU and UK, main service pages. Drafts (`draft: true`) and future `datePublished` are skipped in both.
+If a visible change should bump an article's lastmod, change its `dateModified`/`updated`.
 
 ## Open items (details in `PROJECT_NOTES.md`, section 6)
 

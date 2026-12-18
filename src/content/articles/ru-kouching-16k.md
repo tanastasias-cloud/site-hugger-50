@@ -12,6 +12,7 @@ direction: social
 card_question: "Социальный коучинг по §16k: что это и кому он подходит?"
 card_answer: "Поддержка для тех, кто получает Grundsicherungsgeld, когда болезнь, долги или другие трудности мешают начать работу. Участие добровольное, для вас бесплатно по ваучеру."
 reading_time: 9
+related: [16k-zdorovie, kak-poluchit-vaucher-avgs]
 ---
 
 # Коучинг по §16k: что это и кому он подходит

@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
-import { ARTICLES, ARTICLE_CRUMBS, AUTHOR_PROFILE, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
+import { ARTICLES, ARTICLE_CRUMBS, AUTHOR_PROFILE, relatedArticles, articleUrl, type Article, type Block } from "@/articles";
 import { ARTICLES_INDEX, type TLang } from "../lang";
 import { coaches } from "@/data/coaches";
 import { ARTICLE_LAYOUTS, type ArticleLayout } from "./articleLayouts";
@@ -433,16 +433,23 @@ export function ArticlePage({ article }: { article: Article }) {
       {x.ctaButton}
     </LLink>
   );
-  const relatedArticles = (RELATED[article.path] ?? []).flatMap((p) => articleByPath(p) ?? []);
+  const relatedList = relatedArticles(article);
   const related =
-    relatedArticles.length > 0 ? (
-      <div className="article-related" key="related">
-        <div className="article-share-label">{x.related}</div>
-        {relatedArticles.map((r) => (
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          <Link key={r.path} to={r.path as any} target="_blank" rel="noopener">{r.h1}</Link>
-        ))}
-      </div>
+    relatedList.length > 0 ? (
+      <aside className="article-related" key="related" aria-labelledby="article-related-h">
+        <h2 id="article-related-h" className="article-related-title">{x.related}</h2>
+        <ul className="article-related-list">
+          {relatedList.map((r) => (
+            <li key={r.path}>
+              {/* обычная ссылка в HTML; как и ссылки на статьи в тексте, открывается в новой вкладке */}
+              <a href={r.path} target="_blank" rel="noopener" className="article-related-card">
+                <strong>{r.cardQuestion}</strong>
+                <span>{r.cardAnswer}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </aside>
     ) : null;
   return (
     <SiteShell active="avgs" lang={lang}>

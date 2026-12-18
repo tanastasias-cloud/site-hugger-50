@@ -1286,9 +1286,16 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
   .article-table--plain tbody td { padding-top: 2px; padding-bottom: 10px; }
 }
 /* «Читайте также» */
-.article-related { margin: 40px 0 0; }
-.article-related .article-share-label { display: block; margin: 0 0 6px; }
-.article-body .article-related a { display: block; margin-bottom: 6px; }
+/* «Читайте также»: карточки со ссылками на другие статьи (вопрос + ответ) */
+.article-related { margin: 48px 0 0; }
+.article-body .article-related-title { margin: 0 0 16px; font-size: 24px; }
+.article-related-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.article-body .article-related-card { display: block; text-decoration: none; background: #fff; border: 1px solid #dfe9e4; border-radius: 14px; padding: 16px 20px 18px; color: var(--forest); font-family: var(--font-body); }
+.article-body .article-related-card:hover { border-color: #7FC4A0; }
+.article-body .article-related-card:hover strong { color: #3D6B55; }
+.article-related-card:focus-visible { outline: 3px solid #3D6B55; outline-offset: 3px; }
+.article-related-card strong { display: block; font-size: 17px; line-height: 1.35; font-weight: 700; margin-bottom: 6px; }
+.article-related-card span { display: block; font-size: 14.5px; line-height: 1.55; color: #4A5650; }
 .article-related + .article-share { margin-top: 28px; }
 /* «Поделиться» — один блок в конце статьи */
 .article-share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 28px; }

@@ -352,23 +352,25 @@ export const articleHead = (a: Article) => {
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     inLanguage: a.lang,
     image: ogImageUrl(a),
-    // Статьи с редакцией (frontmatter editor): автор с должностью и профилем, издатель — GetGrow Academy
-    ...(a.editor || a.authorJob
-      ? {
-          author: {
-            '@type': 'Person',
-            name: a.authorName,
-            jobTitle: a.authorJob ?? a.authorRole.replace(/ (в|у) GetGrow Academy$/, '').replace(/^./, (c) => c.toUpperCase()),
-            url: `${SITE}${localizedPath(a.lang, AUTHOR_PROFILE[a.authorName] ?? '/coaches')}`,
-            worksFor: academy,
-          },
-          // editor не указываем: schema.org принимает там только Person, а редакция у нас — организация (она же publisher)
-          publisher: academy,
-        }
-      : {
-          author: { '@type': 'Person', name: a.authorName },
-          publisher: academy,
-        }),
+    // Автор – Person с должностью, профилем и местом работы; издатель – GetGrow Academy.
+    // Должность: frontmatter author_job, иначе всё после имени в строке author (без « в GetGrow Academy» в конце).
+    // editor не указываем: schema.org принимает там только Person, а редакция у нас – организация (она же publisher)
+    author: {
+      '@type': 'Person',
+      name: a.authorName,
+      jobTitle:
+        a.authorJob ??
+        a.author
+          .split(',')
+          .slice(1)
+          .join(',')
+          .trim()
+          .replace(/ (в|у) GetGrow Academy$/, '')
+          .replace(/^./, (c) => c.toUpperCase()),
+      url: `${SITE}${localizedPath(a.lang, AUTHOR_PROFILE[a.authorName] ?? '/coaches')}`,
+      worksFor: academy,
+    },
+    publisher: academy,
     datePublished: a.published,
     dateModified: a.modified,
   }

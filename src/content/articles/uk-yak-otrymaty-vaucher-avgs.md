@@ -11,6 +11,7 @@ direction: rabota
 card_question: "Як отримати безкоштовний коучинг від Jobcenter?"
 card_answer: "Попросіть ваучер AVGS у свого консультанта в Jobcenter або Agentur für Arbeit, особисто чи онлайн. Якщо ваучер видадуть, коучинг для вас безкоштовний."
 reading_time: 4
+related: [vidmovyly-v-avgs, avgs-chy-bildungsgutschein]
 ---
 
 # Як отримати ваучер AVGS у Берліні – покрокова інструкція

@@ -51,5 +51,9 @@ public/og/*
 !public/og/og-stati-ru.png
 !public/og/og-stati-uk.png
 
+# sitemap.xml и llms.txt создаются при каждой сборке (scripts/generate-seo-files.mjs)
+public/sitemap.xml
+public/llms.txt
+
 # IndexNow: хэши страниц, уже отправленных в поисковики (создаётся на сервере)
 data/indexnow-state.json

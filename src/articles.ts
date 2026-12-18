@@ -54,6 +54,8 @@ export type Article = {
   cardQuestion: string;
   /** Ответ в 1–2 предложения для карточки (frontmatter card_answer, иначе description) */
   cardAnswer: string;
+  /** Статьи для блока «Читайте также» (frontmatter related: [slug, slug]); пусто – берутся автоматически, см. relatedArticles() */
+  related: string[];
   /** Черновик (frontmatter draft: true) — не показывается в списке статей */
   draft: boolean;
   blocks: Block[];
@@ -240,6 +242,7 @@ function build(raw: string): Article {
     direction: meta.direction === "social" ? "social" : "rabota",
     cardQuestion: meta.card_question || meta.title,
     cardAnswer: meta.card_answer || meta.description,
+    related: (meta.related ?? "").replace(/^\[|\]$/g, "").split(",").map((x) => x.trim()).filter(Boolean),
     draft: meta.draft === "true",
     blocks,
   };
@@ -254,7 +257,7 @@ export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), 
  */
 export function publishedArticles(lang: TLang, today = new Date().toISOString().slice(0, 10)): Article[] {
   const order: ArticleDirection[] = ["rabota", "social"];
-  return ARTICLES.filter((a) => a.lang === lang && !a.draft && a.published <= today).sort(
+  return ARTICLES.filter((a) => a.lang === lang && isPublished(a, today)).sort(
     (x, y) => order.indexOf(x.direction) - order.indexOf(y.direction) || (x.published < y.published ? 1 : x.published > y.published ? -1 : 0),
   );
 }
@@ -263,11 +266,24 @@ export function articleByPath(path: string): Article | undefined {
   return ARTICLES.find((x) => x.path === path);
 }
 
-/** «Читайте также»: у статьи (адрес) -> адреса статей, на которые она ссылается блоком в конце (вне текста .md). */
-export const RELATED: Record<string, string[]> = {
-  "/ru/stati/kak-poluchit-vaucher-avgs": ["/ru/stati/avgs-ili-bildungsgutschein"],
-  "/uk/statti/yak-otrymaty-vaucher-avgs": ["/uk/statti/avgs-chy-bildungsgutschein"],
-};
+/** Опубликована ли статья (не черновик, дата публикации не в будущем). */
+const isPublished = (a: Article, today: string) => !a.draft && a.published <= today;
+
+/**
+ * «Читайте также» в конце статьи: статьи из frontmatter `related: [slug, slug]` (slug = последний сегмент адреса, тот же язык),
+ * а если поля нет (или ни одна статья из него не опубликована) – 2 самые новые статьи того же направления, кроме текущей.
+ */
+export function relatedArticles(a: Article, today = new Date().toISOString().slice(0, 10)): Article[] {
+  const base = a.path.split("/").slice(0, -1).join("/");
+  const manual = a.related.flatMap((slug) => {
+    const r = ARTICLES.find((x) => x.path === `${base}/${slug}`);
+    return r && r.path !== a.path && isPublished(r, today) ? [r] : [];
+  });
+  if (manual.length > 0) return manual;
+  return ARTICLES.filter((x) => x.lang === a.lang && x.direction === a.direction && x.path !== a.path && isPublished(x, today))
+    .sort((x, y) => (x.published < y.published ? 1 : x.published > y.published ? -1 : 0))
+    .slice(0, 2);
+}
 
 export const articleUrl = (a: Pick<Article, "path">) => `${SITE}${a.path}`;
 

@@ -13,6 +13,7 @@ card_question: "Відмовили в AVGS. Що робити?"
 card_answer: "Дізнайтеся причину й попросіть рішення письмово. Часто допомагає повторне прохання, а на письмову відмову можна подати Widerspruch протягом одного місяця."
 reading_time: 7
 author_job: "Коуч і співзасновниця GetGrow Academy"
+related: [yak-otrymaty-vaucher-avgs, avgs-chy-bildungsgutschein, kouching-16k]
 ---
 
 # Відмовили в AVGS: що робити далі

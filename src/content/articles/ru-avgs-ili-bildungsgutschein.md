@@ -12,6 +12,7 @@ direction: rabota
 card_question: "AVGS или Bildungsgutschein: в чём разница?"
 card_answer: "Если нужен коуч на пути к работе, просите AVGS. Если не хватает знаний или документа, нужен Bildungsgutschein: он оплачивает учёбу, курсы и новую профессию."
 reading_time: 8
+related: [kak-poluchit-vaucher-avgs, otkazali-v-avgs]
 ---
 
 # AVGS или Bildungsgutschein: в чём разница

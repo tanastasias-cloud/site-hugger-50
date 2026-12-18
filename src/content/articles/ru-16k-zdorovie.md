@@ -14,6 +14,7 @@ direction: social
 card_question: "Бесплатная помощь при болезни и инвалидности в Германии"
 card_answer: "Если вы получаете Grundsicherungsgeld, коучинг по §16k поможет с Pflegegrad, врачами и документами, в том числе если болеет ребёнок. При одобрении его полностью оплачивает Jobcenter."
 reading_time: 14
+related: [kouching-16k, kak-poluchit-vaucher-avgs]
 ---
 
 # Бесплатная помощь при болезни и инвалидности в Германии: коучинг по §16k SGB II

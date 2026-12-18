@@ -13,6 +13,7 @@ card_question: "Отказали в AVGS. Что делать?"
 card_answer: "Узнайте причину и попросите решение письменно. Часто помогает повторная просьба, а на письменный отказ можно подать Widerspruch в течение одного месяца."
 reading_time: 7
 author_job: "Коуч и сооснователь GetGrow Academy"
+related: [kak-poluchit-vaucher-avgs, avgs-ili-bildungsgutschein, kouching-16k]
 ---
 
 # Отказали в AVGS: что делать дальше
