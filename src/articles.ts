@@ -9,6 +9,8 @@ import ru16k from "@/content/articles/ru-kouching-16k.md?raw";
 import uk16k from "@/content/articles/uk-kouching-16k.md?raw";
 import ru16kHealth from "@/content/articles/ru-16k-zdorovie.md?raw";
 import uk16kHealth from "@/content/articles/uk-16k-zdorovya.md?raw";
+import ruRefused from "@/content/articles/ru-otkazali-v-avgs.md?raw";
+import ukRefused from "@/content/articles/uk-vidmovyly-v-avgs.md?raw";
 
 export type Block =
   | { t: "h1" | "h2" | "h3"; text: string }
@@ -36,6 +38,8 @@ export type Article = {
   authorRole: string;
   /** Подзаголовок под H1 (frontmatter subtitle) */
   subtitle?: string;
+  /** Должность автора для разметки (frontmatter author_job, например «Коуч и сооснователь GetGrow Academy»); текст статьи не меняет */
+  authorJob?: string;
   /** Редакция (frontmatter editor, например «Под редакцией GetGrow Academy») */
   editor?: string;
   /** Дата публикации, YYYY-MM-DD (frontmatter: datePublished, иначе updated) */
@@ -226,6 +230,7 @@ function build(raw: string): Article {
     h1: meta.h1,
     subtitle: meta.subtitle,
     editor: meta.editor,
+    authorJob: meta.author_job,
     author: meta.author,
     authorName: meta.author.split(",")[0].trim(),
     authorRole: (meta.author.split(",")[1] ?? "").trim(),
@@ -240,7 +245,7 @@ function build(raw: string): Article {
   };
 }
 
-export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung), build(ru16k), build(uk16k), build(ru16kHealth), build(uk16kHealth)];
+export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung), build(ru16k), build(uk16k), build(ru16kHealth), build(uk16kHealth), build(ruRefused), build(ukRefused)];
 
 /**
  * Статьи для страницы «Статьи» на нужном языке: без черновиков и без статей с будущей датой публикации.
@@ -293,8 +298,10 @@ export const ARTICLE_CRUMBS: Record<string, string> = {
   "/ru/stati/avgs-ili-bildungsgutschein": "AVGS или Bildungsgutschein",
   "/ru/stati/kouching-16k": "Коучинг по §16k",
   "/ru/stati/16k-zdorovie": "Помощь при болезни",
+  "/ru/stati/otkazali-v-avgs": "Отказали в AVGS",
   "/uk/statti/yak-otrymaty-vaucher-avgs": "Як отримати ваучер AVGS",
   "/uk/statti/avgs-chy-bildungsgutschein": "AVGS чи Bildungsgutschein",
   "/uk/statti/kouching-16k": "Коучинг за §16k",
   "/uk/statti/16k-zdorovya": "Допомога при хворобі",
+  "/uk/statti/vidmovyly-v-avgs": "Відмовили в AVGS",
 };

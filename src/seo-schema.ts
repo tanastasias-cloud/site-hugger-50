@@ -353,12 +353,12 @@ export const articleHead = (a: Article) => {
     inLanguage: a.lang,
     image: ogImageUrl(a),
     // Статьи с редакцией (frontmatter editor): автор с должностью и профилем, издатель — GetGrow Academy
-    ...(a.editor
+    ...(a.editor || a.authorJob
       ? {
           author: {
             '@type': 'Person',
             name: a.authorName,
-            jobTitle: a.authorRole.replace(/ (в|у) GetGrow Academy$/, '').replace(/^./, (c) => c.toUpperCase()),
+            jobTitle: a.authorJob ?? a.authorRole.replace(/ (в|у) GetGrow Academy$/, '').replace(/^./, (c) => c.toUpperCase()),
             url: `${SITE}${localizedPath(a.lang, AUTHOR_PROFILE[a.authorName] ?? '/coaches')}`,
             worksFor: academy,
           },

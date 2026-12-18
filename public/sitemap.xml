@@ -469,6 +469,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getgrow.academy/ru/stati/16k-zdorovie"/>
   </url>
   <url>
+    <loc>https://getgrow.academy/ru/stati/otkazali-v-avgs</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/otkazali-v-avgs"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/vidmovyly-v-avgs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getgrow.academy/ru/stati/otkazali-v-avgs"/>
+  </url>
+  <url>
+    <loc>https://getgrow.academy/uk/statti/vidmovyly-v-avgs</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati/otkazali-v-avgs"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/vidmovyly-v-avgs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getgrow.academy/ru/stati/otkazali-v-avgs"/>
+  </url>
+  <url>
     <loc>https://getgrow.academy/ru/stati</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti"/>

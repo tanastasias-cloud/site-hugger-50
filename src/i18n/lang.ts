@@ -54,6 +54,7 @@ export const ARTICLE_GROUPS: Array<Record<TLang, string>> = [
   { ru: "/ru/stati/avgs-ili-bildungsgutschein", uk: "/uk/statti/avgs-chy-bildungsgutschein" },
   { ru: "/ru/stati/kouching-16k", uk: "/uk/statti/kouching-16k" },
   { ru: "/ru/stati/16k-zdorovie", uk: "/uk/statti/16k-zdorovya" },
+  { ru: "/ru/stati/otkazali-v-avgs", uk: "/uk/statti/vidmovyly-v-avgs" },
 ];
 
 /** Статья «Как получить ваучер AVGS» на нужном языке (ссылка внизу страниц /ru|uk/avgs-coaching). */
