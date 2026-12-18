@@ -1486,6 +1486,8 @@ html[lang="ru"] .outcome-script, html[lang="uk"] .outcome-script {
 .kb-final > p:not(.kb-final-note) { font-family: "Literata Variable", "Literata", Georgia, serif; font-size: 17px; line-height: 1.6; color: #DCE6E0; max-width: 920px; margin-bottom: 26px; }
 .kb-btn-mint { display: block; text-align: center; background: #7FC4A0; color: #1A2E26; padding: 19px 30px; border-radius: 999px; font-weight: 700; font-size: 17px; }
 .kb-btn-mint:hover { background: #8fd0af; }
+/* на компьютере кнопка вдвое уже (на телефоне во всю ширину, см. ниже) */
+@media (min-width: 768px) { .kb-btn-mint { width: min(100%, max(50%, 360px)); } }
 .kb-final :is(a, button):focus-visible { outline-color: #7FC4A0; }
 .kb-page .kb-final-note { margin-top: 18px; font-size: 14px; color: #B9C7BF; }
 
