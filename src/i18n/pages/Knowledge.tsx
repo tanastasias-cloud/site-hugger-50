@@ -3,7 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
 import { publishedArticles, type Article, type ArticleDirection } from "@/articles";
-import { ARTICLES_INDEX, type TLang } from "../lang";
+import { searchArticles } from "@/search";
+import { type TLang } from "../lang";
 import { KNOWLEDGE } from "../knowledge";
 import { formatDate, formatDateShort } from "../format-date";
 
@@ -12,8 +13,6 @@ import { formatDate, formatDateShort } from "../format-date";
 
 /** Сколько карточек направления показывать сразу; остальные лежат в <details> */
 const VISIBLE = 6;
-
-const norm = (s: string) => s.toLowerCase().replace(/ё/g, "е");
 
 const ICONS: Record<ArticleDirection, ReactNode> = {
   rabota: (
@@ -88,25 +87,56 @@ export function KnowledgePage({ lang }: { lang: TLang }) {
   }, []);
 
   const query = q.trim();
-  const matches = useMemo(() => {
-    if (!query) return all;
-    const needle = norm(query);
-    return all.filter((a) => norm(`${a.cardQuestion} ${a.cardAnswer} ${a.title} ${a.h1}`).includes(needle));
-  }, [all, query]);
-
-  const searching = query !== "";
-  const nothing = searching && matches.length === 0;
+  // Поиск: null – запроса нет (обычная страница), [] – ничего не нашлось
+  const results = useMemo(() => (query ? searchArticles(lang, query, all) : null), [lang, query, all]);
+  const searching = results !== null;
+  const nothing = results !== null && results.length === 0;
   const directions = (["rabota", "social"] as ArticleDirection[])
-    .map((d) => ({ key: d, items: matches.filter((a) => a.direction === d), total: all.filter((a) => a.direction === d).length }))
+    .map((d) => ({ key: d, items: all.filter((a) => a.direction === d) }))
     .filter((d) => d.items.length > 0);
   const chips = K.chips.filter((c) => all.some((a) => a.path === c.path));
-  // «Возможно, вам поможет»: две самые новые статьи
-  const newest = [...all].sort((x, y) => (x.published < y.published ? 1 : x.published > y.published ? -1 : 0)).slice(0, 2);
 
   const clear = () => {
     setQ("");
     inputRef.current?.focus();
   };
+
+  // Статьи по направлениям: первые VISIBLE сразу, остальные в <details> (в HTML есть всегда)
+  const renderDirections = () =>
+    directions.map((d) => {
+      const dir = K.directions[d.key];
+      const first = d.items.slice(0, VISIBLE);
+      const rest = d.items.slice(VISIBLE);
+      return (
+        <section key={d.key} className="kb-dir" aria-labelledby={`kb-h-${d.key}`}>
+          <div className="kb-dir-head">
+            <span className="kb-dir-icon" aria-hidden="true">
+              {ICONS[d.key]}
+            </span>
+            <h2 id={`kb-h-${d.key}`}>{dir.title}</h2>
+          </div>
+          <p className="kb-dir-desc">{dir.desc}</p>
+          <LLink lang={lang} to={dir.moreTo} className="kb-dir-more">
+            {dir.more} <span aria-hidden="true">→</span>
+          </LLink>
+          <div className="kb-grid">
+            {first.map((a) => (
+              <Card key={a.path} a={a} lang={lang} />
+            ))}
+          </div>
+          {rest.length > 0 && (
+            <details className="kb-more">
+              <summary>{K.showAll(d.items.length)}</summary>
+              <div className="kb-grid">
+                {rest.map((a) => (
+                  <Card key={a.path} a={a} lang={lang} />
+                ))}
+              </div>
+            </details>
+          )}
+        </section>
+      );
+    });
 
   return (
     <SiteShell active="articles" lang={lang}>
@@ -175,82 +205,50 @@ export function KnowledgePage({ lang }: { lang: TLang }) {
                 </ul>
               </div>
             )}
-            <p className="kb-sources">{K.sources}</p>
+            <p className="kb-sources">
+              {K.sources.lead}
+              {K.sources.links.map((l, i) => (
+                <span key={l.href}>
+                  {i > 0 && ", "}
+                  <a href={l.href} target="_blank" rel="noopener">
+                    {l.label}
+                  </a>
+                </span>
+              ))}
+              .
+            </p>
           </div>
         </section>
 
         <div className="kb-main kb-wrap">
           <p className="kb-status" role="status">
-            {searching ? K.found(matches.length) : ""}
+            {results ? K.found(results.length) : ""}
           </p>
 
-          {nothing ? (
-            <section className="kb-empty" aria-labelledby="kb-empty-h">
-              <h2 id="kb-empty-h">{K.empty.title(query.length > 60 ? `${query.slice(0, 60)}…` : query)}</h2>
-              <p className="kb-empty-text">{K.empty.text}</p>
-              <LLink lang={lang} to="/kontakt" className="kb-btn-dark">
-                {K.empty.button}
-              </LLink>
-              <h3>{K.empty.maybe}</h3>
-              <div className="kb-empty-list">
-                {newest.map((a) => (
-                  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-                  <Link key={a.path} to={a.path as any} className="kb-mini">
-                    <span className="kb-mini-q">{a.cardQuestion}</span>
-                    <span className="kb-mini-go">
-                      {K.read} <span aria-hidden="true">→</span>
-                    </span>
-                  </Link>
+          {searching && !nothing ? (
+            <div className="kb-dirs kb-results">
+              <div className="kb-grid">
+                {results.map((a) => (
+                  <Card key={a.path} a={a} lang={lang} />
                 ))}
               </div>
-              <a
-                href={ARTICLES_INDEX[lang]}
-                className="kb-all"
-                onClick={(e) => {
-                  e.preventDefault();
-                  clear();
-                }}
-              >
-                {K.empty.all}
-              </a>
-            </section>
-          ) : (
-            <div className="kb-dirs">
-              {directions.map((d) => {
-                const dir = K.directions[d.key];
-                const first = searching ? d.items : d.items.slice(0, VISIBLE);
-                const rest = searching ? [] : d.items.slice(VISIBLE);
-                return (
-                  <section key={d.key} className="kb-dir" aria-labelledby={`kb-h-${d.key}`}>
-                    <div className="kb-dir-head">
-                      <span className="kb-dir-icon" aria-hidden="true">
-                        {ICONS[d.key]}
-                      </span>
-                      <h2 id={`kb-h-${d.key}`}>{dir.title}</h2>
-                    </div>
-                    <p className="kb-dir-desc">{dir.desc}</p>
-                    <LLink lang={lang} to={dir.moreTo} className="kb-dir-more">
-                      {dir.more} <span aria-hidden="true">→</span>
-                    </LLink>
-                    <div className="kb-grid">
-                      {first.map((a) => (
-                        <Card key={a.path} a={a} lang={lang} />
-                      ))}
-                    </div>
-                    {rest.length > 0 && (
-                      <details className="kb-more">
-                        <summary>{K.showAll(d.total)}</summary>
-                        <div className="kb-grid">
-                          {rest.map((a) => (
-                            <Card key={a.path} a={a} lang={lang} />
-                          ))}
-                        </div>
-                      </details>
-                    )}
-                  </section>
-                );
-              })}
             </div>
+          ) : (
+            <>
+              {nothing && (
+                <section className="kb-empty" aria-labelledby="kb-empty-h">
+                  <h2 id="kb-empty-h">{K.empty.title(query.length > 60 ? `${query.slice(0, 60)}…` : query)}</h2>
+                  <p className="kb-empty-text">{K.empty.text}</p>
+                  <LLink lang={lang} to="/kontakt" className="kb-btn-dark">
+                    {K.empty.button}
+                  </LLink>
+                </section>
+              )}
+              <div className="kb-dirs">
+                {nothing && <h2 className="kb-all-h">{K.empty.all}</h2>}
+                {renderDirections()}
+              </div>
+            </>
           )}
 
           <section className="kb-why" aria-labelledby="kb-why-h">

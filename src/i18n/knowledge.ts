@@ -17,20 +17,27 @@ type Knowledge = {
   searchButton: string;
   clear: string;
   popular: string;
-  sources: string;
+  sources: { lead: string; links: Array<{ label: string; href: string }> };
   directions: Record<ArticleDirection, Direction>;
   updated: string;
   min: string;
   read: string;
   showAll: (n: number) => string;
   found: (n: number) => string;
-  empty: { title: (q: string) => string; text: string; button: string; maybe: string; all: string };
+  empty: { title: (q: string) => string; text: string; button: string; all: string };
   why: { h2: string; p1: string; p2: string; quote: string; by: string; points: [string, string, string] };
   final: { h2: string; text: string; button: string; note: string };
   bar: string;
   /** «Часто ищут»: плашка показывается, только если статья, на которую она ведёт, опубликована */
   chips: Array<{ label: string; path: string }>;
 };
+
+/** Источники под поиском: названия ссылками (на тёмном фоне, открываются в новой вкладке) */
+const SOURCES = [
+  { label: "gesetze-im-internet.de", href: "https://www.gesetze-im-internet.de/" },
+  { label: "Bundesagentur für Arbeit", href: "https://www.arbeitsagentur.de/" },
+  { label: "berlin.de", href: "https://www.berlin.de/" },
+];
 
 export const KNOWLEDGE: Record<TLang, Knowledge> = {
   ru: {
@@ -50,7 +57,7 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
     searchButton: "Найти ответ",
     clear: "Очистить поиск",
     popular: "Часто ищут:",
-    sources: "Каждая статья опирается на закон и сайты ведомств: gesetze-im-internet.de, Bundesagentur für Arbeit, berlin.de.",
+    sources: { lead: "Каждая статья опирается на закон и сайты ведомств: ", links: SOURCES },
     directions: {
       rabota: {
         title: "Работа и профессиональное развитие",
@@ -71,11 +78,10 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
     showAll: (n) => `Показать все статьи (${n})`,
     found: (n) => `Найдено статей: ${n}`,
     empty: {
-      title: (q) => `Статьи на тему «${q}» пока нет`,
-      text: "Мы пишем новые статьи по вопросам наших клиентов. Задайте свой вопрос на бесплатной первой встрече, и коуч разберёт вашу ситуацию.",
-      button: "Задать вопрос на первой встрече",
-      maybe: "Возможно, вам поможет",
-      all: "← Все статьи",
+      title: (q) => `По запросу «${q}» статей пока нет`,
+      text: "Задайте вопрос на бесплатной первой встрече, и коуч разберёт вашу ситуацию.",
+      button: "Задать вопрос на бесплатной встрече",
+      all: "Все статьи",
     },
     why: {
       h2: "Зачем мы делимся нашими знаниями",
@@ -97,7 +103,7 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
       { label: "Jobcenter отказал", path: "/ru/stati/otkazali-v-avgs" },
       { label: "Коучинг или обучение?", path: "/ru/stati/avgs-ili-bildungsgutschein" },
       { label: "Помощь при болезни", path: "/ru/stati/16k-zdorovie" },
-      { label: "Не справляюсь с письмами", path: "/ru/stati/kouching-16k" },
+      { label: "Что такое социальный коучинг", path: "/ru/stati/kouching-16k" },
     ],
   },
   uk: {
@@ -117,7 +123,7 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
     searchButton: "Знайти відповідь",
     clear: "Очистити пошук",
     popular: "Часто шукають:",
-    sources: "Кожна стаття спирається на закон і сайти відомств: gesetze-im-internet.de, Bundesagentur für Arbeit, berlin.de.",
+    sources: { lead: "Кожна стаття спирається на закон і сайти відомств: ", links: SOURCES },
     directions: {
       rabota: {
         title: "Робота та професійний розвиток",
@@ -138,11 +144,10 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
     showAll: (n) => `Показати всі статті (${n})`,
     found: (n) => `Знайдено статей: ${n}`,
     empty: {
-      title: (q) => `Статей на тему «${q}» поки немає`,
-      text: "Ми пишемо нові статті за запитаннями наших клієнтів. Поставте своє запитання на безкоштовній першій зустрічі, і коуч розбере вашу ситуацію.",
-      button: "Поставити запитання на першій зустрічі",
-      maybe: "Можливо, вам допоможе",
-      all: "← Усі статті",
+      title: (q) => `За запитом «${q}» статей поки немає`,
+      text: "Поставте запитання на безкоштовній першій зустрічі, і коуч розбере вашу ситуацію.",
+      button: "Поставити запитання на безкоштовній зустрічі",
+      all: "Усі статті",
     },
     why: {
       h2: "Навіщо ми ділимося нашими знаннями",
@@ -164,7 +169,7 @@ export const KNOWLEDGE: Record<TLang, Knowledge> = {
       { label: "Jobcenter відмовив", path: "/uk/statti/vidmovyly-v-avgs" },
       { label: "Коучинг чи навчання?", path: "/uk/statti/avgs-chy-bildungsgutschein" },
       { label: "Допомога при хворобі", path: "/uk/statti/16k-zdorovya" },
-      { label: "Не даю ради з листами", path: "/uk/statti/kouching-16k" },
+      { label: "Що таке соціальний коучинг", path: "/uk/statti/kouching-16k" },
     ],
   },
 };

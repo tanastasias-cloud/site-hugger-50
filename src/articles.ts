@@ -174,8 +174,9 @@ export function plainText(md: string): string {
 
 const WORDS_PER_MINUTE = 160;
 
-function readMinutes(blocks: Block[]): number {
-  const text = blocks
+/** Весь видимый текст статьи одной строкой (без markdown-разметки): для времени чтения и поиска на странице «Статьи». */
+export function blocksText(blocks: Block[]): string {
+  return blocks
     .map((b) => {
       switch (b.t) {
         case "h1":
@@ -197,7 +198,10 @@ function readMinutes(blocks: Block[]): number {
       }
     })
     .join(" ");
-  const words = text.split(/\s+/).filter(Boolean).length;
+}
+
+function readMinutes(blocks: Block[]): number {
+  const words = blocksText(blocks).split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / WORDS_PER_MINUTE));
 }
 
