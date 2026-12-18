@@ -373,9 +373,10 @@ export const articleHead = (a: Article) => {
     dateModified: a.modified,
   }
   const pairs = a.blocks.flatMap((b) => (b.t === 'qa' ? [[plainText(b.q), plainText(b.a)] as [string, string]] : []))
-  // Крошки: Главная → статья (страницы-списка статей на сайте нет)
+  // Крошки: Главная → Статьи → статья
   const breadcrumbs = crumbList([
     [HOME_NAME[a.lang], `${SITE}${localizedPath(a.lang, '/')}`],
+    [KNOWLEDGE[a.lang].crumbHere, `${SITE}${ARTICLES_INDEX[a.lang]}`],
     [ARTICLE_CRUMBS[a.path] ?? a.h1, url],
   ])
   const scripts = [ld(article), ld(breadcrumbs)]

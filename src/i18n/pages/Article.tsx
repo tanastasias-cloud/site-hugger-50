@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { SiteShell } from "@/components/site/SiteShell";
 import { LLink } from "@/components/site/LLink";
 import { ARTICLES, ARTICLE_CRUMBS, AUTHOR_PROFILE, RELATED, articleByPath, articleUrl, type Article, type Block } from "@/articles";
-import type { TLang } from "../lang";
+import { ARTICLES_INDEX, type TLang } from "../lang";
 import { coaches } from "@/data/coaches";
 import { ARTICLE_LAYOUTS, type ArticleLayout } from "./articleLayouts";
 import { CONTENT } from "../index";
@@ -449,9 +449,10 @@ export function ArticlePage({ article }: { article: Article }) {
       <div className="article-page">
         <section className="page-hero simple">
           <div className="breadcrumb">
-            <LLink lang={lang} to="/">{t.home}</LLink>
+            <LLink lang={lang} to="/" exact>{t.home}</LLink>
             {" · "}
-            {x.articles}
+            {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
+            <Link to={ARTICLES_INDEX[lang] as any} activeOptions={{ exact: true }}>{x.articles}</Link>
             {" · "}
             {ARTICLE_CRUMBS[article.path] ?? article.h1}
           </div>

@@ -73,7 +73,7 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
   «безкоштовна перша зустріч», UE → «академический час (45 минут)». German term in brackets at first mention on a page. Never promise a job.
 - SEO: `pageHead(path, lang)` in `src/seo-schema.ts` gives canonical (self), hreflang de/ru/uk/x-default, og:url; every new page needs it.
   `public/sitemap.xml` lists all three versions of each page with hreflang. `<html lang>` is set in `__root.tsx` from the URL.
-- Articles: hreflang x-default = the Russian version (also in `public/sitemap.xml`). BreadcrumbList JSON-LD: articles Home → article (there is no article list page; short names in `ARTICLE_CRUMBS`, `src/articles.ts`), coach pages Home → Coaches → name (`coachBreadcrumbs` in `src/seo-schema.ts`).
+- Articles: hreflang x-default = the Russian version (also in `public/sitemap.xml`). BreadcrumbList JSON-LD: articles Home → Статьи (`/ru/stati`, `/uk/statti`) → article (short names in `ARTICLE_CRUMBS`, `src/articles.ts`; in the visible breadcrumb «Статьи» is a link), coach pages Home → Coaches → name (`coachBreadcrumbs` in `src/seo-schema.ts`).
 - Meta description (+ og:description): page descriptions are listed in `src/seo-descriptions.ts` (key = full path like `/ru/coaches/yuliia-zaienchyk`) and applied in `pageHead()`; they override the description set in
   the page itself (`mergeHead` lets later meta override same name/property). Article descriptions live in the frontmatter of their `.md` files. Length 110-165 characters.
 - Footer disclaimer: `UI[lang].footer.disclaimer`; on the §16k pages (`/16k-coaching` in all languages and the §16k articles, see `is16kPage` in `src/i18n/lang.ts`) the text is `disclaimer16k` ("§ 45 SGB III und/и § 16k SGB II").
