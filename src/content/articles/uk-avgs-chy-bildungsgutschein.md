@@ -8,6 +8,10 @@ h1: "AVGS чи Bildungsgutschein: у чому різниця"
 author: "Анастасія Луніна, співзасновниця GetGrow Academy"
 datePublished: 2026-12-02
 dateModified: 2026-12-02
+direction: rabota
+card_question: "AVGS чи Bildungsgutschein: у чому різниця?"
+card_answer: "Якщо потрібен коуч на шляху до роботи, просіть AVGS. Якщо бракує знань чи документа, потрібен Bildungsgutschein: він оплачує навчання, курси та нову професію."
+reading_time: 8
 ---
 
 # AVGS чи Bildungsgutschein: у чому різниця

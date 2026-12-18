@@ -4,7 +4,7 @@ type Ui = {
   nav: {
     home: string; privat: string; unternehmen: string; jobcenter: string;
     avgsLabel: string; avgsTitle: string; k16Label: string; k16Title: string;
-    coaches: string; referenzen: string; cta: string; ctaMobile: string; menu: string;
+    coaches: string; referenzen: string; articles: string; cta: string; ctaMobile: string; menu: string;
   };
   footer: {
     email: string; phone: string; website: string; imprint: string; privacy: string;
@@ -19,7 +19,7 @@ const de: Ui = {
     home: "Start", privat: "Privatpersonen", unternehmen: "Unternehmen", jobcenter: "Mit Jobcenter",
     avgsLabel: "Programm 01 · AVGS", avgsTitle: "Job Coaching",
     k16Label: "Programm 02 · §16k SGB II", k16Title: "Ganzheitliches Coaching",
-    coaches: "Coaches", referenzen: "Referenzen", cta: "Erstgespräch",
+    coaches: "Coaches", referenzen: "Referenzen", articles: "Artikel", cta: "Erstgespräch",
     ctaMobile: "Erstgespräch buchen →", menu: "Menü",
   },
   footer: {
@@ -39,7 +39,7 @@ const ru: Ui = {
     home: "Главная", privat: "Частным лицам", unternehmen: "Компаниям", jobcenter: "С джобцентром",
     avgsLabel: "Программа 01 · AVGS", avgsTitle: "Job Coaching",
     k16Label: "Программа 02 · §16k SGB II", k16Title: "Комплексный коучинг",
-    coaches: "Коучи", referenzen: "Отзывы", cta: "Первая встреча",
+    coaches: "Коучи", referenzen: "Отзывы", articles: "Статьи", cta: "Первая встреча",
     ctaMobile: "Записаться на первую встречу →", menu: "Меню",
   },
   footer: {
@@ -59,7 +59,7 @@ const uk: Ui = {
     home: "Головна", privat: "Приватним особам", unternehmen: "Компаніям", jobcenter: "З джобцентром",
     avgsLabel: "Програма 01 · AVGS", avgsTitle: "Job Coaching",
     k16Label: "Програма 02 · §16k SGB II", k16Title: "Комплексний коучинг",
-    coaches: "Коучі", referenzen: "Відгуки", cta: "Перша зустріч",
+    coaches: "Коучі", referenzen: "Відгуки", articles: "Статті", cta: "Перша зустріч",
     ctaMobile: "Записатися на першу зустріч →", menu: "Меню",
   },
   footer: {

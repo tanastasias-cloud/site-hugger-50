@@ -468,4 +468,16 @@
     <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti/16k-zdorovya"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://getgrow.academy/ru/stati/16k-zdorovie"/>
   </url>
+  <url>
+    <loc>https://getgrow.academy/ru/stati</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getgrow.academy/ru/stati"/>
+  </url>
+  <url>
+    <loc>https://getgrow.academy/uk/statti</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://getgrow.academy/ru/stati"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://getgrow.academy/uk/statti"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://getgrow.academy/ru/stati"/>
+  </url>
 </urlset>

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { LLink } from "./LLink";
 import { UI } from "@/i18n/ui";
-import { articleLangPaths, basePath, hasTranslation, localizedPath, type Lang } from "@/i18n/lang";
+import { ARTICLES_INDEX, articleLangPaths, basePath, hasTranslation, isArticlesIndex, localizedPath, type Lang } from "@/i18n/lang";
 
 type ActiveKey =
   | "home"
@@ -13,6 +13,7 @@ type ActiveKey =
   | "16k"
   | "coaches"
   | "referenzen"
+  | "articles"
   | "impressum"
   | "contact";
 
@@ -34,7 +35,11 @@ export function SiteHeader({ active, lang = "de" }: { active?: ActiveKey; lang?:
   // Статьи есть только на RU/UK (адреса разные) — переключатель ведёт RU ↔ UA, без DE.
   // На статьях «Главная» не подсвечиваем (exact), на остальных страницах меню как раньше.
   const article = articleLangPaths(pathname);
-  const switchItems = article
+  // Страница «Статьи» (список): RU ↔ UA ведут друг на друга, DE — на немецкую главную (своей немецкой версии нет).
+  const articlesIndex = isArticlesIndex(pathname);
+  const switchItems = articlesIndex
+    ? SWITCH.map((s) => ({ ...s, to: s.lang === "de" ? "/" : ARTICLES_INDEX[s.lang as "ru" | "uk"] }))
+    : article
     ? SWITCH.filter((s) => s.lang !== "de").map((s) => ({ ...s, to: article[s.lang as "ru" | "uk"] }))
     : hasTranslation(base)
       ? SWITCH.map((s) => ({ ...s, to: localizedPath(s.lang, base) }))
@@ -68,7 +73,7 @@ export function SiteHeader({ active, lang = "de" }: { active?: ActiveKey; lang?:
         </LLink>
 
         <nav className="gg-nav">
-          <LLink lang={lang} to="/" exact={!!article} className={`gg-nav-link${active === "home" ? " active" : ""}`}>
+          <LLink lang={lang} to="/" exact={!!article || articlesIndex} className={`gg-nav-link${active === "home" ? " active" : ""}`}>
             {t.home}
           </LLink>
           <LLink
@@ -129,6 +134,15 @@ export function SiteHeader({ active, lang = "de" }: { active?: ActiveKey; lang?:
           <LLink lang={lang} to="/referenzen" className={`gg-nav-link${active === "referenzen" ? " active" : ""}`}>
             {t.referenzen}
           </LLink>
+          {lang !== "de" && (
+            <Link
+              // eslint-disable-next-line @typescript-eslint/no-explicit-any
+              to={ARTICLES_INDEX[lang] as any}
+              className={`gg-nav-link${active === "articles" ? " active" : ""}`}
+            >
+              {t.articles}
+            </Link>
+          )}
         </nav>
 
         <div className="gg-right">
@@ -186,6 +200,10 @@ export function SiteHeader({ active, lang = "de" }: { active?: ActiveKey; lang?:
         )}
         <LLink lang={lang} to="/coaches" className="gg-mobile-link" onClick={closeMenu}>{t.coaches}</LLink>
         <LLink lang={lang} to="/referenzen" className="gg-mobile-link" onClick={closeMenu}>{t.referenzen}</LLink>
+        {lang !== "de" && (
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          <Link to={ARTICLES_INDEX[lang] as any} className="gg-mobile-link" onClick={closeMenu}>{t.articles}</Link>
+        )}
 
         <LLink lang={lang} to="/kontakt" className="gg-mobile-cta" onClick={closeMenu}>
           {t.ctaMobile}

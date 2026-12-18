@@ -12,6 +12,7 @@ type ActiveKey =
   | "16k"
   | "coaches"
   | "referenzen"
+  | "articles"
   | "impressum"
   | "contact";
 

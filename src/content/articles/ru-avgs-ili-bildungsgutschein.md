@@ -8,6 +8,10 @@ h1: "AVGS или Bildungsgutschein: в чём разница"
 author: "Анастасия Лунина, сооснователь GetGrow Academy"
 datePublished: 2026-12-02
 dateModified: 2026-12-02
+direction: rabota
+card_question: "AVGS или Bildungsgutschein: в чём разница?"
+card_answer: "Если нужен коуч на пути к работе, просите AVGS. Если не хватает знаний или документа, нужен Bildungsgutschein: он оплачивает учёбу, курсы и новую профессию."
+reading_time: 8
 ---
 
 # AVGS или Bildungsgutschein: в чём разница

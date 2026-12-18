@@ -62,6 +62,15 @@ export const AVGS_ARTICLE: Record<TLang, string> = ARTICLE_GROUPS[0];
 /** Статья «AVGS или Bildungsgutschein: в чём разница» (вторая ссылка внизу страниц /ru|uk/avgs-coaching). */
 export const AVGS_VS_BILDUNG_ARTICLE: Record<TLang, string> = ARTICLE_GROUPS[1];
 
+/** Страница «Статьи» (список статей): свой адрес на каждом языке, немецкой версии нет. */
+export const ARTICLES_INDEX: Record<TLang, string> = { ru: "/ru/stati", uk: "/uk/statti" };
+
+/** Это страница «Статьи» (список)? */
+export function isArticlesIndex(pathname: string): boolean {
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return clean === ARTICLES_INDEX.ru || clean === ARTICLES_INDEX.uk;
+}
+
 /** Если pathname — статья, вернуть её адреса по языкам (для переключателя языка), иначе null. */
 export function articleLangPaths(pathname: string): Record<TLang, string> | null {
   const clean = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;

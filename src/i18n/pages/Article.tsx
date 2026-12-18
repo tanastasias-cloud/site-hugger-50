@@ -8,6 +8,7 @@ import { coaches } from "@/data/coaches";
 import { ARTICLE_LAYOUTS, type ArticleLayout } from "./articleLayouts";
 import { CONTENT } from "../index";
 import { UI } from "../ui";
+import { formatDate } from "../format-date";
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\))/g;
 
@@ -398,15 +399,6 @@ function ShareRow({ lang, url, title }: { lang: TLang; url: string; title: strin
 }
 
 const capitalize = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-
-/** 2026-11-23 -> «23 ноября 2026» / «23 листопада 2026» (без «г.» / «р.») */
-function formatDate(iso: string, lang: TLang): string {
-  const parts = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).formatToParts(
-    new Date(`${iso}T00:00:00Z`),
-  );
-  const pick = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
-  return `${pick("day")} ${pick("month")} ${pick("year")}`;
-}
 
 /** H1 -> [обычная часть, акцент зелёным курсивом]: по тире («… в Берлине – пошаговая инструкция») или по двоеточию («AVGS или Bildungsgutschein: в чём разница»). Как splitH1 в scripts/generate-og.mjs */
 function splitH1(h1: string): [string, string] {

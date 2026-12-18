@@ -7,6 +7,10 @@ h1: Как получить ваучер AVGS в Берлине – пошаго
 author: Юлия Заенчик, основательница GetGrow Academy, джоб-коуч
 updated: 2026-11-23
 hreflang_pair: /uk/statti/yak-otrymaty-vaucher-avgs
+direction: rabota
+card_question: "Как получить бесплатный коучинг от Jobcenter?"
+card_answer: "Попросите ваучер AVGS у своего консультанта в Jobcenter или Agentur für Arbeit, лично или онлайн. Если ваучер выдадут, коучинг для вас бесплатный."
+reading_time: 4
 ---
 
 # Как получить ваучер AVGS в Берлине – пошаговая инструкция

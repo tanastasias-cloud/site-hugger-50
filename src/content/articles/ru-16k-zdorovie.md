@@ -10,6 +10,10 @@ author: "Olesja Levitski, коуч по §16k SGB II и Job Coach в GetGrow Aca
 editor: "Под редакцией GetGrow Academy"
 datePublished: 2026-12-14
 dateModified: 2026-12-14
+direction: social
+card_question: "Бесплатная помощь при болезни и инвалидности в Германии"
+card_answer: "Если вы получаете Grundsicherungsgeld, коучинг по §16k поможет с Pflegegrad, врачами и документами, в том числе если болеет ребёнок. При одобрении его полностью оплачивает Jobcenter."
+reading_time: 14
 ---
 
 # Бесплатная помощь при болезни и инвалидности в Германии: коучинг по §16k SGB II

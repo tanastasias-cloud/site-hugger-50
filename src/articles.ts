@@ -42,10 +42,20 @@ export type Article = {
   published: string;
   /** Дата обновления, YYYY-MM-DD (frontmatter: dateModified, иначе updated) */
   modified: string;
-  /** Время чтения в минутах (по числу слов) */
+  /** Время чтения в минутах (frontmatter reading_time, иначе по числу слов) */
   readMinutes: number;
+  /** Направление на странице «Статьи» (frontmatter direction) */
+  direction: ArticleDirection;
+  /** Вопрос клиента для заголовка карточки (frontmatter card_question, иначе title) */
+  cardQuestion: string;
+  /** Ответ в 1–2 предложения для карточки (frontmatter card_answer, иначе description) */
+  cardAnswer: string;
+  /** Черновик (frontmatter draft: true) — не показывается в списке статей */
+  draft: boolean;
   blocks: Block[];
 };
+
+export type ArticleDirection = "rabota" | "social";
 
 function unquote(v: string): string {
   const m = v.match(/^(["'])(.*)\1$/s);
@@ -217,12 +227,28 @@ function build(raw: string): Article {
     authorRole: (meta.author.split(",")[1] ?? "").trim(),
     published,
     modified,
-    readMinutes: readMinutes(blocks),
+    readMinutes: Number(meta.reading_time) > 0 ? Number(meta.reading_time) : readMinutes(blocks),
+    direction: meta.direction === "social" ? "social" : "rabota",
+    cardQuestion: meta.card_question || meta.title,
+    cardAnswer: meta.card_answer || meta.description,
+    draft: meta.draft === "true",
     blocks,
   };
 }
 
 export const ARTICLES: Article[] = [build(ruAvgsVoucher), build(ukAvgsVoucher), build(ruAvgsBildung), build(ukAvgsBildung), build(ru16k), build(uk16k), build(ru16kHealth), build(uk16kHealth)];
+
+/**
+ * Статьи для страницы «Статьи» на нужном языке: без черновиков и без статей с будущей датой публикации.
+ * Порядок: направление (rabota, затем social), внутри направления новые (по datePublished) первыми.
+ * Дата «сегодня» берётся по UTC на момент запроса (страница отрисовывается на сервере).
+ */
+export function publishedArticles(lang: TLang, today = new Date().toISOString().slice(0, 10)): Article[] {
+  const order: ArticleDirection[] = ["rabota", "social"];
+  return ARTICLES.filter((a) => a.lang === lang && !a.draft && a.published <= today).sort(
+    (x, y) => order.indexOf(x.direction) - order.indexOf(y.direction) || (x.published < y.published ? 1 : x.published > y.published ? -1 : 0),
+  );
+}
 
 export function articleByPath(path: string): Article | undefined {
   return ARTICLES.find((x) => x.path === path);

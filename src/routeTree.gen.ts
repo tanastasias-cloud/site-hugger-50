@@ -30,6 +30,8 @@ import { Route as LangPrivatpersonenRouteImport } from './routes/$lang.privatper
 import { Route as LangKontaktRouteImport } from './routes/$lang.kontakt'
 import { Route as LangAvgsCoachingRouteImport } from './routes/$lang.avgs-coaching'
 import { Route as Lang16kCoachingRouteImport } from './routes/$lang.16k-coaching'
+import { Route as LangStattiIndexRouteImport } from './routes/$lang.statti.index'
+import { Route as LangStatiIndexRouteImport } from './routes/$lang.stati.index'
 import { Route as LangCoachesIndexRouteImport } from './routes/$lang.coaches.index'
 import { Route as ApiPublicContactRouteImport } from './routes/api/public/contact'
 import { Route as LangStattiSlugRouteImport } from './routes/$lang.statti.$slug'
@@ -141,6 +143,16 @@ const Lang16kCoachingRoute = Lang16kCoachingRouteImport.update({
   path: '/16k-coaching',
   getParentRoute: () => LangRoute,
 } as any)
+const LangStattiIndexRoute = LangStattiIndexRouteImport.update({
+  id: '/statti/',
+  path: '/statti/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangStatiIndexRoute = LangStatiIndexRouteImport.update({
+  id: '/stati/',
+  path: '/stati/',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangCoachesIndexRoute = LangCoachesIndexRouteImport.update({
   id: '/coaches/',
   path: '/coaches/',
@@ -194,6 +206,8 @@ export interface FileRoutesByFullPath {
   '/$lang/statti/$slug': typeof LangStattiSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/$lang/coaches/': typeof LangCoachesIndexRoute
+  '/$lang/stati/': typeof LangStatiIndexRoute
+  '/$lang/statti/': typeof LangStattiIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -220,6 +234,8 @@ export interface FileRoutesByTo {
   '/$lang/statti/$slug': typeof LangStattiSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/$lang/coaches': typeof LangCoachesIndexRoute
+  '/$lang/stati': typeof LangStatiIndexRoute
+  '/$lang/statti': typeof LangStattiIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -249,6 +265,8 @@ export interface FileRoutesById {
   '/$lang/statti/$slug': typeof LangStattiSlugRoute
   '/api/public/contact': typeof ApiPublicContactRoute
   '/$lang/coaches/': typeof LangCoachesIndexRoute
+  '/$lang/stati/': typeof LangStatiIndexRoute
+  '/$lang/statti/': typeof LangStattiIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -279,6 +297,8 @@ export interface FileRouteTypes {
     | '/$lang/statti/$slug'
     | '/api/public/contact'
     | '/$lang/coaches/'
+    | '/$lang/stati/'
+    | '/$lang/statti/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -305,6 +325,8 @@ export interface FileRouteTypes {
     | '/$lang/statti/$slug'
     | '/api/public/contact'
     | '/$lang/coaches'
+    | '/$lang/stati'
+    | '/$lang/statti'
   id:
     | '__root__'
     | '/'
@@ -333,6 +355,8 @@ export interface FileRouteTypes {
     | '/$lang/statti/$slug'
     | '/api/public/contact'
     | '/$lang/coaches/'
+    | '/$lang/stati/'
+    | '/$lang/statti/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -500,6 +524,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Lang16kCoachingRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/statti/': {
+      id: '/$lang/statti/'
+      path: '/statti'
+      fullPath: '/$lang/statti/'
+      preLoaderRoute: typeof LangStattiIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/stati/': {
+      id: '/$lang/stati/'
+      path: '/stati'
+      fullPath: '/$lang/stati/'
+      preLoaderRoute: typeof LangStatiIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/coaches/': {
       id: '/$lang/coaches/'
       path: '/coaches'
@@ -550,6 +588,8 @@ interface LangRouteChildren {
   LangStatiSlugRoute: typeof LangStatiSlugRoute
   LangStattiSlugRoute: typeof LangStattiSlugRoute
   LangCoachesIndexRoute: typeof LangCoachesIndexRoute
+  LangStatiIndexRoute: typeof LangStatiIndexRoute
+  LangStattiIndexRoute: typeof LangStattiIndexRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
@@ -564,6 +604,8 @@ const LangRouteChildren: LangRouteChildren = {
   LangStatiSlugRoute: LangStatiSlugRoute,
   LangStattiSlugRoute: LangStattiSlugRoute,
   LangCoachesIndexRoute: LangCoachesIndexRoute,
+  LangStatiIndexRoute: LangStatiIndexRoute,
+  LangStattiIndexRoute: LangStattiIndexRoute,
 }
 
 const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)

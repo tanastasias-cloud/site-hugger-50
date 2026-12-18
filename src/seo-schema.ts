@@ -23,9 +23,10 @@
  * ВАЖНО: при переезде поменять адрес (сейчас: c/o Mindspace, Friedrichstraße 68) в ADDRESS ниже.
  */
 
-import { localizedPath, OG_LOCALE, SITE, TLANGS, type Lang, type TLang } from '@/i18n/lang'
+import { ARTICLES_INDEX, localizedPath, OG_LOCALE, SITE, TLANGS, type Lang, type TLang } from '@/i18n/lang'
 import { CONTENT } from '@/i18n'
-import { ARTICLE_CRUMBS, articleUrl, AUTHOR_PROFILE, ogImageUrl, plainText, type Article } from '@/articles'
+import { ARTICLE_CRUMBS, articleUrl, AUTHOR_PROFILE, ogImageUrl, plainText, publishedArticles, type Article } from '@/articles'
+import { KNOWLEDGE } from '@/i18n/knowledge'
 import { META_DESCRIPTIONS } from '@/seo-descriptions'
 
 const ADDRESS = {
@@ -407,5 +408,64 @@ export const articleHead = (a: Article) => {
       { name: 'twitter:image', content: ogImageUrl(a) },
     ],
     scripts,
+  }
+}
+
+/**
+ * Страница «Статьи» (/ru/stati, /uk/statti): canonical на себя, hreflang ru ↔ uk + x-default (= русская версия, немецкой нет),
+ * og:*, JSON-LD CollectionPage + ItemList (все опубликованные статьи по порядку страницы) + BreadcrumbList. FAQ-разметки нет.
+ */
+export const articlesIndexHead = (lang: TLang) => {
+  const K = KNOWLEDGE[lang]
+  const url = `${SITE}${ARTICLES_INDEX[lang]}`
+  const image = `${SITE}/og/og-stati-${lang}.png`
+  const items = publishedArticles(lang)
+  const collection = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${url}#page`,
+    url,
+    name: K.meta.title,
+    description: K.meta.description,
+    inLanguage: lang,
+    mainEntity: { '@id': `${url}#list` },
+    publisher: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: 'GetGrow Academy', url: `${SITE}/`, logo: `${SITE}/favicon.png` },
+  }
+  const list = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${url}#list`,
+    inLanguage: lang,
+    numberOfItems: items.length,
+    itemListElement: items.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: articleUrl(a), name: a.cardQuestion })),
+  }
+  const breadcrumbs = crumbList([
+    [HOME_NAME[lang], `${SITE}${localizedPath(lang, '/')}`],
+    [K.crumbHere, url],
+  ])
+  return {
+    links: [
+      { rel: 'canonical', href: url },
+      { rel: 'alternate', hreflang: 'ru', href: `${SITE}${ARTICLES_INDEX.ru}` },
+      { rel: 'alternate', hreflang: 'uk', href: `${SITE}${ARTICLES_INDEX.uk}` },
+      { rel: 'alternate', hreflang: 'x-default', href: `${SITE}${ARTICLES_INDEX.ru}` },
+    ],
+    meta: [
+      { title: K.meta.title },
+      { name: 'description', content: K.meta.description },
+      { property: 'og:title', content: K.meta.title },
+      { property: 'og:description', content: K.meta.description },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: url },
+      { property: 'og:locale', content: OG_LOCALE[lang] },
+      { property: 'og:image', content: image },
+      { property: 'og:image:type', content: 'image/png' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: K.h1 },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:image', content: image },
+    ],
+    scripts: [ld(collection), ld(list), ld(breadcrumbs)],
   }
 }

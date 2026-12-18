@@ -18,6 +18,7 @@
     "@fontsource/cormorant-garamond": "^5.2.11",
     "@fontsource/dm-sans": "^5.2.8",
     "@fontsource/golos-text": "^5.3.0",
+    "@fontsource/manrope": "^5.3.2",
     "@fontsource/tenor-sans": "^5.2.8",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",

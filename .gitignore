@@ -46,7 +46,10 @@ data/*.db-shm
 .claude/
 
 # Обложки для соцсетей — создаются при сборке (scripts/generate-og.mjs)
-public/og/
+public/og/*
+# обложки страницы «Статьи» нарисованы вручную и лежат в git (остальные создаёт scripts/generate-og.mjs)
+!public/og/og-stati-ru.png
+!public/og/og-stati-uk.png
 
 # IndexNow: хэши страниц, уже отправленных в поисковики (создаётся на сервере)
 data/indexnow-state.json
