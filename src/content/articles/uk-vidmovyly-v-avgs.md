@@ -7,7 +7,7 @@ description: "Джобцентр чи Агентура відмовили у в�
 h1: "Відмовили в AVGS: що робити далі"
 author: "Анастасія Луніна, співзасновниця GetGrow Academy"
 datePublished: 2026-12-18
-dateModified: 2026-12-18
+dateModified: 2026-12-21
 direction: rabota
 card_question: "Відмовили в AVGS. Що робити?"
 card_answer: "Дізнайтеся причину й попросіть рішення письмово. Часто допомагає повторне прохання, а на письмову відмову можна подати Widerspruch протягом одного місяця."
@@ -32,7 +32,7 @@ AVGS видають за рішенням вашого працівника в �
 - **Незрозуміла мета.** Прохання звучало як «хочу коучинг», без пояснення, що саме не виходить.
 - **«Спершу мова».** Працівник вважає, що зараз важливіший інтеграційний курс або курс німецької для роботи.
 - **Інша програма вже триває** або запланована.
-- **Закінчилася квота** на такий коучинг цього року.
+- **Закінчився бюджет** на такі ваучери цього року.
 - **У відомства є своя програма.** Jobcenter і Агентура з праці укладають договори на коучинг із компаніями через тендери (Vergabe). Тому іноді замість ваучера вам запропонують направлення (Zuweisung) до однієї з цих компаній.
 - **Не той вид коучингу.** Наприклад, ви просили бізнес-коучинг, а працівник вважає, що спершу потрібен пошук роботи.
 
@@ -73,7 +73,7 @@ AVGS видають за рішенням вашого працівника в �
 
 Widerspruch (заперечення) означає офіційне прохання переглянути рішення. Його подають на письмове рішення.
 
-- **Строк:** один місяць від дня, коли рішення до вас дійшло. Це правило §84 Sozialgerichtsgesetz.
+- **Строк:** один місяць від дня, коли рішення до вас дійшло. Це правило §84 Sozialgerichtsgesetz. Якщо в рішенні немає розділу Rechtsbehelfsbelehrung або його заповнено неправильно, строк довший: один рік (§66 SGG).
 - **Куди:** до того джобцентру чи тієї Агентури, які ухвалили рішення.
 - **Як:** письмово, особисто в установі (під протокол) або онлайн, якщо установа це пропонує. Точний спосіб указано в розділі Rechtsbehelfsbelehrung вашого рішення.
 - **Що написати:** ваше ім'я, номер клієнта або Bedarfsgemeinschaft, дату рішення і фразу «Hiermit lege ich Widerspruch gegen den Bescheid vom … ein». Докладне пояснення можна надіслати пізніше, головне встигнути в строк.
@@ -84,14 +84,14 @@ Widerspruch має сенс, якщо в рішенні є помилка: на�
 
 ## Особливий випадок: Arbeitslosengeld і 6 тижнів
 
-Зазвичай права на AVGS за законом немає. Але є виняток (§45, абзац 7 SGB III). Якщо ви отримуєте Arbeitslosengeld, уже 6 тижнів безробітні й протягом трьох місяців від початку безробіття вас так і не працевлаштували, у вас є право на AVGS. Важливо: це право стосується ваучера для приватного посередника з працевлаштування (privater Arbeitsvermittler), а не будь-якого коучингу. Подробиці уточніть у свого працівника в Агентурі.
+Зазвичай права на AVGS за законом немає. Але є виняток (§45, абзац 7 SGB III). Якщо ви отримуєте Arbeitslosengeld, були безробітні 6 тижнів протягом трьох місяців і вас так і не працевлаштували, у вас є право на AVGS (AVGS-MPAV). Важливо: це право стосується ваучера для приватного посередника з працевлаштування (privater Arbeitsvermittler), а не будь-якого коучингу. Подробиці уточніть у свого працівника в Агентурі.
 
 ## Де в Берліні допоможуть безкоштовно
 
 - **Berliner Arbeitslosenzentrum (BALZ):** безкоштовна, незалежна й конфіденційна консультація з питань джобцентру.
-- **Beschwerdestelle SGB II** Сенату Берліна: допомагає, якщо з джобцентром не вдається домовитися.
-- **Migrationsberatung für erwachsene Zuwanderer (MBE):** безкоштовні консультації для мігрантів, зокрема українською та російською.
-- **Beratungshilfe:** якщо ви отримуєте Grundsicherungsgeld, юрист може перевірити рішення і скласти Widerspruch за невелику плату або безкоштовно. Довідку на Beratungshilfe видає дільничний суд (Amtsgericht).
+- **Beschwerdestelle SGB II** Сенату Берліна: допомагає, якщо не вдається домовитися з берлінським джобцентром (для Агентури вона не працює). Спочатку зверніться до Kundenreaktionsmanagement свого джобцентру, а якщо питання не вирішили, до Beschwerdestelle.
+- **Migrationsberatung für erwachsene Zuwanderer (MBE):** безкоштовні консультації для мігрантів. Мова залежить від організації, тому під час запису запитайте, чи є консультант, який говорить українською або російською.
+- **Beratungshilfe:** якщо у вас низький дохід (наприклад, ви отримуєте Grundsicherungsgeld), юрист перевірить рішення і допоможе з Widerspruch. Ви платите йому 15 євро, іноді юрист їх не бере. Довідку на Beratungshilfe (Berechtigungsschein) видає дільничний суд (Amtsgericht).
 
 Ця стаття дає загальну інформацію, а не юридичну консультацію. У спірних випадках зверніться до однієї зі служб вище.
 
@@ -125,4 +125,4 @@ Widerspruch подають на письмове рішення. Попросі�
 
 ---
 
-Джерела: [Gesetze im Internet: § 45 SGB III](https://www.gesetze-im-internet.de/sgb_3/__45.html), [Gesetze im Internet: § 84 SGG](https://www.gesetze-im-internet.de/sgg/__84.html), [Bundesagentur für Arbeit: Bescheid und Widerspruch](https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/arbeitslosengeld/das-muessen-sie-beachten/arbeitslosengeld-bescheid), [Berlin.de: Beschwerdestelle SGB II](https://www.berlin.de/sen/arbeit/beschaeftigung/beschwerdestelle-sgb-ii/), [Gesetze im Internet: § 33 SGB I](https://www.gesetze-im-internet.de/sgb_1/__33.html), [Gesetze im Internet: § 159 SGB III](https://www.gesetze-im-internet.de/sgb_3/__159.html), [Gesetze im Internet: § 31 SGB II](https://www.gesetze-im-internet.de/sgb_2/__31.html)
+Джерела: [Gesetze im Internet: § 45 SGB III](https://www.gesetze-im-internet.de/sgb_3/__45.html), [Gesetze im Internet: § 84 SGG](https://www.gesetze-im-internet.de/sgg/__84.html), [Gesetze im Internet: § 66 SGG](https://www.gesetze-im-internet.de/sgg/__66.html), [Gesetze im Internet: § 1 BerHG](https://www.gesetze-im-internet.de/berathig/__1.html), [Bundesagentur für Arbeit: Bescheid und Widerspruch](https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/arbeitslosengeld/das-muessen-sie-beachten/arbeitslosengeld-bescheid), [Berlin.de: Beschwerdestelle SGB II](https://www.berlin.de/sen/arbeit/beschaeftigung/beschwerdestelle-sgb-ii/), [Gesetze im Internet: § 33 SGB I](https://www.gesetze-im-internet.de/sgb_1/__33.html), [Gesetze im Internet: § 159 SGB III](https://www.gesetze-im-internet.de/sgb_3/__159.html), [Gesetze im Internet: § 31 SGB II](https://www.gesetze-im-internet.de/sgb_2/__31.html)
