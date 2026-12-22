@@ -105,7 +105,7 @@ const avgsCourse = {
   '@id': `${SITE}/avgs-coaching#course`,
   name: 'Job Coaching mit AVGS',
   description:
-    'Zertifiziertes Job Coaching in Berlin, 100 % kostenlos mit AVGS (Aktivierungs- und Vermittlungsgutschein): 8 Module, 56 Unterrichtseinheiten — Standortanalyse, Bewerbungsunterlagen, ATS-optimierte Bewerbung, KI-gestützte Bewerbung mit ChatGPT & Claude, Vorstellungsgespräche, digitale Jobsuche und direkte HR-Kontakte. Hybrid, online oder in Präsenz.',
+    'Zertifiziertes Job Coaching in Berlin, 100 % kostenlos mit AVGS (Aktivierungs- und Vermittlungsgutschein): 8 Module, 56 Unterrichtseinheiten — Standortanalyse, Bewerbungsunterlagen, ATS-optimierte Bewerbung, KI-gestützte Bewerbung mit ChatGPT & Claude, Vorstellungsgespräche, digitale Jobsuche und direkte HR-Kontakte. Hybrid oder in Präsenz.',
   url: `${SITE}/avgs-coaching`,
   provider: { '@id': `${SITE}/#organization` },
   inLanguage: LANGUAGES,
@@ -120,7 +120,7 @@ const avgsCourse = {
   },
   hasCourseInstance: {
     '@type': 'CourseInstance',
-    courseMode: ['online', 'onsite', 'blended'],
+    courseMode: ['onsite', 'blended'],
     location: { '@type': 'Place', name: 'Mindspace Berlin', address: ADDRESS },
     inLanguage: LANGUAGES,
   },
@@ -172,7 +172,7 @@ const avgsFaq = faq([
   ],
   [
     'Wo findet das Coaching statt?',
-    'Hybrid: online und in Präsenz in unseren Räumen im Mindspace, Friedrichstraße 68, 10117 Berlin (Mitte). Sie wählen das Format, das zu Ihrem Alltag passt — oder kombinieren beide.',
+    'In Präsenz in unseren Räumen im Mindspace, Friedrichstraße 68, 10117 Berlin (Mitte), oder hybrid: ein Teil der Termine vor Ort, ein Teil online. Ein reines Online-Coaching bieten wir mit AVGS derzeit nicht an.',
   ],
   [
     'Was passiert, wenn ich abbreche oder die Maßnahme nicht zu mir passt?',
@@ -478,5 +478,74 @@ export const articlesIndexHead = (lang: TLang) => {
       { name: 'twitter:image', content: image },
     ],
     scripts: [ld(collection), ld(list), ld(breadcrumbs)],
+  }
+}
+
+// ---- §16k: социальный коучинг ----------------------------------------------------------------
+
+const K16_SERVICE: Record<Lang, { name: string; crumb: string; description: string; audience: string }> = {
+  de: {
+    name: 'Sozialcoaching nach §16k SGB II',
+    crumb: 'Sozialcoaching · §16k SGB II',
+    description:
+      'Individuelle Begleitung in Berlin für Beziehende von Grundsicherungsgeld: Stress, Schulden, Gesundheit, Wohnen und andere Hürden auf dem Weg in die Arbeit. Kostenfrei mit Gutschein vom Jobcenter.',
+    audience: 'Beziehende von Grundsicherungsgeld',
+  },
+  ru: {
+    name: 'Социальный коучинг по §16k SGB II',
+    crumb: 'Социальный коучинг · §16k SGB II',
+    description:
+      'Индивидуальное сопровождение в Берлине для получателей Grundsicherungsgeld: стресс, долги, здоровье, жильё и другие трудности на пути к работе. Бесплатно по ваучеру от джобцентра.',
+    audience: 'Получатели Grundsicherungsgeld',
+  },
+  uk: {
+    name: 'Соціальний коучинг за §16k SGB II',
+    crumb: 'Соціальний коучинг · §16k SGB II',
+    description:
+      'Індивідуальний супровід у Берліні для отримувачів Grundsicherungsgeld: стрес, борги, здоров’я, житло та інші труднощі на шляху до роботи. Безкоштовно за ваучером від джобцентру.',
+    audience: 'Отримувачі Grundsicherungsgeld',
+  },
+}
+
+/**
+ * head() страниц §16k: canonical/hreflang + JSON-LD Service, BreadcrumbList и FAQPage.
+ * `pairs` – те же вопросы и ответы, из которых рендерится видимый FAQ, поэтому тексты совпадают дословно.
+ */
+export const k16Head = (lang: Lang, pairs: [string, string][]) => {
+  const t = K16_SERVICE[lang]
+  const url = `${SITE}${localizedPath(lang, '/16k-coaching')}`
+  const service = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${url}#service`,
+    name: t.name,
+    alternateName: ['Ganzheitliche Betreuung nach §16k SGB II', 'Sozialcoaching'],
+    serviceType: 'Ganzheitliche Betreuung nach §16k SGB II',
+    description: t.description,
+    url,
+    provider: {
+      '@type': ['EducationalOrganization', 'LocalBusiness'],
+      '@id': `${SITE}/#organization`,
+      name: 'GetGrow Academy Berlin',
+      legalName: 'GetGrow Academy GmbH',
+      url: `${SITE}/`,
+    },
+    areaServed: { '@type': 'City', name: 'Berlin' },
+    audience: { '@type': 'Audience', audienceType: t.audience },
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: `${SITE}${localizedPath(lang, '/kontakt')}`,
+      servicePhone: { '@type': 'ContactPoint', telephone: '+49 157 3665 1515' },
+      // совпадает с языками, указанными на странице
+      availableLanguage: ['ru', 'uk', 'de'],
+    },
+  }
+  const crumbs = crumbList([
+    [HOME_NAME[lang], `${SITE}${localizedPath(lang, '/')}`],
+    [t.crumb, url],
+  ])
+  return {
+    ...pageHead('/16k-coaching', lang),
+    scripts: [ld(service), ld(crumbs), ld({ ...faq(pairs), '@id': `${url}#faq`, inLanguage: lang })],
   }
 }

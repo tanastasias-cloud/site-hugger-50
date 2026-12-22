@@ -66,11 +66,19 @@ const DOORS: Array<[string, string, string, string, string[], string]> = [
   ],
   [
     "03",
-    "Mit Jobcenter · AVGS · §16k SGB II",
-    "100 % gefördert · für Sie kostenfrei",
-    "Über den AVGS oder §16k SGB II zu 100 % durch das Jobcenter oder die Agentur für Arbeit förderbares Coaching — vom Bewerbungstraining bis zur ganzheitlichen Stabilisierung Ihrer Lebenssituation.",
-    ["AVGS Job Coaching · 56 UE", "§16k SGB II Ganzheitliches Coaching", "AZAV-zertifiziert · anerkannt"],
+    "Mit Jobcenter oder Agentur für Arbeit · AVGS",
+    "Job Coaching mit AVGS",
+    "Vom Bewerbungstraining bis zur Jobsuche: Coaching mit AVGS-Gutschein, gefördert vom Jobcenter oder von der Agentur für Arbeit.",
+    ["56 Unterrichtseinheiten", "Hybrid oder in Präsenz", "AZAV-zertifiziert · anerkannt"],
     "/avgs-coaching",
+  ],
+  [
+    "04",
+    "Mit Jobcenter · §16k SGB II",
+    "Sozialcoaching nach §16k SGB II",
+    "Individuelle Begleitung, die Ihre gesamte Lebenssituation berücksichtigt. Kostenfrei mit einem Gutschein vom Jobcenter.",
+    ["Gesundheit, Schulden, Wohnen, Stress", "Eine Begleitperson durchgehend", "Teilnahme freiwillig"],
+    "/16k-coaching",
   ],
 ];
 
@@ -95,8 +103,8 @@ function HomePage() {
             <p className="page-hero-text">
               Karriere-Coaching, Bewerbungstraining und Jobvermittlung —
               ergebnisorientiert und individuell auf Ihre Situation zugeschnitten.
-              Privat, über Ihr Unternehmen oder mit AVGS/§16k gefördert vom
-              Jobcenter oder der Agentur für Arbeit.
+              Privat, über Ihr Unternehmen oder gefördert: mit dem AVGS-Gutschein vom Jobcenter oder
+              von der Agentur für Arbeit oder mit dem §16k-Gutschein vom Jobcenter.
             </p>
             <div className="cta-btns" style={{ marginTop: 32 }}>
               <Link to="/kontakt" className="btn-mint">
@@ -189,13 +197,13 @@ function HomePage() {
         {/* THREE DOORS — white, module-style grid */}
         <section className="section white" id="angebot">
           <div className="sh">
-            <div className="sh-tag">Drei Wege zu uns</div>
+            <div className="sh-tag">Vier Wege zu uns</div>
             <h2 className="sh-h2">
               Wofür sind Sie <em>hier?</em>
             </h2>
           </div>
           <p className="direct-lead" style={{ color: "#2a3a34" }}>
-            Dieselbe Methodik, drei Rahmen: privat, im Unternehmen oder im Rahmen einer
+            Dieselbe Methodik: privat, im Unternehmen oder im Rahmen einer
             geförderten Maßnahme.
           </p>
           <div className="modules-grid">

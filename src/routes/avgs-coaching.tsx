@@ -10,13 +10,13 @@ export const Route = createFileRoute("/avgs-coaching")({
       {
         name: "description",
         content:
-          "Zertifiziertes Job Coaching, 100 % kostenlos mit AVGS · 56 Unterrichtseinheiten · hybrid, online oder in Präsenz in Berlin.",
+          "Zertifiziertes Job Coaching, 100 % kostenlos mit AVGS · 56 Unterrichtseinheiten · hybrid oder in Präsenz in Berlin.",
       },
       { property: "og:title", content: "Job Coaching · AVGS — GetGrow Academy Berlin" },
       {
         property: "og:description",
         content:
-          "Zertifiziertes Job Coaching, 100 % kostenlos mit AVGS · 56 Unterrichtseinheiten · hybrid, online oder in Präsenz.",
+          "Zertifiziertes Job Coaching, 100 % kostenlos mit AVGS · 56 Unterrichtseinheiten · hybrid oder in Präsenz.",
       },
       { property: "og:type", content: "website" },
     ],
@@ -93,7 +93,7 @@ const FAQS: Array<[string, React.ReactNode]> = [
   ],
   [
     "Wo findet das Coaching statt?",
-    "Hybrid: online und in Präsenz in unseren Räumen im Mindspace, Friedrichstraße 68, 10117 Berlin (Mitte). Sie wählen das Format, das zu Ihrem Alltag passt — oder kombinieren beide.",
+    "In Präsenz in unseren Räumen im Mindspace, Friedrichstraße 68, 10117 Berlin (Mitte), oder hybrid: ein Teil der Termine vor Ort, ein Teil online. Ein reines Online-Coaching bieten wir mit AVGS derzeit nicht an.",
   ],
   [
     "Was passiert, wenn ich abbreche oder die Maßnahme nicht zu mir passt?",
@@ -132,7 +132,7 @@ function AvgsPage() {
             ["✓", "Kosten", "100 % kostenfrei · gefördert vom Jobcenter oder der Agentur für Arbeit"],
             ["📋", "Zertifizierung", "AZAV-zertifiziert · AVGS akzeptiert"],
             ["🌍", "Sprachen", "DE · EN · UA · RU · PL · TR · AZ"],
-            ["📍", "Format", "Online & vor Ort · Berlin"],
+            ["📍", "Format", "Hybrid oder in Präsenz · Berlin"],
           ].map(([icon, label, value]) => (
             <div className="hero-badge-item" key={label}>
               <div className="badge-icon">{icon}</div>
@@ -155,8 +155,8 @@ function AvgsPage() {
           <div className="params-label">Unterrichtseinheiten</div>
         </div>
         <div className="params-strip-item">
-          <div className="params-num">3</div>
-          <div className="params-label">Formate · hybrid, online oder Präsenz</div>
+          <div className="params-num">2</div>
+          <div className="params-label">Formate · hybrid oder Präsenz</div>
         </div>
       </section>
 
@@ -252,7 +252,7 @@ function AvgsPage() {
             </div>
             <div className="eligibility-box">
               <div className="elig-tag">Wer teilnehmen kann</div>
-              <div className="elig-item">Arbeitslos gemeldet, Bezug von Bürgergeld oder Arbeitslosengeld</div>
+              <div className="elig-item">Arbeitslos gemeldet, Bezug von Grundsicherungsgeld (früher Bürgergeld) oder Arbeitslosengeld</div>
               <div className="elig-item">Eingliederungsvereinbarung mit dem Jobcenter unterschrieben</div>
               <div className="elig-item">Beratungsgespräch mit der Jobcenter-Ansprechperson stattgefunden</div>
             </div>
@@ -272,7 +272,7 @@ function AvgsPage() {
           </h2>
         </div>
         <p className="direct-lead" style={{ color: "#2a3a34" }}>
-          Hybrid · online oder in Präsenz im Mindspace, Friedrichstraße 68, 10117 Berlin.
+          Hybrid oder in Präsenz im Mindspace, Friedrichstraße 68, 10117 Berlin.
           Zwei verpflichtende Check-Gespräche (Check 1 & Check 2) begleiten Ihren Fortschritt —
           Abschluss mit Teilnehmerzertifikat der GetGrow Academy Berlin.
         </p>

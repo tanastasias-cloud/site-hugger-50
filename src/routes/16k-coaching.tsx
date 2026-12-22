@@ -1,26 +1,26 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { pageHead } from "@/seo-schema";
+import { k16Head } from "@/seo-schema";
 import { mergeHead } from "@/lib/merge-head";
 import { SiteShell } from "@/components/site/SiteShell";
 
 export const Route = createFileRoute("/16k-coaching")({
   head: () => mergeHead({
     meta: [
-      { title: "Ganzheitliches Coaching · §16k SGB II — GetGrow Academy Berlin" },
+      { title: "Ganzheitliches Coaching §16k SGB II in Berlin | GetGrow Academy" },
       {
         name: "description",
         content:
-          "Individuelles §16k SGB II Coaching für Ihre gesamte Lebenssituation — vollständig kostenfrei, gefördert durch das Jobcenter oder die Agentur für Arbeit.",
+          "Individuelle Begleitung nach §16k SGB II für Ihre gesamte Lebenssituation. Für Sie kostenfrei mit einem Gutschein vom Jobcenter.",
       },
-      { property: "og:title", content: "Ganzheitliches Coaching · §16k SGB II — GetGrow Academy Berlin" },
+      { property: "og:title", content: "Ganzheitliches Coaching §16k SGB II in Berlin | GetGrow Academy" },
       {
         property: "og:description",
         content:
-          "Individuelle Begleitung, die nicht nur die Jobsuche, sondern Ihre gesamte Lebenssituation berücksichtigt. Kostenfrei durch das Jobcenter oder die Agentur für Arbeit.",
+          "Individuelle Begleitung, die nicht nur die Jobsuche, sondern Ihre gesamte Lebenssituation berücksichtigt. Kostenfrei mit Gutschein vom Jobcenter.",
       },
       { property: "og:type", content: "website" },
     ],
-  }, pageHead("/16k-coaching")),
+  }, k16Head("de", FAQS)),
   component: SixteenKPage,
 });
 
@@ -55,6 +55,10 @@ const FAQS: Array<[string, string]> = [
     "Bleibt mein Coach während des gesamten Programms gleich?",
     "Ja. Sie arbeiten durchgehend mit derselben Begleitperson zusammen, damit eine vertrauensvolle Zusammenarbeit entstehen kann.",
   ],
+  [
+    "Wer stellt den Gutschein nach §16k SGB II aus?",
+    "Das Jobcenter. Es prüft im Einzelfall, ob diese Unterstützung für Sie passt. Den AVGS für das Job Coaching können Sie dagegen beim Jobcenter oder bei der Agentur für Arbeit beantragen.",
+  ],
 ];
 
 function SixteenKPage() {
@@ -63,21 +67,21 @@ function SixteenKPage() {
       <section className="page-hero split">
         <div className="page-hero-left">
           <div className="breadcrumb">
-            <Link to="/">Startseite</Link> · Job Coaching · §16k SGB II
+            <Link to="/">Startseite</Link> · Sozialcoaching · §16k SGB II
           </div>
           <h1>
-            Ganzheitliches Coaching <em>· §16k SGB II</em>
+            Ganzheitliches Coaching <em>nach §16k SGB II in Berlin</em>
           </h1>
           <p className="page-hero-text">
-            Individuelle Begleitung, die nicht nur die Jobsuche umfasst — sondern Ihre gesamte
-            Lebenssituation. Vollständig kostenfrei, gefördert durch das Jobcenter oder die Agentur für Arbeit.
+            Individuelle Begleitung (ganzheitliche Betreuung), die nicht nur die Jobsuche umfasst,
+            sondern Ihre gesamte Lebenssituation. Für Sie kostenfrei mit einem Gutschein vom Jobcenter.
           </p>
         </div>
         <div className="page-hero-right">
           {[
-            ["✓", "Kosten", "100 % kostenfrei · gefördert vom Jobcenter oder der Agentur für Arbeit"],
-            ["📋", "Programm", "§16k SGB II · für Bürgergeld-Beziehende"],
-            ["🌍", "Sprachen", "DE · EN · UA · RU · PL · TR · AZ"],
+            ["✓", "Kosten", "kostenfrei mit Gutschein vom Jobcenter"],
+            ["📋", "Programm", "§16k SGB II · für Beziehende von Grundsicherungsgeld (früher Bürgergeld)"],
+            ["🌍", "Sprachen", "Deutsch, Russisch, Ukrainisch"],
             ["🤝", "Ansatz", "Ganzheitlich · Psychologie + Coaching"],
           ].map(([icon, label, value]) => (
             <div className="hero-badge-item" key={label}>
@@ -94,7 +98,7 @@ function SixteenKPage() {
       <section className="params-strip">
         <div className="params-strip-item">
           <div className="params-num">100 %</div>
-          <div className="params-label">kostenfrei · gefördert vom Jobcenter oder der Agentur für Arbeit</div>
+          <div className="params-label">kostenfrei mit Gutschein vom Jobcenter</div>
         </div>
         <div className="params-strip-item">
           <div className="params-num">1:1</div>
@@ -140,8 +144,9 @@ function SixteenKPage() {
               <p>
                 Wenn Stress, Schulden, gesundheitliche Themen, eine Sprachbarriere oder einfach
                 das Gefühl, nicht zu wissen, wo man anfangen soll, Ihnen gerade im Weg stehen —
-                dann ist dieses Programm für Sie gedacht. Voraussetzung: Bezug von Bürgergeld
-                und ein §16k SGB II Gutschein vom Jobcenter oder der Agentur für Arbeit.
+                dann ist dieses Programm für Sie gedacht. Voraussetzung: Bezug von Grundsicherungsgeld
+                (früher Bürgergeld) und ein §16k-Gutschein vom Jobcenter. Über den Gutschein
+                entscheidet das Jobcenter im Einzelfall.
               </p>
               <p className="hl-link">
                 <a href="/ru/stati/16k-zdorovie" hrefLang="ru">

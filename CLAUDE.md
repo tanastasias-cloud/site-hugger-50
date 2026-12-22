@@ -69,7 +69,7 @@ ssh hetzner-getgrow "cd /var/www/getgrow \
 - **When a German text or fact changes, change it in `src/i18n/ru` and `src/i18n/uk` too** (the three versions are separate copies). Coach texts:
   `src/data/coaches.ts` (German) + `coachTexts` in `src/i18n/{ru,uk}/coaches.ts` (same credentials order).
 - Vocabulary for RU/UK: AVGS → «ваучер AVGS (Aktivierungs- und Vermittlungsgutschein)», Jobcenter → «джобцентр (Jobcenter)», Agentur für Arbeit →
-  «Агентство по труду / з праці (Agentur für Arbeit)», Bürgergeld → «Бюргергельд (Bürgergeld)», Erstgespräch → «бесплатная первая встреча» /
+  «Агентство по труду / з праці (Agentur für Arbeit)», Grundsicherungsgeld → «Grundsicherungsgeld (раньше/раніше Bürgergeld)», Erstgespräch → «бесплатная первая встреча» /
   «безкоштовна перша зустріч», UE → «академический час (45 минут)». German term in brackets at first mention on a page. Never promise a job.
 - SEO: `pageHead(path, lang)` in `src/seo-schema.ts` gives canonical (self), hreflang de/ru/uk/x-default, og:url; every new page needs it.
   `public/sitemap.xml` (generated, not in git) lists all three versions of each page with hreflang. `<html lang>` is set in `__root.tsx` from the URL.

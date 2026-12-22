@@ -38,7 +38,7 @@ export const META_DESCRIPTIONS: Record<string, string> = {
   "/avgs-coaching": "Zertifiziertes Job-Coaching mit AVGS in Berlin: 56 Unterrichtseinheiten, hybrid in Präsenz und online. Für Sie kostenfrei, finanziert über den Gutschein.",
   "/ru/avgs-coaching": "Джоб-коучинг по ваучеру AVGS в Берлине на русском: 56 академических часов, гибридный формат: встречи в Берлине и онлайн. Для вас бесплатно по ваучеру.",
   "/uk/avgs-coaching": "Джоб-коучинг за ваучером AVGS у Берліні українською: 56 академічних годин, гібридний формат: зустрічі в Берліні та онлайн. Для вас безкоштовно за ваучером.",
-  "/16k-coaching": "Ganzheitliche Betreuung nach §16k SGB II in Berlin: ein Coach für Ihre gesamte Lebenssituation. Für Sie kostenfrei mit Gutschein vom Jobcenter. Auf DE, UA, RU, EN.",
+  "/16k-coaching": "Ganzheitliche Betreuung nach §16k SGB II in Berlin: ein Coach für Ihre gesamte Lebenssituation. Für Sie kostenfrei mit Gutschein vom Jobcenter. Auf Deutsch, Russisch und Ukrainisch.",
   "/ru/16k-coaching": "Коучинг по §16k SGB II в Берлине для получателей Grundsicherungsgeld: один коуч на всю жизненную ситуацию. Для вас бесплатно по ваучеру от джобцентра.",
   "/uk/16k-coaching": "Коучинг за §16k SGB II у Берліні для отримувачів Grundsicherungsgeld: один коуч на всю життєву ситуацію. Для вас безкоштовно за ваучером від джобцентру.",
   "/ru": "Сертифицированный коучинг в Берлине для частных лиц, компаний и клиентов джобцентра: ваучер AVGS и §16k SGB II. На русском, украинском, немецком и других языках.",
