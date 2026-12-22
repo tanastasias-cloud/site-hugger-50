@@ -49,7 +49,7 @@ export function KontaktPage({ lang }: { lang: TLang }) {
     [c.info.phone, <a href="tel:+4915736651515">+49 157 3665 1515</a>],
     [c.info.website, "getgrow.academy"],
     [c.info.place, c.info.placeValue],
-    [c.info.languages, "DE · EN · UA · RU · PL"],
+    [c.info.languages, "DE · EN · UA · RU · PL · TR · AZ"],
   ];
 
   return (

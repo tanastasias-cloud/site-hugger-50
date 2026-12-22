@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Zertifiziertes Coaching in Berlin — für Privatpersonen, Unternehmen und Jobcenter-Kund:innen. AVGS & §16k SGB II anerkannt. DE · EN · UA · RU · PL.",
+          "Zertifiziertes Coaching in Berlin — für Privatpersonen, Unternehmen und Jobcenter-Kund:innen. AVGS & §16k SGB II anerkannt. DE · EN · UA · RU · PL · TR · AZ.",
       },
       { property: "og:title", content: "GetGrow Academy Berlin" },
       {
@@ -43,7 +43,7 @@ const DIFFERENTIATORS: Array<[string, string, string]> = [
   [
     "🌍",
     "Coaching in Ihrer Sprache",
-    "Deutsch, Englisch, Ukrainisch, Russisch, Polnisch — inklusive Kommunikation mit Behörden, Jobcenter und Arbeitgebern, wenn nötig.",
+    "Deutsch, Englisch, Ukrainisch, Russisch, Polnisch, Türkisch, Aserbaidschanisch — inklusive Kommunikation mit Behörden, Jobcenter und Arbeitgebern, wenn nötig.",
   ],
 ];
 
@@ -111,7 +111,7 @@ function HomePage() {
             {[
               ["✓", "Zertifizierung", "AZAV-zertifiziert · AVGS & §16k anerkannt"],
               ["👥", "Erfahrung", "200+ begleitete Klient:innen"],
-              ["🌍", "Sprachen", "DE · EN · UA · RU · PL"],
+              ["🌍", "Sprachen", "DE · EN · UA · RU · PL · TR · AZ"],
               ["📍", "Standort", "Berlin Mitte · online & vor Ort"],
             ].map(([icon, label, value]) => (
               <div className="hero-badge-item" key={label}>

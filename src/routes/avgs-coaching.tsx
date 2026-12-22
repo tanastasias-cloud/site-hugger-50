@@ -131,7 +131,7 @@ function AvgsPage() {
           {[
             ["✓", "Kosten", "100 % kostenfrei · gefördert vom Jobcenter oder der Agentur für Arbeit"],
             ["📋", "Zertifizierung", "AZAV-zertifiziert · AVGS akzeptiert"],
-            ["🌍", "Sprachen", "DE · EN · UA · RU · PL"],
+            ["🌍", "Sprachen", "DE · EN · UA · RU · PL · TR · AZ"],
             ["📍", "Format", "Online & vor Ort · Berlin"],
           ].map(([icon, label, value]) => (
             <div className="hero-badge-item" key={label}>

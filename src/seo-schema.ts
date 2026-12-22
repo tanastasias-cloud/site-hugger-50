@@ -38,7 +38,7 @@ const ADDRESS = {
   addressCountry: 'DE',
 }
 
-const LANGUAGES = ['de', 'en', 'uk', 'ru', 'pl']
+const LANGUAGES = ['de', 'en', 'uk', 'ru', 'pl', 'tr', 'az']
 
 /** Организация — один объект, на который ссылаются остальные через @id */
 const organization = {
@@ -53,7 +53,7 @@ const organization = {
   logo: `${SITE}/favicon.png`,
   image: `${SITE}/certuria-azav-badge.jpg`,
   description:
-    'AZAV-zertifizierter Coaching-Träger in Berlin: Karriere-Coaching, Bewerbungstraining und Jobvermittlung für Privatpersonen, Unternehmen und Jobcenter-Kund:innen. AVGS & §16k SGB II anerkannt. Coaching auf Deutsch, Englisch, Ukrainisch, Russisch und Polnisch.',
+    'AZAV-zertifizierter Coaching-Träger in Berlin: Karriere-Coaching, Bewerbungstraining und Jobvermittlung für Privatpersonen, Unternehmen und Jobcenter-Kund:innen. AVGS & §16k SGB II anerkannt. Coaching auf Deutsch, Englisch, Ukrainisch, Russisch, Polnisch, Türkisch und Aserbaidschanisch.',
   email: 'info@getgrow.academy',
   telephone: '+49 157 3665 1515',
   address: ADDRESS,
