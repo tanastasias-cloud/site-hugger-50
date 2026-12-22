@@ -69,7 +69,7 @@ const DOORS: Array<[string, string, string, string, string[], string]> = [
     "Mit Jobcenter oder Agentur für Arbeit · AVGS",
     "Job Coaching mit AVGS",
     "Vom Bewerbungstraining bis zur Jobsuche: Coaching mit AVGS-Gutschein, gefördert vom Jobcenter oder von der Agentur für Arbeit.",
-    ["56 Unterrichtseinheiten", "Hybrid oder in Präsenz", "AZAV-zertifiziert · anerkannt"],
+    ["56 Unterrichtseinheiten", "Hybrid (online + vor Ort) oder in Präsenz", "AZAV-zertifiziert · anerkannt"],
     "/avgs-coaching",
   ],
   [

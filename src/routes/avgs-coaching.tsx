@@ -132,7 +132,7 @@ function AvgsPage() {
             ["✓", "Kosten", "100 % kostenfrei · gefördert vom Jobcenter oder der Agentur für Arbeit"],
             ["📋", "Zertifizierung", "AZAV-zertifiziert · AVGS akzeptiert"],
             ["🌍", "Sprachen", "DE · EN · UA · RU · PL · TR · AZ"],
-            ["📍", "Format", "Hybrid oder in Präsenz · Berlin"],
+            ["📍", "Format", "Hybrid (online + vor Ort) oder in Präsenz · Berlin"],
           ].map(([icon, label, value]) => (
             <div className="hero-badge-item" key={label}>
               <div className="badge-icon">{icon}</div>
@@ -156,7 +156,7 @@ function AvgsPage() {
         </div>
         <div className="params-strip-item">
           <div className="params-num">2</div>
-          <div className="params-label">Formate · hybrid oder Präsenz</div>
+          <div className="params-label">Formate · hybrid (online + vor Ort) oder Präsenz</div>
         </div>
       </section>
 
@@ -272,7 +272,7 @@ function AvgsPage() {
           </h2>
         </div>
         <p className="direct-lead" style={{ color: "#2a3a34" }}>
-          Hybrid oder in Präsenz im Mindspace, Friedrichstraße 68, 10117 Berlin.
+          Hybrid (online + vor Ort) oder in Präsenz im Mindspace, Friedrichstraße 68, 10117 Berlin.
           Zwei verpflichtende Check-Gespräche (Check 1 & Check 2) begleiten Ihren Fortschritt —
           Abschluss mit Teilnehmerzertifikat der GetGrow Academy Berlin.
         </p>
